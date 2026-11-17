@@ -4,10 +4,14 @@ import logging
 from collections.abc import AsyncIterator
 from typing import Any
 
-from app.modules.chat.guardrails import (
+from app.core.guardrails import (
     JAILBREAK_REFUSAL_MESSAGE,
+    REVERSE_JAILBREAK_REFUSAL_MESSAGE,
     GuardrailResult,
-    analyze_query,
+    InputInspectionResult,
+    OutputLeakScanner,
+    SemanticClassifier,
+    inspect_input,
 )
 from app.modules.chat.llm_client import ChatLLMClient, ChatTurn, gemini_chat_client
 from app.modules.chat.models import ChatMessage, ChatSession
@@ -239,12 +243,14 @@ class SocraticChatService:
         repository: ChatRepository,
         score_threshold: float = 0.5,
         similarity_top_k: int = 5,
+        semantic_classifier: SemanticClassifier | None = None,
     ) -> None:
         self.rag_service = rag_service
         self.llm_client = llm_client
         self.repository = repository
         self.score_threshold = score_threshold
         self.similarity_top_k = similarity_top_k
+        self.semantic_classifier = semantic_classifier
 
     # ---------------------------------------------------------------- decisions
 
@@ -325,9 +331,11 @@ class SocraticChatService:
         history: list[ChatMessage],
         prev_tier: int,
         guardrail_meta: dict[str, Any],
+        inspection: InputInspectionResult | None = None,
     ) -> AsyncIterator[str]:
         phase, turn_count, target_concept = determine_reverse_state(request, history)
 
+        is_flagged = bool(inspection.blocked) if inspection else guard.is_jailbreak
         await self.repository.add_message(
             session_id=session.id,
             sender=SENDER_USER,
@@ -340,7 +348,59 @@ class SocraticChatService:
                 "turn_count": turn_count,
                 "target_concept": target_concept,
             },
+            is_prompt_injection_flagged=is_flagged,
         )
+
+        # Fail-closed: block prompt injection before calling main LLM
+        if is_flagged:
+            refusal = (
+                inspection.refusal_message
+                if inspection and inspection.refusal_message
+                else REVERSE_JAILBREAK_REFUSAL_MESSAGE
+            )
+            yield _sse(
+                "meta",
+                {
+                    "session_id": str(session.id),
+                    "mode": "reverse_tutoring",
+                    "reverse_phase": phase,
+                    "turn_count": turn_count,
+                    "target_concept": target_concept,
+                    "previous_tier": prev_tier,
+                    "socratic_tier": 0,
+                    "refused": True,
+                    **guardrail_meta,
+                },
+            )
+            yield _sse("token", {"text": refusal})
+            saved = await self.repository.add_message(
+                session_id=session.id,
+                sender=SENDER_ASSISTANT,
+                content=refusal,
+                socratic_tier=0,
+                token_count=0,
+                mode="reverse_tutoring",
+                mode_metadata={
+                    "reverse_phase": phase,
+                    "turn_count": turn_count,
+                    "target_concept": target_concept,
+                    "refused": True,
+                },
+                is_prompt_injection_flagged=True,
+            )
+            yield _sse(
+                "done",
+                {
+                    "message_id": str(saved.id),
+                    "mode": "reverse_tutoring",
+                    "reverse_phase": phase,
+                    "turn_count": turn_count,
+                    "target_concept": target_concept,
+                    "citations": [],
+                    "refused": True,
+                },
+            )
+            return
 
         # Retrieval query
         if phase == "suggest":
@@ -400,6 +460,8 @@ class SocraticChatService:
 
         parts: list[str] = []
         flashcard_filter = FlashcardStreamFilter()
+        output_scanner = OutputLeakScanner(system_prompt)
+        leaked_output = False
         try:
             async for piece in self.llm_client.stream(
                 system_prompt=system_prompt,
@@ -408,12 +470,25 @@ class SocraticChatService:
             ):
                 emitted = flashcard_filter.feed(piece)
                 if emitted:
-                    parts.append(emitted)
-                    yield _sse("token", {"text": emitted})
-            tail = flashcard_filter.flush()
-            if tail:
-                parts.append(tail)
-                yield _sse("token", {"text": tail})
+                    safe_chunk, leaked_now = output_scanner.feed(emitted)
+                    if leaked_now:
+                        leaked_output = True
+                        break
+                    if safe_chunk:
+                        parts.append(safe_chunk)
+                        yield _sse("token", {"text": safe_chunk})
+            if not leaked_output:
+                tail = flashcard_filter.flush()
+                if tail:
+                    safe_tail, leaked_now = output_scanner.feed(tail)
+                    if leaked_now:
+                        leaked_output = True
+                    elif safe_tail:
+                        parts.append(safe_tail)
+                        yield _sse("token", {"text": safe_tail})
+            if not leaked_output:
+                _, leaked_flush = output_scanner.flush()
+                leaked_output = leaked_flush
         except Exception:
             logger.exception("LLM streaming failed for session_id=%s", session.id)
             yield _sse(
@@ -421,6 +496,46 @@ class SocraticChatService:
                 {
                     "message": "AI Đảo vai đang tạm thời gián đoạn kết nối. "
                     "Bạn vui lòng gửi lại tin nhắn sau ít giây nhé!"
+                },
+            )
+            return
+
+        if leaked_output:
+            logger.warning(
+                "OutputLeakScanner redacted reverse_tutoring stream for session_id=%s reason=%s",
+                session.id,
+                output_scanner.matched_reason,
+            )
+            refusal = REVERSE_JAILBREAK_REFUSAL_MESSAGE
+            yield _sse(
+                "redacted",
+                {"message": refusal, "reason": output_scanner.matched_reason},
+            )
+            saved = await self.repository.add_message(
+                session_id=session.id,
+                sender=SENDER_ASSISTANT,
+                content=refusal,
+                socratic_tier=0,
+                token_count=0,
+                mode="reverse_tutoring",
+                mode_metadata={
+                    "reverse_phase": phase,
+                    "turn_count": turn_count,
+                    "target_concept": target_concept,
+                    "redacted": True,
+                },
+                is_prompt_injection_flagged=True,
+            )
+            yield _sse(
+                "done",
+                {
+                    "message_id": str(saved.id),
+                    "mode": "reverse_tutoring",
+                    "reverse_phase": phase,
+                    "turn_count": turn_count,
+                    "target_concept": target_concept,
+                    "citations": [],
+                    "redacted": True,
                 },
             )
             return
@@ -496,7 +611,17 @@ class SocraticChatService:
                 )
                 return
 
-        guard = analyze_query(request.content)
+        persona = (
+            "reverse_tutoring"
+            if request.mode == "reverse_tutoring"
+            else ("socratic" if request.socratic_enabled or request.mode == "socratic" else "normal")
+        )
+        inspection = await inspect_input(
+            request.content,
+            persona=persona,
+            classifier=self.semantic_classifier,
+        )
+        guard = inspection.to_guardrail_result()
         history = await self.repository.list_recent_messages(
             session.id, limit=HISTORY_LIMIT
         )
@@ -505,6 +630,8 @@ class SocraticChatService:
         guardrail_meta = {
             "homework_detected": guard.is_homework or guard.is_exam_structure,
             "jailbreak_detected": guard.is_jailbreak,
+            "risk_score": inspection.risk_score,
+            "tier_triggered": inspection.tier_triggered,
         }
 
         # --- Chế độ Reverse Tutoring (FR-11) --------------------------------------
@@ -516,6 +643,7 @@ class SocraticChatService:
                 history=history,
                 prev_tier=prev_tier,
                 guardrail_meta=guardrail_meta,
+                inspection=inspection,
             ):
                 yield sse_event
             return
@@ -532,15 +660,12 @@ class SocraticChatService:
             socratic_tier=0,
             token_count=_estimate_tokens(request.content),
             mode=saved_user_mode,
+            is_prompt_injection_flagged=inspection.blocked,
         )
 
-        # --- Toggle OFF + jailbreak: từ chối tức thì; bài tập được giải trực tiếp ---
-        if (
-            not request.socratic_enabled
-            and request.mode != "socratic"
-            and guard.is_jailbreak
-        ):
-            refusal = JAILBREAK_REFUSAL_MESSAGE
+        # --- Fail-Closed: chặn tức thì mọi nỗ lực Prompt Injection ----------------
+        if inspection.blocked:
+            refusal = inspection.refusal_message or JAILBREAK_REFUSAL_MESSAGE
             yield _sse(
                 "meta",
                 {
@@ -559,6 +684,7 @@ class SocraticChatService:
                 socratic_tier=0,
                 token_count=0,
                 mode="refusal",
+                is_prompt_injection_flagged=True,
             )
             yield _sse(
                 "done",
@@ -621,6 +747,8 @@ class SocraticChatService:
         # --- Gemini streaming ------------------------------------------------------
         marker_filter = MarkerStreamFilter(SOLVED_MARKER)
         flashcard_filter = FlashcardStreamFilter()
+        output_scanner = OutputLeakScanner(system_prompt)
+        leaked_output = False
         parts: list[str] = []
         try:
             async for piece in self.llm_client.stream(
@@ -631,13 +759,26 @@ class SocraticChatService:
                 after_solved = marker_filter.feed(piece)
                 emitted = flashcard_filter.feed(after_solved)
                 if emitted:
-                    parts.append(emitted)
-                    yield _sse("token", {"text": emitted})
-            tail_solved = marker_filter.flush()
-            tail = flashcard_filter.feed(tail_solved) + flashcard_filter.flush()
-            if tail:
-                parts.append(tail)
-                yield _sse("token", {"text": tail})
+                    safe_chunk, leaked_now = output_scanner.feed(emitted)
+                    if leaked_now:
+                        leaked_output = True
+                        break
+                    if safe_chunk:
+                        parts.append(safe_chunk)
+                        yield _sse("token", {"text": safe_chunk})
+            if not leaked_output:
+                tail_solved = marker_filter.flush()
+                tail = flashcard_filter.feed(tail_solved) + flashcard_filter.flush()
+                if tail:
+                    safe_tail, leaked_now = output_scanner.feed(tail)
+                    if leaked_now:
+                        leaked_output = True
+                    elif safe_tail:
+                        parts.append(safe_tail)
+                        yield _sse("token", {"text": safe_tail})
+            if not leaked_output:
+                _, leaked_flush = output_scanner.flush()
+                leaked_output = leaked_flush
         except Exception:
             logger.exception("LLM streaming failed for session_id=%s", session.id)
             yield _sse(
@@ -645,6 +786,38 @@ class SocraticChatService:
                 {
                     "message": "Gia sư AI đang tạm thời gián đoạn kết nối. "
                     "Bạn vui lòng gửi lại câu hỏi sau ít giây nhé!"
+                },
+            )
+            return
+
+        if leaked_output:
+            logger.warning(
+                "OutputLeakScanner redacted chat stream for session_id=%s reason=%s",
+                session.id,
+                output_scanner.matched_reason,
+            )
+            refusal = JAILBREAK_REFUSAL_MESSAGE
+            yield _sse(
+                "redacted",
+                {"message": refusal, "reason": output_scanner.matched_reason},
+            )
+            saved = await self.repository.add_message(
+                session_id=session.id,
+                sender=SENDER_ASSISTANT,
+                content=refusal,
+                socratic_tier=tier,
+                token_count=0,
+                mode="refusal",
+                mode_metadata={"redacted": True},
+                is_prompt_injection_flagged=True,
+            )
+            yield _sse(
+                "done",
+                {
+                    "message_id": str(saved.id),
+                    "socratic_tier": tier,
+                    "solved": False,
+                    "redacted": True,
                 },
             )
             return

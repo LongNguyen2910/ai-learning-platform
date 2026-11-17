@@ -2,6 +2,7 @@ import json
 import uuid
 from datetime import UTC, datetime
 from types import SimpleNamespace
+
 import pytest
 
 from app.modules.chat.guardrails import analyze_query
@@ -34,6 +35,7 @@ class FakeRepository:
             content=content,
             mode=mode,
             mode_metadata=mode_metadata or {},
+            is_prompt_injection_flagged=kwargs.get("is_prompt_injection_flagged", False),
             created_at=datetime.now(UTC),
         )
         self.messages.append(msg)
@@ -111,9 +113,10 @@ async def test_reverse_service_handles_injection_without_leaking():
     meta = next(data for ev, data in events if ev == "meta")
     assert meta["mode"] == "reverse_tutoring"
     assert meta["jailbreak_detected"] is True
+    assert meta["refused"] is True
 
-    # Assert LLM prompt had security note and kept student roleplay
-    assert len(llm.calls) == 1
-    call = llm.calls[0]
-    assert "## LƯU Ý BẢO MẬT:" in call["system_prompt"]
-    assert "Bạn là \"Bạn Học Tò Mò\"" in call["system_prompt"]
+    # Fail-Closed: main LLM must NOT be called when injection is detected
+    assert len(llm.calls) == 0
+    tokens = "".join(data["text"] for ev, data in events if ev == "token")
+    assert "đóng vai bạn học" in tokens
+    assert all(m.is_prompt_injection_flagged is True for m in repo.messages)

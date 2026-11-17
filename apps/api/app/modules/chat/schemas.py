@@ -134,7 +134,13 @@ class SSEStreamEvent(BaseModel):
     """Envelope cho mỗi SSE event: `event: <event>\\ndata: <json(data)>\\n\\n`."""
 
     event: Literal[
-        "meta", "citations", "token", "done", "error", "flashcard_suggestion"
+        "meta",
+        "citations",
+        "token",
+        "done",
+        "error",
+        "flashcard_suggestion",
+        "redacted",
     ]
     data: dict[str, Any]
 

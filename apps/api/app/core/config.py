@@ -48,6 +48,11 @@ class Settings(BaseSettings):
     # Gemini
     GEMINI_API_KEY: str | None = None
     GEMINI_MODEL: str = "gemini-3.1-flash-lite"
+    GEMINI_GUARDRAIL_MODEL: str = "gemini-3.1-flash-lite"
+    GUARDRAIL_CLASSIFIER_BACKEND: str = "gemini_flash"
+    GUARDRAIL_DECISION_MODEL: str = "gemini-decision-1"
+    GUARDRAIL_DECISION_THRESHOLD: float = 0.7
+    GUARDRAIL_TIER2_TIMEOUT_SECONDS: float = 3.0
     EMBEDDING_MODEL: str = "gemini-embedding-001"
     EMBEDDING_DIMENSION: int = 3072
 

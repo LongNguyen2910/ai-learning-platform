@@ -133,6 +133,7 @@ class ChatRepository:
         token_count: int = 0,
         mode: str = "standard",
         mode_metadata: dict[str, Any] | None = None,
+        is_prompt_injection_flagged: bool = False,
     ) -> ChatMessage:
         async with self.session_factory() as db:
             message = ChatMessage(
@@ -147,17 +148,18 @@ class ChatRepository:
             )
             db.add(message)
 
-            if token_count > 0:
+            if token_count > 0 or is_prompt_injection_flagged:
                 session = await db.scalar(
                     select(ChatSession).where(ChatSession.id == session_id)
                 )
                 if session is not None:
-                    user = await db.scalar(
-                        select(User).where(User.id == session.user_id)
-                    )
-                    if user is not None:
-                        user.used_token_today = int(user.used_token_today or 0) + token_count
-                        db.add(user)
+                    if token_count > 0:
+                        user = await db.scalar(
+                            select(User).where(User.id == session.user_id)
+                        )
+                        if user is not None:
+                            user.used_token_today = int(user.used_token_today or 0) + token_count
+                            db.add(user)
                     db.add(
                         TokenUsageLog(
                             user_id=session.user_id,
@@ -165,6 +167,7 @@ class ChatRepository:
                             input_tokens=token_count if sender == SENDER_USER else 0,
                             output_tokens=token_count if sender != SENDER_USER else 0,
                             total_tokens=token_count,
+                            is_prompt_injection_flagged=is_prompt_injection_flagged,
                         )
                     )
 
