@@ -1,0 +1,1082 @@
+{
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_mining::textbook_mining_q01::Bài toán phân tích giỏ hàng (Shopping Baskets) thường đặt ra": {
+    "retrieved_pages": [
+      3,
+      8,
+      26,
+      10,
+      11
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này dựa trên tài liệu học tập nhé!\n\nTrong bài toán phân tích giỏ hàng (Shopping Baskets), các nhà phân tích thị trường thường đặt ra câu hỏi nghiên cứu cốt lõi là: **\"Which items are frequently purchased together by my customers?\"** (Tạm dịch: Những mặt hàng nào thường được khách hàng của tôi mua cùng nhau?) [[Trang 3]].\n\nCâu hỏi này là nền tảng để thực hiện khai phá luật kết hợp, giúp doanh nghiệp hiểu rõ hành vi mua sắm của khách hàng, từ đó đưa ra các chiến lược trưng bày sản phẩm hoặc khuyến mãi hiệu quả hơn.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Câu hỏi nghiên cứu chính trong bài toán phân tích giỏ hàng (Shopping Baskets) là gì?\", \"back_text\": \"Câu hỏi là: 'Which items are frequently purchased together by my customers?' (Những mặt hàng nào thường được khách hàng mua cùng nhau?)\", \"category\": \"concept\", \"trigger_reason\": \"Đây là khái niệm nền tảng để hiểu mục đích của việc khai phá luật kết hợp.\"}>>>",
+    "retrieval_latency_ms": 1189.113073000044,
+    "generation_latency_ms": 1887.2771440001088
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_mining::textbook_mining_q02::Quy trình khai phá luật kết hợp bao gồm những bước chính nào": {
+    "retrieved_pages": [
+      1,
+      17,
+      5,
+      7,
+      6
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn tìm hiểu về quy trình khai phá luật kết hợp dựa trên tài liệu học tập.\n\nDựa trên tài liệu, quy trình khai phá luật kết hợp được mô tả qua một sơ đồ luồng gồm các bước chính như sau [[Trang 6]]:\n\n1.  **Raw Data (Dữ liệu thô):** Đây là bước đầu vào, nơi chứa các dữ liệu giao dịch hoặc dữ liệu quan hệ ban đầu.\n2.  **Pre-processing (Tiền xử lý):** Dữ liệu thô sẽ được làm sạch và chuẩn bị để phục vụ cho quá trình khai phá.\n3.  **Items of Interest (Các phần tử quan tâm):** Xác định các tập phần tử (items) mà chúng ta muốn nghiên cứu trong tập dữ liệu [[Trang 7]].\n4.  **Mining (Khai phá):** Đây là bước cốt lõi để tìm ra các mối quan hệ giữa các phần tử.\n5.  **Relationships among Items (Rules) (Mối quan hệ giữa các phần tử / Luật):** Kết quả thu được từ bước khai phá, ví dụ như các luật kết hợp dạng $A \\rightarrow C$ với các chỉ số độ hỗ trợ (support) và độ tin cậy (confidence) cụ thể [[Trang 7]].\n6.  **Post-processing (Hậu xử lý):** Các luật tìm được sẽ được xử lý, lọc hoặc đánh giá thêm.\n7.  **User (Người dùng):** Kết quả cuối cùng được trình bày để người dùng sử dụng cho các mục đích phân tích hoặc ra quyết định.\n\nNgoài ra, trong quá trình biểu diễn luật kết hợp, các luật mạnh được tạo ra từ các tập phổ biến bằng cách:\n*   Với mỗi tập phổ biến $l$ (thỏa mãn $\\mathrm{Support}(l) \\ge \\text{min\\_sup}$), ta tạo các tập con không rỗng $s$ của $l$.\n*   Tạo luật $s \\rightarrow (l-s)$ nếu thỏa mãn điều kiện: $\\mathrm{Support\\_count}(l)/\\mathrm{Support\\_count}(s) \\ge \\text{min\\_conf}$ [[Trang 17]].\n\nHy vọng giải thích này giúp bạn nắm rõ quy trình khai phá luật kết hợp!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Công thức tính độ tin cậy (Confidence) của luật s -> (l-s)\", \"back_text\": \"Confidence = Support_count(l) / Support_count(s), trong đó l là tập phổ biến chứa s.\", \"category\": \"formula\", \"trigger_reason\": \"Đây là công thức cốt lõi để xác định một luật kết hợp có đạt yêu cầu hay không.\"}>>>",
+    "retrieval_latency_ms": 961.3561229998595,
+    "generation_latency_ms": 2665.435499000523
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_mining::textbook_mining_q03::Dựa vào dữ liệu mẫu của AllElectronics trên trang 8, hãy liệ": {
+    "retrieved_pages": [
+      8,
+      22,
+      34,
+      11,
+      36
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này!\n\nDựa vào bảng dữ liệu mẫu của AllElectronics được cung cấp tại [[Trang 8]], chúng ta có thể xác định các mặt hàng trong giao dịch T400 như sau:\n\n- Tại dòng tương ứng với **TID: T400**, danh sách các mặt hàng (**List of item_IDs**) là: **I1, I2, I4**.\n\nVậy, các mặt hàng có trong giao dịch T400 bao gồm $I_1, I_2$ và $I_4$.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Cách xác định các mặt hàng trong một giao dịch (Transaction)?\", \"back_text\": \"Để xác định các mặt hàng trong một giao dịch, ta tìm mã giao dịch (TID) tương ứng trong cột TID của bảng dữ liệu, sau đó đọc danh sách các item_IDs nằm cùng hàng đó trong cột List of item_IDs.\", \"category\": \"concept\", \"trigger_reason\": \"Giúp người học nắm vững cách đọc bảng dữ liệu giao dịch cơ bản.\"}>>>",
+    "retrieval_latency_ms": 954.9228430005314,
+    "generation_latency_ms": 1680.4176020013983
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_mining::textbook_mining_q04::Trong khai phá luật kết hợp, thế nào là một k-itemset?": {
+    "retrieved_pages": [
+      10,
+      9,
+      14,
+      17,
+      16
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này!\n\nTrong khai phá luật kết hợp, khái niệm **k-itemset** được định nghĩa dựa trên số lượng phần tử (item) có trong tập hợp đó. Cụ thể như sau:\n\n*   **Item (phần tử):** Là các đối tượng, mẫu hoặc phần tử đang được quan tâm trong tập dữ liệu [[Trang 10]].\n*   **Itemset (tập phần tử):** Là một tập hợp bao gồm các items [[Trang 10]].\n*   **k-itemset:** Là một tập hợp chứa đúng $k$ phần tử [[Trang 10]].\n\nVí dụ:\n- Nếu bạn có một tập hợp gồm 1 phần tử (ví dụ: $\\{A\\}$), đó được gọi là 1-itemset.\n- Nếu bạn có một tập hợp gồm 2 phần tử (ví dụ: $\\{A, B\\}$), đó được gọi là 2-itemset.\n- Tương tự, một tập hợp có $k$ phần tử sẽ được gọi là $k$-itemset.\n\nHy vọng giải thích này giúp bạn nắm rõ hơn về các khái niệm cơ bản trong khai phá luật kết hợp!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"k-itemset là gì?\", \"back_text\": \"k-itemset là một tập hợp (itemset) chứa đúng k phần tử (items).\", \"category\": \"term\", \"trigger_reason\": \"Đây là khái niệm nền tảng để hiểu về cấu trúc dữ liệu trong khai phá luật kết hợp.\"}>>>",
+    "retrieval_latency_ms": 1017.7100200016866,
+    "generation_latency_ms": 2320.07654500012
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_mining::textbook_mining_q05::Trong khai phá luật kết hợp, khái niệm 'Association rule' (l": {
+    "retrieved_pages": [
+      12,
+      16,
+      14,
+      9,
+      17
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này!\n\nTrong lĩnh vực khai phá luật kết hợp, khái niệm **Association rule** (luật kết hợp) được định nghĩa như sau:\n\n*   **Định nghĩa cơ bản:** Luật kết hợp là quy tắc kết hợp có điều kiện giữa các tập phần tử, dùng để thể hiện mối liên hệ giữa chúng [[Trang 12]].\n*   **Cách biểu diễn:** Cho $A$ và $B$ là các tập phần tử, luật kết hợp giữa $A$ và $B$ được ký hiệu là $A \\rightarrow B$. Điều này có nghĩa là phần tử $B$ sẽ xuất hiện trong điều kiện phần tử $A$ đã xuất hiện [[Trang 12]].\n*   **Luật kết hợp mạnh (Strong association rule):** Để một luật kết hợp $A \\rightarrow B$ được coi là \"mạnh\", nó cần phải thỏa mãn đồng thời hai ngưỡng tối thiểu là độ hỗ trợ (minimum support threshold) và độ tin cậy (minimum confidence threshold) [[Trang 14]].\n\nCụ thể, công thức tính toán cho một luật kết hợp $A \\rightarrow B$ là:\n*   $\\text{Support}(A \\rightarrow B) = \\text{Support}(A \\cup B) \\ge \\text{min\\_sup}$\n*   $\\text{Confidence}(A \\rightarrow B) = \\frac{\\text{Support}(A \\cup B)}{\\text{Support}(A)} \\ge \\text{min\\_conf}$\n\nHy vọng giải thích này giúp bạn nắm rõ hơn về khái niệm luật kết hợp!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Định nghĩa Luật kết hợp (Association rule)\", \"back_text\": \"Là quy tắc kết hợp có điều kiện giữa các tập phần tử (A -> B), thể hiện mối liên hệ rằng B xuất hiện khi A xuất hiện.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là khái niệm nền tảng nhất của chủ đề khai phá luật kết hợp.\"}>>>",
+    "retrieval_latency_ms": 1280.7200930001272,
+    "generation_latency_ms": 7447.973419000846
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_mining::textbook_mining_q06::Một luật kết hợp A -> B được coi là luật kết hợp mạnh khi nà": {
+    "retrieved_pages": [
+      16,
+      17,
+      14,
+      12,
+      24
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này!\n\nDựa trên tài liệu học tập, một luật kết hợp $A \\rightarrow B$ được coi là **luật kết hợp mạnh** (strong association rule) khi nó thỏa mãn đồng thời hai điều kiện về ngưỡng tối thiểu sau đây:\n\n1.  **Độ hỗ trợ (Support):** $\\text{Support}(A \\rightarrow B) \\ge \\text{min\\_sup}$\n2.  **Độ tin cậy (Confidence):** $\\text{Confidence}(A \\rightarrow B) \\ge \\text{min\\_conf}$\n\nTrong đó:\n*   $\\text{Support}(A \\rightarrow B) = \\text{Support}(A \\cup B)$ [[Trang 16]]\n*   $\\text{Confidence}(A \\rightarrow B) = \\frac{\\text{Support}(A \\cup B)}{\\text{Support}(A)}$ [[Trang 16]]\n\nTóm lại, luật kết hợp mạnh là luật có cả độ hỗ trợ và độ tin cậy đều đạt hoặc vượt qua các ngưỡng tối thiểu tương ứng đã được thiết lập trước đó [[Trang 14]].\n\nHy vọng giải thích này giúp bạn nắm vững khái niệm cơ bản trong khai phá luật kết hợp!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Điều kiện để một luật kết hợp A -> B là luật kết hợp mạnh?\", \"back_text\": \"Luật A -> B là luật mạnh khi: Support(A -> B) >= min_sup VÀ Confidence(A -> B) >= min_conf.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là định nghĩa cốt lõi để xác định tính 'mạnh' của một luật kết hợp trong khai phá dữ liệu.\"}>>>",
+    "retrieval_latency_ms": 917.0730660007393,
+    "generation_latency_ms": 2254.558309999993
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_mining::textbook_mining_q07::Điều kiện để tạo ra một luật kết hợp mạnh từ một tập phổ biế": {
+    "retrieved_pages": [
+      17,
+      24,
+      14,
+      16,
+      26
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này dựa trên tài liệu học tập nhé!\n\nĐể tạo ra một luật kết hợp mạnh từ một tập phổ biến $l$, chúng ta cần thực hiện theo quy trình và thỏa mãn các điều kiện sau:\n\n1. **Xác định tập phổ biến:** Đầu tiên, tập $l$ phải là tập phổ biến, nghĩa là độ hỗ trợ của nó phải thỏa mãn ngưỡng tối thiểu: $\\mathrm{Support}(l) \\ge \\text{min\\_sup}$ [[Trang 17]].\n2. **Tạo các tập con:** Từ tập phổ biến $l$, chúng ta tạo ra các tập con không rỗng $s$ của $l$ [[Trang 17]].\n3. **Thiết lập luật:** Với mỗi tập con $s$, ta tạo ra luật kết hợp có dạng $s \\rightarrow (l-s)$ [[Trang 17]].\n4. **Kiểm tra độ tin cậy (Confidence):** Luật này chỉ được coi là luật kết hợp mạnh nếu độ tin cậy của nó thỏa mãn ngưỡng tối thiểu ($\\text{min\\_conf}$). Công thức tính là:\n   $$\\frac{\\mathrm{Support\\_count}(l)}{\\mathrm{Support\\_count}(s)} \\ge \\text{min\\_conf}$$\n   [[Trang 17]]\n\nTóm lại, một luật kết hợp $A \\rightarrow B$ được gọi là luật kết hợp mạnh khi nó thỏa mãn đồng thời cả hai điều kiện: $\\mathrm{support}(A \\rightarrow B) \\ge \\text{min\\_sup}$ và $\\mathrm{confidence}(A \\rightarrow B) \\ge \\text{min\\_conf}$ [[Trang 14]].\n\nHy vọng giải thích này giúp bạn nắm vững quy trình tạo luật kết hợp!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Điều kiện để một luật kết hợp A -> B là luật kết hợp mạnh?\", \"back_text\": \"Luật A -> B là luật kết hợp mạnh nếu: 1. Support(A -> B) >= min_sup và 2. Confidence(A -> B) >= min_conf.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là khái niệm nền tảng quan trọng nhất trong bài học về luật kết hợp.\"}>>>",
+    "retrieval_latency_ms": 936.123908000809,
+    "generation_latency_ms": 2861.2232059986127
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_mining::textbook_mining_q08::Trong giải thuật Apriori, bước nào được thực hiện để xác địn": {
+    "retrieved_pages": [
+      21,
+      19,
+      20,
+      27,
+      23
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn tìm hiểu về giải thuật Apriori!\n\nTrong giải thuật Apriori, bước thực hiện để xác định các tập ứng viên $C_k$ từ tập các tập phổ biến $L_{k-1}$ được gọi là **bước sinh tập ứng viên (join step)**. Cụ thể, quá trình này được thực hiện thông qua thủ tục `apriori_gen` [[Trang 21]].\n\nCác bước chi tiết trong quá trình này như sau:\n\n1.  **Nối (Join step):** Thuật toán thực hiện nối các tập phổ biến $L_{k-1}$ với nhau để tạo ra các tập ứng viên $C_k$. Theo mã giả, với mỗi cặp $l_1, l_2 \\in L_{k-1}$, nếu chúng thỏa mãn điều kiện $(l_1[1] = l_2[1]) \\land (l_1[2] = l_2[2]) \\land \\dots \\land (l_1[k-2] = l_2[k-2]) \\land (l_1[k-1] < l_2[k-1])$, chúng sẽ được kết hợp để tạo thành một ứng viên $c = l_1 \\bowtie l_2$ [[Trang 21]].\n2.  **Tỉa (Prune step):** Sau khi sinh ra các ứng viên, thuật toán thực hiện bước tỉa bằng cách sử dụng thủ tục `has_infrequent_subset`. Nếu một tập ứng viên $c$ có bất kỳ tập con $(k-1)$ nào không nằm trong $L_{k-1}$, tập ứng viên đó sẽ bị loại bỏ vì nó không thể là tập phổ biến [[Trang 21]].\n\nTóm lại, bước này giúp thu hẹp không gian tìm kiếm bằng cách chỉ giữ lại những ứng viên tiềm năng nhất dựa trên kiến thức về các tập phổ biến đã tìm được ở bước trước đó [[Trang 19]].\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Bước sinh tập ứng viên (Candidate Generation) trong Apriori\", \"back_text\": \"Sử dụng thủ tục apriori_gen để nối các tập phổ biến L_{k-1} và thực hiện tỉa (prune) các tập ứng viên có tập con không nằm trong L_{k-1}.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là bước cốt lõi để tạo ra các tập ứng viên C_k từ L_{k-1} trong giải thuật Apriori.\"}>>>",
+    "retrieval_latency_ms": 925.7165779999923,
+    "generation_latency_ms": 3119.9165620000713
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_mining::textbook_mining_q09::Trong giải thuật Apriori được minh họa ở trang 23, giá trị M": {
+    "retrieved_pages": [
+      23,
+      27,
+      20,
+      22,
+      19
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp thắc mắc về giải thuật Apriori.\n\nDựa trên tài liệu học tập mà bạn cung cấp, tại **[[Trang 23]]**, giá trị **Min_sup** (độ hỗ trợ tối thiểu) được thiết lập là **20%**.\n\nGiải thuật Apriori sử dụng ngưỡng này để xác định các tập mục phổ biến bằng cách quét cơ sở dữ liệu, đếm số lần xuất hiện (support count) và lọc ra các tập ứng viên thỏa mãn điều kiện tối thiểu [[Trang 23]].\n\nNếu bạn cần thêm thông tin về cách tính toán cụ thể hoặc các bước thực hiện tiếp theo của thuật toán, đừng ngần ngại hỏi mình nhé!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Min_sup trong giải thuật Apriori là gì?\", \"back_text\": \"Min_sup (Minimum Support) là ngưỡng độ hỗ trợ tối thiểu được thiết lập để xác định các tập mục phổ biến (frequent itemsets) trong cơ sở dữ liệu giao dịch.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là tham số đầu vào quan trọng nhất để lọc các tập mục phổ biến trong thuật toán Apriori.\"}>>>",
+    "retrieval_latency_ms": 928.1148170011875,
+    "generation_latency_ms": 2966.1310520004918
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_mining::textbook_mining_q10::Giải thuật Apriori gặp phải những hạn chế nào về mặt hiệu nă": {
+    "retrieved_pages": [
+      25,
+      21,
+      19,
+      23,
+      22
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp thắc mắc về giải thuật Apriori.\n\nDựa trên tài liệu học tập, giải thuật Apriori khi thực hiện quá trình khai phá luật kết hợp gặp phải hai hạn chế chính về mặt hiệu năng như sau:\n\n**1. Chi phí tạo tập dự tuyển (Candidate Generation) rất lớn:**\n* Giải thuật này đòi hỏi việc tạo ra một số lượng rất lớn các tập dự tuyển. Cụ thể, để tạo ra một $k$-itemset, hệ thống cần phải có ít nhất $2^k - 1$ tập dự tuyển trước đó [[Trang 25]]. Điều này làm tiêu tốn đáng kể tài nguyên tính toán khi kích thước của các itemset tăng dần.\n\n**2. Chi phí quét cơ sở dữ liệu (Database Scan) cao:**\n* Giải thuật Apriori yêu cầu phải kiểm tra tập dữ liệu nhiều lần. Mỗi khi muốn khám phá các $k$-itemsets, hệ thống cần phải quét lại toàn bộ cơ sở dữ liệu giao dịch để đếm support count cho các ứng viên [[Trang 19]].\n* Nếu chúng ta cần tìm đến các $k$-itemsets, hệ thống sẽ phải thực hiện quét tập dữ liệu tổng cộng $k+1$ lần [[Trang 25]]. Việc phải đọc đi đọc lại cơ sở dữ liệu (đặc biệt là với các tập dữ liệu lớn) tạo ra áp lực rất lớn lên hiệu năng của hệ thống.\n\nTóm lại, sự kết hợp giữa việc bùng nổ số lượng tập dự tuyển và yêu cầu quét dữ liệu lặp đi lặp lại chính là những \"nút thắt\" hiệu năng chính của giải thuật này.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Hạn chế chính của giải thuật Apriori là gì?\", \"back_text\": \"1. Tạo ra quá nhiều tập dự tuyển (một k-itemset cần 2^k - 1 tập dự tuyển). 2. Phải quét cơ sở dữ liệu nhiều lần (k+1 lần để tìm k-itemsets).\", \"category\": \"concept\", \"trigger_reason\": \"Người học đang tìm hiểu về nhược điểm hiệu năng của thuật toán.\"}>>>",
+    "retrieval_latency_ms": 1213.8940460008598,
+    "generation_latency_ms": 2250.760867000281
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_mining::textbook_mining_q11::Dựa trên trang tài liệu, giá trị mincount được tính như thế ": {
+    "retrieved_pages": [
+      27,
+      26,
+      13,
+      23,
+      14
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp thắc mắc về cách tính giá trị `mincount` trong thuật toán Apriori dựa trên tài liệu học tập.\n\nĐể xác định ngưỡng hỗ trợ tối thiểu dưới dạng số lần xuất hiện cụ thể (`mincount`), chúng ta sử dụng công thức được quy định tại tài liệu như sau:\n\n$$\\text{mincount} = \\lceil \\text{min sup} * |D| \\rceil$$\n\nTrong đó:\n*   $\\text{min sup}$ là độ hỗ trợ tối thiểu (ở đây là $25\\% = 0.25$).\n*   $|D|$ là tổng số giao dịch trong cơ sở dữ liệu (ở đây là $5$).\n*   $\\lceil \\dots \\rceil$ là ký hiệu của hàm trần (làm tròn lên số nguyên gần nhất).\n\nÁp dụng các giá trị cụ thể từ bài tập tại [[Trang 27]]:\n\n$$\\text{mincount} = \\lceil 25\\% * 5 \\rceil = \\lceil 0.25 * 5 \\rceil = \\lceil 1.25 \\rceil = 2$$\n\nVậy, với $\\text{min sup} = 25\\%$ và tổng số giao dịch là $5$, giá trị `mincount` được tính bằng **2**. Điều này có nghĩa là một tập mục được coi là phổ biến nếu nó xuất hiện ít nhất 2 lần trong cơ sở dữ liệu [[Trang 27]].\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Công thức tính mincount trong thuật toán Apriori\", \"back_text\": \"mincount = ceil(min_sup * |D|), trong đó |D| là tổng số giao dịch và ceil là hàm làm tròn lên.\", \"category\": \"formula\", \"trigger_reason\": \"Đây là bước khởi đầu quan trọng để xác định các tập mục phổ biến trong thuật toán Apriori.\"}>>>",
+    "retrieval_latency_ms": 917.5968939998711,
+    "generation_latency_ms": 2574.2309580000438
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_mining::textbook_mining_q12::Trong giải thuật FP-Growth, các bước để xây dựng FP-tree đượ": {
+    "retrieved_pages": [
+      32,
+      31,
+      30,
+      33,
+      36
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn tìm hiểu về giải thuật FP-Growth. Dựa trên tài liệu học tập, quá trình xây dựng FP-tree được thực hiện qua các bước cụ thể như sau:\n\n### 1. Chuẩn bị dữ liệu (Tiền xử lý)\n*   **Quét cơ sở dữ liệu:** Đầu tiên, chúng ta cần quét toàn bộ cơ sở dữ liệu giao dịch $D$ một lần để thu thập tập hợp các mục phổ biến ($F$) và đếm tần suất xuất hiện (support count) của chúng [[Trang 32]].\n*   **Sắp xếp:** Sắp xếp các mục phổ biến trong $F$ theo thứ tự giảm dần của support count để tạo thành danh sách $L$ [[Trang 32]]. Việc sắp xếp này giúp các giao dịch có chung mục sẽ tạo thành các nhánh có tiền tố (prefix) chung, giúp tối ưu hóa cấu trúc cây [[Trang 30]].\n\n### 2. Xây dựng cấu trúc cây FP-tree\n*   **Khởi tạo:** Tạo nút gốc (root) của FP-tree và gán nhãn là \"null\" [[Trang 32], [Trang 30]].\n*   **Chèn giao dịch:** Với mỗi giao dịch trong $D$, thực hiện các bước sau:\n    1.  Lọc và sắp xếp các mục trong giao dịch đó theo thứ tự đã xác định trong danh sách $L$ [[Trang 32]].\n    2.  Gọi hàm `insert_tree` để chèn các mục này vào cây:\n        *   Nếu nút hiện tại đã có con là mục cần chèn, ta tăng giá trị `count` của nút đó lên 1 [[Trang 32]].\n        *   Nếu chưa có, ta tạo một nút mới, thiết lập `count = 1`, liên kết nút này với nút cha và cập nhật cấu trúc `node-link` để kết nối với các nút có cùng tên mục khác trong cây [[Trang 32]].\n        *   Nếu giao dịch còn các mục phía sau, tiếp tục gọi đệ quy `insert_tree` cho các mục đó [[Trang 32]].\n\n### Tóm tắt đặc điểm:\n*   Mỗi giao dịch tương ứng với một nhánh của FP-tree [[Trang 30]].\n*   Các giao dịch có chung mục sẽ chia sẻ các nút tiền tố, giúp cây trở nên gọn nhẹ và hiệu quả hơn trong việc khai phá luật kết hợp [[Trang 30]].\n\nHy vọng phần giải thích này giúp bạn nắm rõ quy trình xây dựng FP-tree! Nếu bạn cần làm rõ thêm về bước khai phá (mining) cây, đừng ngần ngại hỏi mình nhé.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Các bước xây dựng FP-tree trong FP-Growth\", \"back_text\": \"1. Quét DB tìm frequent items và sắp xếp theo support count giảm dần (danh sách L). 2. Tạo gốc 'null'. 3. Với mỗi giao dịch, sắp xếp các mục theo L và chèn vào cây, tăng count nếu mục đã tồn tại hoặc tạo nút mới nếu chưa có.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là quy trình cốt lõi để bắt đầu giải thuật FP-Growth.\"}>>>",
+    "retrieval_latency_ms": 970.1036009992094,
+    "generation_latency_ms": 3417.5283249987842
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_mining::textbook_mining_q13::Trong giải thuật FP-Growth, các bước để xây dựng cây FP-tree": {
+    "retrieved_pages": [
+      32,
+      31,
+      30,
+      33,
+      36
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn tìm hiểu về giải thuật FP-Growth. Dựa trên tài liệu học tập, việc xây dựng cây FP-tree được thực hiện qua các bước cụ thể như sau:\n\n### Các bước xây dựng cây FP-tree\n\nQuá trình xây dựng cây FP-tree bao gồm 3 giai đoạn chính được mô tả tại [[Trang 30]]:\n\n**1. Kiểm tra tập dữ liệu và tìm các frequent 1-itemsets:**\n*   Đầu tiên, bạn cần quét toàn bộ cơ sở dữ liệu giao dịch $D$ một lần để thu thập tất cả các item phổ biến (frequent items) và đếm số lần xuất hiện (support count) của chúng [[Trang 32]].\n\n**2. Sắp xếp các frequent 1-itemsets:**\n*   Sắp xếp danh sách các item phổ biến này theo thứ tự giảm dần của support count. Danh sách này (gọi là $L$) đóng vai trò quan trọng để đảm bảo các giao dịch có chung item sẽ tạo thành các nhánh có tiền tố (prefix) chung khi đưa vào cây [[Trang 30]], [[Trang 32]].\n\n**3. Tạo cây FP-tree:**\n*   **Khởi tạo:** Tạo nút gốc (root) của cây và gán nhãn là \"null\" [[Trang 30]], [[Trang 32]].\n*   **Chèn giao dịch:** Với mỗi giao dịch trong cơ sở dữ liệu:\n    *   Lọc và sắp xếp các item trong giao dịch đó theo thứ tự đã xác định trong danh sách $L$ [[Trang 32]].\n    *   Duyệt qua từng item trong giao dịch đã sắp xếp:\n        *   Nếu nút hiện tại đã có nút con tương ứng với item đó, hãy tăng giá trị support count của nút con đó lên 1 [[Trang 32]].\n        *   Nếu chưa có, tạo một nút mới, thiết lập giá trị count là 1, liên kết nút này với nút cha và cập nhật cấu trúc node-link để kết nối với các nút có cùng tên item khác trong cây [[Trang 32]].\n    *   Quá trình này được thực hiện đệ quy cho đến khi hết các item trong giao dịch [[Trang 32]].\n\n**Lưu ý quan trọng:** Các giao dịch có chung item sẽ chia sẻ các nút trên cùng một nhánh, giúp cây FP-tree nén dữ liệu hiệu quả hơn so với việc lưu trữ từng giao dịch riêng lẻ [[Trang 30]].\n\nHy vọng phần giải thích này giúp bạn nắm rõ quy trình xây dựng cây FP-tree. Nếu bạn cần làm rõ thêm về bước nào, đừng ngần ngại cho mình biết nhé!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Các bước xây dựng FP-tree\", \"back_text\": \"1. Tìm frequent 1-itemsets; 2. Sắp xếp theo support count giảm dần; 3. Chèn từng giao dịch vào cây (tạo nhánh chung cho các prefix giống nhau).\", \"category\": \"concept\", \"trigger_reason\": \"Đây là quy trình cốt lõi để bắt đầu giải thuật FP-Growth.\"}>>>",
+    "retrieval_latency_ms": 998.5031190008158,
+    "generation_latency_ms": 6266.866904999915
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_mining::textbook_mining_q14::Dựa trên bảng dữ liệu giao dịch được cung cấp trong tài liệu": {
+    "retrieved_pages": [
+      34,
+      8,
+      26,
+      27,
+      3
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này dựa trên tài liệu học tập đã cung cấp.\n\nĐể xác định mặt hàng có tần suất xuất hiện cao nhất, chúng ta sẽ xem xét bảng thống kê tần suất các mặt hàng được trình bày trong phần **Giải thuật FP-Growth** [[Trang 34]].\n\nDưới đây là bảng thống kê tần suất xuất hiện của các mặt hàng:\n\n| Mặt hàng | Số lần xuất hiện |\n| :--- | :---: |\n| **I2** | **7** |\n| I1 | 6 |\n| I3 | 6 |\n| I4 | 2 |\n| I5 | 2 |\n\n**Kết luận:**\nDựa vào bảng dữ liệu trên, mặt hàng có tần suất xuất hiện cao nhất là **I2** với tổng cộng **7** lần xuất hiện [[Trang 34]].\n\nHy vọng lời giải này giúp bạn nắm rõ cách thống kê dữ liệu trong bài toán khai phá luật kết hợp! Nếu bạn cần hỗ trợ thêm về các bước tính toán khác, đừng ngần ngại hỏi mình nhé.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Tần suất xuất hiện (Support count) của một tập mục là gì?\", \"back_text\": \"Là số lượng các giao dịch trong cơ sở dữ liệu chứa tập mục đó.\", \"category\": \"concept\", \"trigger_reason\": \"Người học đang làm quen với việc đếm tần suất xuất hiện của các mặt hàng trong tập dữ liệu.\"}>>>",
+    "retrieval_latency_ms": 938.9708319995407,
+    "generation_latency_ms": 2141.373983000449
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_mining::textbook_mining_q15::Dựa vào bảng kết quả của giải thuật FP-Growth trên trang này": {
+    "retrieved_pages": [
+      36,
+      34,
+      24,
+      27,
+      31
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này dựa trên tài liệu học tập.\n\nDựa vào bảng kết quả của giải thuật FP-Growth được trình bày tại [[Trang 36]], các tập phổ biến (Frequent Patterns) được tạo ra từ item **I5** là:\n\n*   $\\{I2, I5\\}$ với độ hỗ trợ là 2.\n*   $\\{I1, I5\\}$ với độ hỗ trợ là 2.\n*   $\\{I2, I1, I5\\}$ với độ hỗ trợ là 2.\n\nCác tập này được hình thành từ việc phân tích cơ sở mẫu điều kiện (Conditional Pattern Base) của $I5$ là $\\{\\{I2, I1: 1\\}, \\{I2, I1, I3: 1\\}\\}$ và cây FP điều kiện (Conditional FP-tree) tương ứng là $\\langle I2: 2, I1: 2 \\rangle$ [[Trang 36]].\n\nHy vọng thông tin này giúp bạn nắm rõ hơn về cách trích xuất tập phổ biến trong giải thuật FP-Growth!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Các bước chính của giải thuật FP-Growth để khám phá tập phổ biến?\", \"back_text\": \"1. Tạo cơ sở mẫu điều kiện (Conditional pattern base). 2. Tạo cây FP điều kiện (Conditional FP-tree). 3. Khám phá cây FP điều kiện và phát triển tập phổ biến một cách đệ quy.\", \"category\": \"concept\", \"trigger_reason\": \"Người học đang tìm hiểu về quy trình thực hiện của giải thuật FP-Growth.\"}>>>",
+    "retrieval_latency_ms": 1157.7522500010673,
+    "generation_latency_ms": 3456.570845000897
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_graphics::textbook_graphics_q01::Trong ví dụ về phép toán Dilation, tập hợp B được định nghĩa": {
+    "retrieved_pages": [
+      2,
+      3,
+      6,
+      4,
+      20
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này!\n\nDựa trên tài liệu học tập về phép toán Dilation trong môn Computer Graphics, tập hợp $B$ (phần tử cấu trúc - structuring element) được định nghĩa bởi các tọa độ sau:\n\n$$B = \\{(0, 0), (1, 1), (-1, 1), (1, -1), (-1, -1)\\}$$\n\nThông tin này được trích dẫn trực tiếp từ tài liệu [[Trang 2]].\n\nHy vọng câu trả lời này giúp bạn nắm rõ hơn về cấu trúc của tập hợp $B$ trong ví dụ minh họa. Nếu bạn cần giải thích thêm về cách các tọa độ này tác động đến phép toán Dilation, đừng ngần ngại hỏi mình nhé!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Tập hợp B trong ví dụ Dilation (Trang 2)\", \"back_text\": \"B = {(0, 0), (1, 1), (-1, 1), (1, -1), (-1, -1)}\", \"category\": \"formula\", \"trigger_reason\": \"Đây là dữ liệu đầu vào quan trọng để thực hiện phép toán Dilation trong ví dụ mẫu.\"}>>>",
+    "retrieval_latency_ms": 1009.4325840000238,
+    "generation_latency_ms": 1895.6757659998402
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_graphics::textbook_graphics_q02::Phép toán Erosion (A ⊖ B) được xác định như thế nào dựa trên": {
+    "retrieved_pages": [
+      4,
+      5,
+      6,
+      9,
+      17
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp thắc mắc về phép toán Erosion trong xử lý ảnh.\n\nDựa trên tài liệu học tập, phép toán **Erosion** (phép co) của tập hợp $A$ bởi phần tử cấu trúc $B$ được xác định như sau:\n\n### 1. Định nghĩa toán học\nPhép Erosion của $A$ bởi $B$ được ký hiệu là $A \\ominus B$ và được định nghĩa là tập hợp các điểm $w$ sao cho khi đặt tâm của $B$ tại $w$, toàn bộ $B$ đều nằm gọn trong $A$:\n$$A \\ominus B = \\{w : B_w \\subseteq A\\}$$\n*(Nguồn: [[Trang 4]])*\n\n### 2. Cách xác định dựa trên các lần xuất hiện\nĐể thực hiện phép Erosion, chúng ta có thể hiểu theo các bước sau:\n* **Tìm sự khớp:** Tìm tất cả các vị trí mà phần tử cấu trúc $B$ có thể \"khớp\" hoàn toàn vào bên trong tập hợp $A$ (tức là mọi điểm của $B$ khi đặt tại vị trí đó đều thuộc $A$).\n* **Đánh dấu tâm:** Tại mỗi vị trí khớp đó, ta đánh dấu điểm tâm (origin) của $B$.\n* **Kết quả:** Kết quả của phép Erosion $A \\ominus B$ chính là tập hợp (hợp) của tất cả các điểm tâm đã được đánh dấu từ các lần khớp đó.\n*(Nguồn: [[Trang 5]])*\n\n**Tóm tắt sự khác biệt:**\n* Phép **Erosion** chỉ giữ lại các điểm tâm của những vị trí mà $B$ khớp hoàn toàn vào $A$.\n* Phép **Opening** ($A \\circ B = (A \\ominus B) \\oplus B$) sẽ bao gồm toàn bộ các phần tử của $B$ tại các vị trí khớp đó, giúp làm mịn ảnh và loại bỏ các chi tiết nhỏ không chứa được $B$.\n*(Nguồn: [[Trang 6]])*\n\nHy vọng giải thích này giúp bạn nắm vững bản chất của phép Erosion! Nếu bạn cần thêm ví dụ về tính toán, đừng ngần ngại hỏi mình nhé.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Định nghĩa phép Erosion (A ⊖ B)\", \"back_text\": \"A ⊖ B = {w : B_w ⊆ A}. Là tập hợp các điểm w sao cho khi đặt tâm của B tại w, toàn bộ B nằm gọn trong A.\", \"category\": \"formula\", \"trigger_reason\": \"Đây là công thức nền tảng của phép toán hình thái học trong xử lý ảnh.\"}>>>",
+    "retrieval_latency_ms": 1141.5813620005792,
+    "generation_latency_ms": 6298.120568000741
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_graphics::textbook_graphics_q03::Phép toán Closing của tập hợp A bởi phần tử cấu trúc B được ": {
+    "retrieved_pages": [
+      9,
+      6,
+      10,
+      8,
+      12
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này!\n\nDựa trên tài liệu học tập, phép toán **Closing** (phép đóng) của tập hợp $A$ bởi phần tử cấu trúc $B$ được định nghĩa là sự kết hợp giữa phép giãn (dilation) và phép co (erosion).\n\nCụ thể, công thức toán học của phép Closing là:\n\n$$A \\bullet B = (A \\oplus B) \\ominus B$$\n\nTrong đó:\n* $A \\oplus B$ là phép giãn (dilation) của $A$ bởi $B$.\n* Kết quả của phép giãn sau đó được thực hiện phép co (erosion) bởi $B$.\n* Nói cách khác, Closing chính là phép giãn theo sau bởi phép co [[Trang 9]].\n\nPhép toán này có các đặc điểm quan trọng như tính lũy đẳng (idempotence) và có tác dụng làm mịn ảnh, nối các khe hở hẹp, cũng như loại bỏ các lỗ nhỏ trong ảnh nhị phân [[Trang 10]].\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Công thức phép toán Closing (A • B)\", \"back_text\": \"A • B = (A ⊕ B) ⊖ B (Phép giãn theo sau bởi phép co)\", \"category\": \"formula\", \"trigger_reason\": \"Đây là công thức cơ bản và quan trọng nhất của phép toán Closing trong xử lý ảnh hình thái học.\"}>>>",
+    "retrieval_latency_ms": 950.4310800002713,
+    "generation_latency_ms": 10697.962034000739
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_graphics::textbook_graphics_q04::What is the sequence of morphological operations used for no": {
+    "retrieved_pages": [
+      12,
+      11,
+      6,
+      23,
+      7
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi về quy trình lọc nhiễu trong xử lý ảnh nhị phân dựa trên tài liệu học tập của chúng ta.\n\nTheo tài liệu, phương pháp lọc nhiễu (Noise Removal) được thực hiện bằng cách kết hợp hai phép toán hình thái học cơ bản là **Opening** (Mở) và **Closing** (Đóng) [[Trang 12]].\n\n### 1. Quy trình thực hiện\nĐể loại bỏ nhiễu xung (impulse noise) bao gồm cả các điểm đen và trắng trên ảnh, quy trình được thực hiện theo các bước sau:\n* **Bước 1: Opening ($A \\circ B$):** Phép toán này giúp loại bỏ các điểm nhiễu nhỏ (các cấu trúc nhỏ hơn phần tử cấu trúc $B$) thông qua phép xói mòn (erosion), sau đó khôi phục lại kích thước của các đối tượng còn lại thông qua phép giãn nở (dilation) [[Trang 7]], [[Trang 12]].\n* **Bước 2: Closing ($A \\bullet B$):** Sau khi thực hiện Opening, các lỗ hổng (holes) có thể xuất hiện hoặc vẫn còn tồn tại. Phép Closing (giãn nở rồi xói mòn) được thực hiện tiếp theo để lấp đầy các lỗ hổng này và làm mịn các cấu trúc đối tượng [[Trang 12]].\n\n### 2. Biểu diễn toán học\nPhương pháp lọc nhiễu này được biểu diễn bằng công thức kết hợp giữa phép Opening và Closing như sau:\n\n$$(A \\circ B) \\bullet B$$\n\nTrong đó:\n* **Opening:** $A \\circ B = (A \\ominus B) \\oplus B$ [[Trang 6]].\n* **Closing:** $A \\bullet B = (A \\oplus B) \\ominus B$ [[Trang 23]].\n\nNếu xét chi tiết từng bước của quá trình lọc nhiễu để đảm bảo đối tượng giữ được kích thước chính xác sau khi loại bỏ nhiễu và lấp đầy lỗ hổng, công thức tổng quát là:\n\n$$(((A \\ominus B) \\oplus B) \\oplus B) \\ominus B$$\n\nGiải thích:\n* $A \\ominus B$: Xói mòn để loại bỏ nhiễu đen.\n* $(A \\ominus B) \\oplus B$: Giãn nở lần 1 để khôi phục kích thước.\n* $((A \\ominus B) \\oplus B) \\oplus B$: Giãn nở lần 2 để lấp đầy các lỗ hổng.\n* $(((A \\ominus B) \\oplus B) \\oplus B) \\ominus B$: Xói mòn lần cuối để đưa đối tượng về kích thước chuẩn [[Trang 12]].\n\nHy vọng lời giải thích này giúp bạn nắm vững quy trình lọc nhiễu trong xử lý ảnh!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Công thức lọc nhiễu bằng Morphological Filtering\", \"back_text\": \"Phương pháp lọc nhiễu là sự kết hợp giữa Opening và Closing: (A ∘ B) • B, trong đó Opening = (A ⊖ B) ⊕ B và Closing = (A ⊕ B) ⊖ B.\", \"category\": \"formula\", \"trigger_reason\": \"Đây là công thức cốt lõi để thực hiện lọc nhiễu trong xử lý ảnh nhị phân.\"}>>>",
+    "retrieval_latency_ms": 1212.802391999503,
+    "generation_latency_ms": 3122.3337139999785
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_graphics::textbook_graphics_q05::What is the mathematical formula for grayscale dilation, and": {
+    "retrieved_pages": [
+      16,
+      17,
+      20,
+      3,
+      19
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn tìm hiểu về xử lý ảnh. Dưới đây là giải đáp chi tiết về phép giãn ảnh xám (Grayscale Dilation) dựa trên tài liệu học tập của chúng ta.\n\n### 1. Công thức toán học của Grayscale Dilation\nPhép giãn ảnh xám được định nghĩa bằng công thức sau [[Trang 16]]:\n\n$$(I \\oplus H)(u, v) = \\max_{(i,j) \\in H} \\{I(u+i, v+j) + H(i, j)\\}$$\n\nTrong đó:\n*   $I$ là ma trận ảnh đầu vào.\n*   $H$ là bộ lọc (structuring element).\n*   $(u, v)$ là tọa độ điểm ảnh đang xét.\n*   $(i, j)$ là tọa độ các phần tử trong bộ lọc $H$.\n\n### 2. Cách tính toán kết quả\nĐể tính giá trị tại một điểm $(u, v)$ khi áp dụng bộ lọc $H$ lên ảnh $I$, bạn thực hiện theo các bước sau [[Trang 16]]:\n\n1.  **Đặt bộ lọc:** Đặt bộ lọc $H$ đè lên vùng tương ứng của ảnh $I$ tại vị trí $(u, v)$.\n2.  **Cộng giá trị:** Cộng giá trị của từng phần tử trong vùng ảnh $I$ đang bị bộ lọc che phủ với giá trị tương ứng của bộ lọc $H$ ($I + H$).\n3.  **Tìm giá trị cực đại:** Tìm giá trị lớn nhất (max) trong tất cả các kết quả vừa cộng được ở bước 2.\n4.  **Gán kết quả:** Đặt giá trị lớn nhất đó vào vị trí $(u, v)$ trong ảnh kết quả $I \\oplus H$.\n\n**Ví dụ minh họa:**\nNếu bạn có một vùng ảnh $I$ và bộ lọc $H$, bạn sẽ thực hiện phép cộng từng phần tử tương ứng, sau đó chọn giá trị lớn nhất trong bảng kết quả trung gian đó để làm giá trị cho điểm ảnh đầu ra [[Trang 16]]. Lưu ý rằng kết quả cuối cùng có thể là một giá trị âm tùy thuộc vào dữ liệu đầu vào.\n\nHy vọng giải thích này giúp bạn nắm vững cách vận hành của phép giãn ảnh xám! Nếu bạn cần thêm ví dụ cụ thể hoặc giải thích về phép co ảnh (Erosion), đừng ngần ngại hỏi mình nhé.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Công thức Grayscale Dilation\", \"back_text\": \"(I ⊕ H)(u, v) = max_{(i,j) ∈ H} {I(u+i, v+j) + H(i, j)}\", \"category\": \"formula\", \"trigger_reason\": \"Đây là công thức cốt lõi để thực hiện phép giãn ảnh xám trong xử lý ảnh.\"}>>>",
+    "retrieval_latency_ms": 893.9279860005627,
+    "generation_latency_ms": 6416.6363189997355
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_graphics::textbook_graphics_q06::Trong ngữ cảnh xử lý ảnh xám, phép giãn (dilation) và phép c": {
+    "retrieved_pages": [
+      20,
+      19,
+      15,
+      17,
+      9
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi về xử lý ảnh xám này!\n\nTrong ngữ cảnh xử lý ảnh xám (Grayscale Morphology), các phép toán giãn (dilation) và co (erosion) có thể được thực hiện với nhiều loại phần tử cấu trúc (structuring elements) khác nhau để đạt được các hiệu ứng hình ảnh mong muốn:\n\n1.  **Phần tử cấu trúc dạng đĩa (disk-shaped):** Đây là loại phần tử cấu trúc phổ biến, thường được sử dụng với các bán kính $r$ khác nhau (ví dụ: $r = 2.5, 5.0, 10.0$) để thực hiện giãn và co ảnh [[Trang 19]].\n2.  **Phần tử cấu trúc tự do (free-form structuring elements):** Ngoài dạng đĩa, các phép toán này còn có thể được thực hiện với các phần tử cấu trúc có hình dạng tự do, đa dạng khác nhau tùy thuộc vào mục đích xử lý cụ thể [[Trang 20]].\n3.  **Phần tử cấu trúc dạng lưới (ví dụ: $3 \\times 3$):** Trong các bài toán tính toán cụ thể, phần tử cấu trúc $H$ thường được biểu diễn dưới dạng ma trận (ví dụ ma trận $3 \\times 3$). Khi thiết kế các phần tử này, cần lưu ý phân biệt rõ ràng giữa giá trị $0$ (có đóng góp vào kết quả) và giá trị \"trống\" (don't care) [[Trang 15]].\n\nHy vọng thông tin này giúp bạn hiểu rõ hơn về các loại phần tử cấu trúc trong hình thái học ảnh xám!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Các loại phần tử cấu trúc trong Grayscale Morphology\", \"back_text\": \"Phần tử cấu trúc có thể là dạng đĩa (disk-shaped) với bán kính r, dạng tự do (free-form), hoặc dạng ma trận lưới (ví dụ 3x3) với các giá trị số cụ thể.\", \"category\": \"concept\", \"trigger_reason\": \"Người học cần nắm vững các dạng phần tử cấu trúc để áp dụng đúng trong xử lý ảnh.\"}>>>",
+    "retrieval_latency_ms": 907.1432519995142,
+    "generation_latency_ms": 2615.4047480013105
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_graphics::textbook_graphics_q07::What is the sequence of operations required to implement the": {
+    "retrieved_pages": [
+      23,
+      9,
+      12,
+      18,
+      6
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn trong việc tìm hiểu về các phép toán hình thái học (Morphological operations).\n\nDựa trên tài liệu học tập, phép toán **Closing** (đóng) trong xử lý ảnh nhị phân được thực hiện theo trình tự sau:\n\n1.  **Dilation** (Phép giãn): Đầu tiên, bạn thực hiện phép giãn ảnh $A$ với phần tử cấu trúc $B$ (ký hiệu là $A \\oplus B$).\n2.  **Erosion** (Phép co): Sau đó, bạn thực hiện phép co kết quả vừa thu được với cùng phần tử cấu trúc $B$.\n\nCông thức toán học của phép Closing được biểu diễn là:\n$$A \\bullet B = (A \\oplus B) \\ominus B$$\n[[Trang 9]]\n\nVề mặt triển khai lập trình, bạn có thể hình dung qua đoạn mã giả sau:\n```java\nvoid close(ImageProcessor I, int[][] H) {\n    dilate(I,H);\n    erode(I,H);\n}\n```\n[[Trang 23]]\n\nTóm lại, Closing chính là sự kết hợp của phép giãn theo sau bởi phép co [[Trang 9]]. Việc thực hiện theo trình tự này giúp lấp đầy các lỗ hổng nhỏ trong ảnh trong khi vẫn giữ nguyên kích thước tổng thể của các đối tượng.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Phép toán Closing trong hình thái học là gì?\", \"back_text\": \"Closing là phép toán thực hiện Dilation (giãn) trước, sau đó đến Erosion (co). Công thức: A • B = (A ⊕ B) ⊖ B.\", \"category\": \"formula\", \"trigger_reason\": \"Đây là công thức cốt lõi để thực hiện phép đóng ảnh, cần ghi nhớ để phân biệt với Opening.\"}>>>",
+    "retrieval_latency_ms": 954.8877090001042,
+    "generation_latency_ms": 2935.415883999667
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_graphics::textbook_graphics_q08::What is the procedure for filling an 8-connected boundary re": {
+    "retrieved_pages": [
+      27,
+      29,
+      28,
+      40,
+      38
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi về thuật toán điền đầy vùng (Region Filling) trong xử lý ảnh nhị phân.\n\nDựa trên tài liệu học tập, quy trình để điền đầy một vùng có đường biên 8-connected (8-connected boundary) được thực hiện như sau:\n\n### 1. Nguyên lý cơ bản\nĐể điền đầy một vùng bên trong đường biên, chúng ta bắt đầu từ một điểm ảnh gốc $\\mathbf{p}$ nằm bên trong vùng đó. Sau đó, chúng ta thực hiện phép toán giãn nở (dilation) lặp đi lặp lại với một phần tử cấu trúc (structuring element) phù hợp cho đến khi vùng được lấp đầy hoàn toàn [[Trang 27]].\n\n### 2. Công thức toán học\nQuá trình này được biểu diễn thông qua một chuỗi các tập hợp $X_0, X_1, X_2, \\dots, X_k$ sao cho:\n- $X_0 = \\{p\\}$ (điểm bắt đầu)\n- $X_n = (X_{n-1} \\oplus B) \\cap \\overline{A}$ [[Trang 28]]\n\nTrong đó:\n- $B$ là phần tử cấu trúc (structuring element) dạng chữ thập (cross-shaped) [[Trang 27]].\n- $\\overline{A}$ là phần bù của tập hợp biên $A$ (tập hợp các điểm ảnh biên).\n- Phép toán được lặp lại cho đến khi $X_k = X_{k+1}$, lúc này thuật toán dừng lại.\n\n### 3. Kết quả cuối cùng\nSau khi thuật toán hội tụ tại bước $k$, kết quả cuối cùng của vùng đã được điền đầy là hợp của tập hợp $X_k$ và tập hợp biên $A$:\n$$X_k \\cup A$$\n[[Trang 28]]\n\n**Tóm tắt các bước thực hiện:**\n1. Xác định điểm gốc $\\mathbf{p}$ nằm trong vùng cần điền.\n2. Sử dụng phần tử cấu trúc $B$ dạng chữ thập.\n3. Thực hiện phép giãn nở $X_{n-1} \\oplus B$ và lấy giao với phần bù của biên $\\overline{A}$ để đảm bảo quá trình điền không vượt ra ngoài đường biên.\n4. Lặp lại cho đến khi không còn điểm ảnh nào mới được thêm vào (điều kiện dừng $X_k = X_{k+1}$).\n\nHy vọng giải thích này giúp bạn nắm vững quy trình! Nếu bạn cần làm rõ thêm về các thành phần liên thông (Connected Components) hay cách gán nhãn vùng (Region Labeling), đừng ngần ngại hỏi mình nhé.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Công thức thuật toán Region Filling\", \"back_text\": \"X_n = (X_{n-1} \\oplus B) \\cap \\overline{A}, với X_0 = {p} và dừng lại khi X_k = X_{k+1}.\", \"category\": \"formula\", \"trigger_reason\": \"Đây là công thức cốt lõi để thực hiện thuật toán điền đầy vùng trong xử lý ảnh.\"}>>>",
+    "retrieval_latency_ms": 958.1459539986099,
+    "generation_latency_ms": 3409.0392109992536
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_graphics::textbook_graphics_q09::How is the skeleton of a binary image defined using the tabl": {
+    "retrieved_pages": [
+      30,
+      31,
+      29,
+      49,
+      25
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn tìm hiểu về phương pháp làm mảnh (Skeletonization) trong xử lý ảnh nhị phân.\n\nDựa trên tài liệu học tập, bộ khung (skeleton) của một ảnh nhị phân $A$ được xác định thông qua phương pháp của Lantuéjoul bằng cách sử dụng một chuỗi các phép toán hình thái học [[Trang 30, 31]].\n\n### Quy trình xác định Skeleton\nĐể xây dựng bộ khung, chúng ta thực hiện các bước sau:\n\n1. **Thực hiện chuỗi phép xói mòn (Erosions):**\n   Ta thực hiện liên tiếp các phép xói mòn lên ảnh $A$ với cùng một phần tử cấu trúc $B$ (structuring element) cho đến khi kết quả trở thành tập rỗng. Ký hiệu cho chuỗi này là $A \\ominus kB$ [[Trang 30]].\n\n2. **Tính toán các tập hiệu (Set differences):**\n   Tại mỗi bước $k$, ta thực hiện phép toán:\n   $$S_k = (A \\ominus kB) - ((A \\ominus kB) \\circ B)$$\n   Trong đó:\n   - $A \\ominus kB$ là phép xói mòn $k$ lần.\n   - $(A \\ominus kB) \\circ B$ là phép mở (opening) của kết quả xói mòn với phần tử cấu trúc $B$.\n   - Phép trừ tập hợp (set difference) giúp trích xuất các thành phần quan trọng tại mỗi cấp độ xói mòn [[Trang 30]].\n\n3. **Hợp nhất kết quả:**\n   Bộ khung cuối cùng của ảnh chính là hợp (union) của tất cả các tập hiệu thu được từ cột thứ 3 trong bảng thao tác [[Trang 30, 31]]:\n   $$\\text{Skeleton}(A) = \\bigcup_{k=0}^{N} [(A \\ominus kB) - ((A \\ominus kB) \\circ B)]$$\n   *(Với $N$ là bước mà tại đó $(A \\ominus kB) \\circ B$ trở thành tập rỗng).*\n\n### Tóm tắt bảng thao tác\n| Bước ($k$) | Phép xói mòn | Phép mở | Tập hiệu (Skeleton component) |\n| :--- | :--- | :--- | :--- |\n| 0 | $A$ | $A \\circ B$ | $A - (A \\circ B)$ |\n| 1 | $A \\ominus B$ | $(A \\ominus B) \\circ B$ | $(A \\ominus B) - ((A \\ominus B) \\circ B)$ |\n| 2 | $A \\ominus 2B$ | $(A \\ominus 2B) \\circ B$ | $(A \\ominus 2B) - ((A \\ominus 2B) \\circ B)$ |\n| $\\vdots$ | $\\vdots$ | $\\vdots$ | $\\vdots$ |\n\nPhương pháp này giúp thu gọn hình dạng của đối tượng trong ảnh nhị phân về dạng đường nét đơn giản nhất nhưng vẫn giữ được cấu trúc hình học cơ bản của đối tượng gốc.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Phương pháp Lantuéjoul trong Skeletonization\", \"back_text\": \"Là phương pháp xác định bộ khung của ảnh nhị phân bằng cách lấy hợp của các tập hiệu: (A ⊖ kB) - ((A ⊖ kB) ∘ B) cho đến khi kết quả phép mở bằng rỗng.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là định nghĩa cốt lõi của thuật toán làm mảnh được nêu trong tài liệu.\"}>>>",
+    "retrieval_latency_ms": 973.9479330000904,
+    "generation_latency_ms": 3348.4023679993697
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_graphics::textbook_graphics_q10::What are some examples of high-level vision tasks that invol": {
+    "retrieved_pages": [
+      34,
+      36,
+      35,
+      37,
+      24
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn tìm hiểu về các tác vụ thị giác máy tính (computer vision) dựa trên tài liệu học tập của chúng ta.\n\nDựa trên nội dung bài giảng về \"Morphology & Regions in Binary Images\", các tác vụ thị giác cấp cao (high-level vision tasks) nhằm nhận diện đối tượng trong ảnh đen trắng phẳng bao gồm các ví dụ cụ thể sau đây [[Trang 34]]:\n\n1.  **Nhận diện văn bản trên trang tài liệu:** Đây là quá trình xử lý các ảnh chụp tài liệu để trích xuất thông tin văn bản.\n2.  **Nhận diện các đối tượng trong ảnh:** Ví dụ như việc xác định các công cụ cơ khí (như búa, kìm, cờ lê, ốc vít) trong một bức ảnh nhị phân [[Trang 35], [Trang 36]].\n3.  **Xử lý ảnh kính hiển vi:** Nhận diện các cấu trúc sinh học, ví dụ như các tế bào máu trong ảnh chụp từ kính hiển vi [[Trang 34]].\n\n**Bản chất của các tác vụ này:**\nĐể thực hiện được các tác vụ trên, hệ thống thường cần chuyển đổi ảnh sang dạng nhị phân (đen và trắng), sau đó thực hiện các bước như nhóm các pixel liên kết lại với nhau để xác định các \"vùng nhị phân\" (binary regions) và so sánh chúng với các mô hình đối tượng đã biết để phân loại [[Trang 34], [Trang 36]].\n\nHy vọng thông tin này giúp bạn nắm rõ hơn về các ứng dụng thực tế của việc xử lý ảnh nhị phân!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Các tác vụ thị giác cấp cao (high-level vision tasks) trong ảnh nhị phân là gì?\", \"back_text\": \"Là các tác vụ nhận diện đối tượng như: văn bản trên trang tài liệu, các đối tượng trong ảnh (công cụ cơ khí), và các cấu trúc trong ảnh kính hiển vi (tế bào máu).\", \"category\": \"concept\", \"trigger_reason\": \"Đây là kiến thức nền tảng về ứng dụng của xử lý ảnh nhị phân trong tài liệu.\"}>>>",
+    "retrieval_latency_ms": 979.9405300000217,
+    "generation_latency_ms": 3203.176319000704
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_graphics::textbook_graphics_q11::Trong xử lý ảnh nhị phân, quy ước giá trị của hàm I(u, v) đư": {
+    "retrieved_pages": [
+      49,
+      50,
+      38,
+      51,
+      39
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này dựa trên tài liệu học tập.\n\nTrong xử lý ảnh nhị phân, quy ước giá trị của hàm $I(u, v)$ được định nghĩa cụ thể như sau [[Trang 38]]:\n\n$$\nI(u, v) = \\begin{cases} \n0 & \\text{nếu là pixel nền (background pixel)} \\\\ \n1 & \\text{nếu là pixel tiền cảnh (foreground pixel)} \\\\ \n2, 3, \\dots & \\text{nếu là nhãn vùng (region label)} \n\\end{cases}\n$$\n\n**Giải thích thêm:**\n*   **Pixel nền (0):** Đại diện cho các vùng không chứa đối tượng cần phân tích.\n*   **Pixel tiền cảnh (1):** Đại diện cho các đối tượng cần được gán nhãn trong ảnh.\n*   **Nhãn vùng (2, 3, ...):** Khi thuật toán thực hiện gán nhãn (labeling), các giá trị này được sử dụng để phân biệt các thành phần liên thông khác nhau trong ảnh. Quá trình này thường bắt đầu bằng việc tìm kiếm pixel tiền cảnh và lan truyền nhãn (propagating labels) sang các pixel lân cận [[Trang 49]], [[Trang 51]].\n\nHy vọng thông tin này giúp bạn nắm vững quy ước cơ bản trong xử lý ảnh nhị phân!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Quy ước giá trị hàm I(u, v) trong ảnh nhị phân\", \"back_text\": \"I(u, v) = 0 (nền), I(u, v) = 1 (tiền cảnh), I(u, v) >= 2 (nhãn vùng).\", \"category\": \"formula\", \"trigger_reason\": \"Đây là quy ước nền tảng để thực hiện các thuật toán gán nhãn vùng.\"}>>>",
+    "retrieval_latency_ms": 966.3957720003964,
+    "generation_latency_ms": 3831.460280000101
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_graphics::textbook_graphics_q12::Tại sao thuật toán Recursive Flood Filling lại không phù hợp": {
+    "retrieved_pages": [
+      41,
+      39,
+      44,
+      47,
+      42
+    ],
+    "response": "Chào bạn, mình rất vui được giải đáp thắc mắc này giúp bạn.\n\nDựa trên tài liệu học tập về thuật toán **Recursive Flood Filling** (tô màu đệ quy), lý do chính khiến thuật toán này không phù hợp với các hình ảnh có kích thước lớn nằm ở hai vấn đề kỹ thuật cốt lõi sau đây:\n\n### 1. Giới hạn về bộ nhớ ngăn xếp (Stack exhaustion)\nTrong thuật toán đệ quy, mỗi lần gọi hàm `flood_fill` sẽ tạo ra một khung ngăn xếp (stack frame) mới để lưu trữ trạng thái của hàm đó. \n* Độ sâu của đệ quy (recursion depth) tỉ lệ thuận với kích thước của vùng cần tô màu.\n* Khi hình ảnh có kích thước lớn, số lượng pixel cần xử lý tăng lên rất nhiều, dẫn đến việc ngăn xếp bị đầy nhanh chóng (stack overflow), gây lỗi chương trình [[Trang 41]].\n* Chính vì lý do này, phương pháp đệ quy thường chỉ được khuyến nghị sử dụng cho các hình ảnh có kích thước nhỏ (khoảng dưới $200 \\times 200$ pixel) [[Trang 41]].\n\n### 2. Hiệu suất tính toán thấp (Inefficiency)\nThuật toán đệ quy thực hiện kiểm tra các pixel lân cận một cách lặp đi lặp lại:\n* Mỗi pixel có thể bị kiểm tra lên đến 4 lần (tương ứng với 4 láng giềng: $(u-1, v), (u+1, v), (u, v-1), (u, v+1)$) [[Trang 41]].\n* Việc kiểm tra dư thừa này làm giảm đáng kể hiệu suất khi số lượng pixel trong ảnh lớn, khiến thuật toán trở nên chậm chạp so với các phương pháp khác như Depth-First (sử dụng stack tường minh) hoặc Breadth-First [[Trang 39]], [[Trang 42]].\n\nĐể khắc phục các nhược điểm này, người ta thường chuyển sang sử dụng các phiên bản không đệ quy như **Depth-First** (sử dụng cấu trúc dữ liệu Stack tường minh) hoặc **Breadth-First** để quản lý bộ nhớ hiệu quả hơn [[Trang 39]], [[Trang 42]].\n\nHy vọng giải thích này giúp bạn hiểu rõ hơn về hạn chế của thuật toán đệ quy trong xử lý ảnh!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Tại sao Recursive Flood Filling không dùng cho ảnh lớn?\", \"back_text\": \"Do độ sâu đệ quy tỉ lệ thuận với kích thước vùng ảnh, dễ gây tràn ngăn xếp (stack overflow) và hiệu suất thấp do kiểm tra lặp lại các pixel lân cận.\", \"category\": \"concept\", \"trigger_reason\": \"Người học đang tìm hiểu về hạn chế của thuật toán đệ quy trong xử lý ảnh.\"}>>>",
+    "retrieval_latency_ms": 907.8941209991171,
+    "generation_latency_ms": 4693.452989999059
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_graphics::textbook_graphics_q13::What are the two types of coherence that make the region fil": {
+    "retrieved_pages": [
+      45,
+      37,
+      44,
+      27,
+      39
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này dựa trên tài liệu học tập.\n\nTheo tài liệu về thuật toán **Region Filling Using Coherence**, thuật toán sẽ đạt hiệu quả cao nhất khi tận dụng được hai loại tính chất đồng nhất (coherence) sau đây [[Trang 45]]:\n\n1.  **Span coherence:** Các pixel nằm trên cùng một dòng quét (scanline) có cùng giá trị.\n2.  **Scan-line coherence:** Các dòng quét liên tiếp nhau có sự tương đồng.\n\nViệc tận dụng hai đặc điểm này giúp thuật toán tối ưu hóa quá trình xử lý các vùng (runs) trong ảnh thay vì phải kiểm tra từng pixel đơn lẻ, từ đó tăng tốc độ thực thi đáng kể.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Hai loại coherence giúp thuật toán Region Filling hiệu quả nhất là gì?\", \"back_text\": \"1. Span coherence (các pixel trên cùng scanline có giá trị giống nhau). 2. Scan-line coherence (các scanline liên tiếp có sự tương đồng).\", \"category\": \"concept\", \"trigger_reason\": \"Đây là kiến thức cốt lõi để hiểu về tối ưu hóa thuật toán Region Filling.\"}>>>",
+    "retrieval_latency_ms": 946.8302529985522,
+    "generation_latency_ms": 6820.236240999293
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_graphics::textbook_graphics_q14::What are the two steps involved in the sequential region lab": {
+    "retrieved_pages": [
+      48,
+      55,
+      37,
+      49,
+      52
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn tìm hiểu về thuật toán gán nhãn vùng tuần tự (Sequential Region Labeling) trong xử lý ảnh nhị phân.\n\nDựa trên tài liệu học tập, mình xin giải đáp câu hỏi của bạn như sau:\n\n### 1. Hai bước của thuật toán gán nhãn vùng tuần tự\nThuật toán này bao gồm hai bước chính để xác định và gán nhãn cho các vùng liên thông trong ảnh [[Trang 48]]:\n\n*   **Bước 1: Gán nhãn sơ bộ (Preliminary labeling):** Quét ảnh từ trên xuống dưới, từ trái sang phải. Tại mỗi điểm ảnh, thuật toán kiểm tra các điểm ảnh lân cận (theo kết nối 4 hoặc 8) để gán nhãn ban đầu. Nếu không có lân cận nào được gán nhãn, một nhãn mới sẽ được tạo ra; nếu có, nhãn của lân cận sẽ được sử dụng [[Trang 48]], [[Trang 55]].\n*   **Bước 2: Giải quyết xung đột nhãn (Resolving label collisions):** Trong quá trình quét, có thể xảy ra trường hợp một vùng được gán nhiều nhãn khác nhau tại các vị trí khác nhau. Bước này thực hiện nhóm các nhãn tương đương lại với nhau và thay thế chúng bằng một nhãn đại diện duy nhất (thường là nhãn nhỏ nhất) để đảm bảo tính nhất quán cho toàn bộ vùng liên thông [[Trang 48]], [[Trang 52]], [[Trang 55]].\n\n### 2. Tại sao thuật toán này được ưu tiên?\nMặc dù thuật toán này có độ phức tạp nhất định, đặc biệt là ở giai đoạn thứ hai (giải quyết xung đột nhãn), nhưng nó vẫn được ưu tiên sử dụng vì **yêu cầu về bộ nhớ thấp hơn** so với các phương pháp khác [[Trang 48]].\n\nViệc hiểu rõ quy trình này giúp bạn tối ưu hóa việc xử lý các vùng ảnh nhị phân một cách hiệu quả trong các ứng dụng thị giác máy tính.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Hai bước của thuật toán Sequential Region Labeling\", \"back_text\": \"1. Gán nhãn sơ bộ (Preliminary labeling): Quét ảnh và gán nhãn dựa trên các lân cận. 2. Giải quyết xung đột nhãn (Resolving label collisions): Nhóm các nhãn tương đương và thay thế bằng nhãn đại diện.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là kiến thức nền tảng về thuật toán gán nhãn vùng trong tài liệu.\"}>>>",
+    "retrieval_latency_ms": 926.9822099995508,
+    "generation_latency_ms": 7777.801983000245
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_graphics::textbook_graphics_q15::Trong quá trình gán nhãn sơ bộ (preliminary labeling), điều ": {
+    "retrieved_pages": [
+      52,
+      51,
+      50,
+      49,
+      53
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp thắc mắc về quá trình gán nhãn sơ bộ (preliminary labeling) trong xử lý ảnh nhị phân.\n\nTrong quá trình gán nhãn sơ bộ, khi thuật toán quét qua các pixel và gặp trường hợp một pixel có hai nhãn lân cận khác nhau (ví dụ: 2 và 5), các bước xử lý sau sẽ diễn ra:\n\n1.  **Lan truyền nhãn:** Một trong hai giá trị nhãn sẽ được chọn để lan truyền cho pixel hiện tại (trong ví dụ của tài liệu, nhãn 2 được chọn để lan truyền) [[Trang 52]].\n2.  **Ghi nhận xung đột:** Vì có sự xuất hiện của hai nhãn khác nhau tại cùng một vùng lân cận, hệ thống sẽ tiến hành ghi nhận một \"xung đột nhãn\" (label collision), cụ thể ở đây là cặp xung đột **<2, 5>** [[Trang 52]].\n\nViệc ghi nhận các xung đột này là rất quan trọng, vì đến cuối bước gán nhãn sơ bộ, tất cả các xung đột giữa các nhãn sẽ được tập hợp lại để xây dựng thành các cạnh của một đồ thị vô hướng, giúp xác định các thành phần liên thông thực sự trong ảnh [[Trang 53]].\n\nHy vọng giải thích này giúp bạn nắm rõ hơn về cơ chế xử lý xung đột nhãn!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Xung đột nhãn (Label Collision) trong gán nhãn sơ bộ là gì?\", \"back_text\": \"Là hiện tượng một pixel có các lân cận mang nhãn khác nhau. Khi đó, một nhãn được chọn để lan truyền và cặp nhãn khác biệt được ghi nhận lại để xử lý trong đồ thị các thành phần liên thông.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là khái niệm cốt lõi để hiểu cách thuật toán gán nhãn xử lý các vùng liên thông phức tạp.\"}>>>",
+    "retrieval_latency_ms": 1030.6352749994403,
+    "generation_latency_ms": 2796.7434389993286
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_ielts::textbook_ielts_q01::What specific topics are covered in the 'Topic banks' sectio": {
+    "retrieved_pages": [
+      3,
+      52,
+      41,
+      59,
+      62
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn tìm hiểu về cấu trúc nội dung của cuốn giáo trình này.\n\nDựa trên tài liệu học tập, phần **\"Topic banks: from easy to advanced\"** (từ trang 33 đến trang 58) bao gồm 10 chủ đề chính sau đây:\n\n1.  **Topic 1:** Personal Life, Family, and Relationships [[Trang 33]]\n2.  **Topic 2:** Education and Learning [[Trang 36]]\n3.  **Topic 3:** Work, Career, Business, and the Economy [[Trang 38]]\n4.  **Topic 4:** Daily Routine, Habits, Food, Health, Lifestyle, and Well-Being [[Trang 40]]\n5.  **Topic 5:** Travel, Places, City Life, Housing, and Transport [[Trang 44]]\n6.  **Topic 6:** Technology, Media, the Internet, and Artificial Intelligence [[Trang 46]]\n7.  **Topic 7:** Environment, Climate, Sustainability, and Public Issues [[Trang 48]]\n8.  **Topic 8:** Society, Government, Crime, and Public Policy [[Trang 50]]\n9.  **Topic 9:** Culture, Tourism, Entertainment, Media, and Globalisation [[Trang 53]]\n10. **Topic 10:** Describing Change, Comparison, Data, Processes, and Maps [[Trang 55]]\n\nHy vọng danh sách này giúp bạn có cái nhìn tổng quan để lên kế hoạch học tập hiệu quả hơn. Nếu bạn cần tìm hiểu sâu hơn về từ vựng hay các cấu trúc câu hữu ích trong từng chủ đề, đừng ngần ngại hỏi mình nhé!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"What are the 10 topics covered in the IELTS Vocabulary Topic banks?\", \"back_text\": \"1. Personal Life; 2. Education; 3. Work/Economy; 4. Lifestyle/Health; 5. Travel/Housing; 6. Tech/AI; 7. Environment; 8. Society/Policy; 9. Culture/Media; 10. Data/Processes/Maps.\", \"category\": \"concept\", \"trigger_reason\": \"Giúp người học ghi nhớ phạm vi kiến thức của giáo trình để ôn tập có hệ thống.\"}>>>",
+    "retrieval_latency_ms": 902.4204340003052,
+    "generation_latency_ms": 2738.564512001176
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_ielts::textbook_ielts_q02::Based on the vocabulary table provided, what is the meaning ": {
+    "retrieved_pages": [
+      9,
+      8,
+      15,
+      14,
+      10
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn học tập.\n\nDựa trên bảng từ vựng tại [[Trang 9]], tiền tố (prefix) **\"mis-\"** có nghĩa là **\"wrongly\"** (sai) hoặc **\"badly\"** (tệ/xấu).\n\nHai ví dụ về từ sử dụng tiền tố này là:\n1. **Misunderstand**: Hiểu lầm.\n2. **Mismanage**: Quản lý sai/quản lý kém.\n\nViệc nắm vững các tiền tố như \"mis-\" sẽ giúp bạn mở rộng vốn từ vựng một cách nhanh chóng và hiệu quả hơn đấy!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Tiền tố 'mis-'\", \"back_text\": \"Có nghĩa là 'wrongly' (sai) hoặc 'badly' (tệ/xấu). Ví dụ: misunderstand, mismanage.\", \"category\": \"concept\", \"trigger_reason\": \"Người học cần ghi nhớ ý nghĩa của tiền tố để hiểu cấu tạo từ và đoán nghĩa từ mới.\"}>>>",
+    "retrieval_latency_ms": 896.7176440000912,
+    "generation_latency_ms": 3366.5597939998406
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_ielts::textbook_ielts_q03::According to the vocabulary table in the textbook, what are ": {
+    "retrieved_pages": [
+      14,
+      17,
+      16,
+      30,
+      35
+    ],
+    "response": "Chào bạn! Dựa trên tài liệu học tập, dưới đây là ba từ thay thế trang trọng (formal) cho từ \"big\" mà bạn có thể sử dụng để nâng cấp vốn từ vựng của mình:\n\nTheo bảng từ vựng trong tài liệu, ba từ thay thế cho \"big\" là:\n1. **Major**\n2. **Significant**\n3. **Substantial**\n\nCác từ này được liệt kê tại [[Trang 14]] trong phần \"Vocabulary foundations\" để giúp bạn chuyển đổi từ ngôn ngữ nói thông thường sang văn phong viết trang trọng hoặc trung tính hơn.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Alternatives for 'big'\", \"back_text\": \"major, significant, substantial\", \"category\": \"term\", \"trigger_reason\": \"Giúp người học thay thế các tính từ thông dụng bằng từ vựng học thuật hơn trong IELTS.\"}>>>",
+    "retrieval_latency_ms": 1068.535336999048,
+    "generation_latency_ms": 6271.8472050000855
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_ielts::textbook_ielts_q04::According to the textbook, what is the primary reason many V": {
+    "retrieved_pages": [
+      27,
+      20,
+      21,
+      22,
+      14
+    ],
+    "response": "Chào bạn! Dựa trên tài liệu học tập, có một số lý do chính khiến nhiều người học Việt Nam gặp khó khăn trong việc cải thiện vốn từ vựng (lexical resource) cho kỳ thi IELTS:\n\n1.  **Học từ vựng theo danh sách cô lập:** Nhiều người học có thói quen ghi nhớ các danh sách \"từ vựng nâng cao\" mà không học cách sử dụng chúng trong các câu thực tế. Điều này dẫn đến việc ngôn ngữ nghe có vẻ gượng ép, không tự nhiên hoặc giống như đang sao chép từ các bài mẫu [[Trang 20]].\n2.  **Học từ vựng như các cặp dịch thuật đơn lẻ:** Người học thường học từ vựng dưới dạng các cặp dịch thuật tách biệt (isolated translation pairs) thay vì học theo cụm từ (collocations). Đây là lý do tại sao các câu văn dù đúng ngữ pháp nhưng vẫn nghe \"không thuận tai\" (slightly off) [[Trang 22]].\n3.  **Lạm dụng từ đồng nghĩa:** Người học thường lạm dụng các từ đồng nghĩa \"xấu\" từ các danh sách đã học thuộc lòng, hoặc thay đổi từ ngữ mà không hiểu rõ sự khác biệt về văn phong (register) [[Trang 27]].\n4.  **Bẫy dịch thuật trực tiếp (Direct-translation traps):** Nhiều lỗi sai không nằm ở ngữ pháp mà ở tư duy dịch thuật trực tiếp từ tiếng Việt sang tiếng Anh. Dù câu văn có thể hiểu được, nhưng nó không phải là tiếng Anh tự nhiên [[Trang 14]].\n5.  **Thiếu sự kết hợp từ (Collocations):** Việc không học các từ đi kèm với nhau (như 'serious concern', 'pose a risk') khiến người học phải xây dựng từng câu từ các từ đơn lẻ, làm giảm độ chính xác và sự trôi chảy [[Trang 22]].\n\nTóm lại, thay vì chạy theo những từ vựng khó, tài liệu khuyên bạn nên tập trung vào sự chính xác, tính phù hợp và học từ vựng theo cụm (collocations) để ngôn ngữ trở nên tự nhiên hơn [[Trang 20]], [[Trang 22]].\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Tại sao không nên học từ vựng theo danh sách cô lập?\", \"back_text\": \"Vì việc học từ đơn lẻ khiến người học thiếu khả năng sử dụng từ trong ngữ cảnh, dẫn đến ngôn ngữ nghe gượng ép, thiếu tự nhiên và dễ mắc lỗi collocations.\", \"category\": \"concept\", \"trigger_reason\": \"Người học cần hiểu bản chất của việc học từ vựng theo cụm (collocations) thay vì học từ đơn lẻ.\"}>>>",
+    "retrieval_latency_ms": 966.8281009999191,
+    "generation_latency_ms": 3599.000756999885
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_ielts::textbook_ielts_q05::Why is word-family control considered useful for IELTS Speak": {
+    "retrieved_pages": [
+      25,
+      24,
+      8,
+      9,
+      64
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn giải đáp thắc mắc này. Việc nắm vững \"word-family control\" (kiểm soát các dạng từ trong cùng một họ từ) là một kỹ năng cực kỳ quan trọng để nâng cao điểm số IELTS Speaking.\n\nDưới đây là những lý do tại sao kỹ năng này lại hữu ích cho các thí sinh:\n\n**1. Giúp bạn linh hoạt khi giao tiếp (Flexibility)**\nTrong lúc nói, nếu từ vựng chính xác mà bạn muốn dùng không xuất hiện ngay lập tức trong đầu, việc biết các dạng từ liên quan (danh từ, động từ, tính từ, trạng từ) cho phép bạn chuyển đổi sang một dạng khác để tiếp tục câu trả lời mà không bị ngắt quãng [[Trang 25]].\n\n**2. Hỗ trợ diễn đạt lại (Paraphrasing)**\nKỹ năng này giúp bạn diễn đạt lại ý tưởng một cách hiệu quả mà không làm thay đổi chủ đề hay ý nghĩa của câu. Điều này đặc biệt quan trọng trong Part 3 của bài thi Speaking, nơi các câu hỏi thường yêu cầu thảo luận trừu tượng và đòi hỏi khả năng diễn đạt lại nhanh chóng [[Trang 24], [Trang 25]].\n\n**3. Tránh lặp từ (Avoid Repetition)**\nCác câu hỏi của giám khảo hoặc các gợi ý trong đề bài thường sử dụng các dạng từ khác nhau của cùng một họ từ. Nếu bạn có thể linh hoạt chuyển đổi giữa các dạng (ví dụ: từ *educate* sang *education, educational, educated*), bạn sẽ tránh được việc lặp lại từ vựng, từ đó thể hiện được vốn từ phong phú (lexical range) [[Trang 24]].\n\n**4. Tăng độ chính xác và tự nhiên**\nViệc hiểu rõ cách sử dụng các dạng từ khác nhau giúp bạn tránh được những lỗi sai phổ biến khi đoán dạng từ (ví dụ: nhầm lẫn giữa tính từ và trạng từ như *economic* và *economically*) [[Trang 25]]. Tuy nhiên, bạn cần lưu ý rằng trong văn nói, các dạng từ đơn giản thường nghe tự nhiên hơn so với văn viết học thuật [[Trang 25]].\n\n**Lời khuyên nhỏ:** Để đạt hiệu quả tốt nhất, bạn không nên chỉ học từ đơn lẻ mà hãy học theo họ từ (word families) và cách kết hợp từ (collocations) đi kèm để biết cách sử dụng chúng trong câu một cách chính xác [[Trang 8], [Trang 24]].\n\nHy vọng giải thích này giúp bạn hiểu rõ hơn về tầm quan trọng của việc học theo họ từ!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Tại sao nên học từ vựng theo 'Word Families'?\", \"back_text\": \"Học theo họ từ giúp mở rộng vốn từ nhanh chóng, tăng khả năng diễn đạt lại (paraphrasing), tránh lặp từ và giúp bạn linh hoạt chuyển đổi các dạng từ (danh, động, tính, trạng) khi giao tiếp.\", \"category\": \"concept\", \"trigger_reason\": \"Người học cần hiểu bản chất lợi ích của việc học từ vựng theo hệ thống thay vì học từ đơn lẻ.\"}>>>",
+    "retrieval_latency_ms": 1019.0720949995011,
+    "generation_latency_ms": 3763.5720130001573
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_ielts::textbook_ielts_q06::What are some common traps for Vietnamese learners when usin": {
+    "retrieved_pages": [
+      29,
+      30,
+      27,
+      32,
+      34
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn trong quá trình ôn luyện IELTS. Việc nắm vững cách sử dụng ngôn ngữ đánh giá (evaluation) và mức độ (degree) là chìa khóa để nâng cao band điểm, tuy nhiên, người học Việt Nam thường gặp phải một số \"bẫy\" phổ biến sau đây:\n\nDựa trên tài liệu học tập, dưới đây là các lỗi thường gặp và cách khắc phục:\n\n### 1. Lạm dụng từ \"too\" thay cho \"very\"\nNhiều người học thường dùng \"too\" khi muốn nhấn mạnh (ví dụ: \"It is too good\"), nhưng trong tiếng Anh, \"too\" mang nghĩa tiêu cực, chỉ sự dư thừa hoặc một vấn đề gây cản trở. Bạn nên thay thế bằng các trạng từ chỉ mức độ phù hợp hơn [[Trang 30]].\n\n### 2. Sử dụng đánh giá mạnh mà thiếu lập luận hỗ trợ\nViệc đưa ra các nhận định mạnh mẽ như \"This is a terrible policy\" (Đây là một chính sách tồi tệ) mà không giải thích lý do tại sao sẽ khiến lập luận của bạn trở nên yếu ớt và thiếu thuyết phục [[Trang 30]].\n\n### 3. Lạm dụng các từ vựng \"cửa miệng\"\nNgười học thường bị mắc kẹt với các từ như *very, really, good, bad, big, important*. Mặc dù những từ này không sai, nhưng chúng không giúp bạn thể hiện được sự tinh tế (nuance) trong bài viết hoặc bài nói [[Trang 29]].\n\n### 4. Các lỗi về tư duy ngôn ngữ khác\n*   **Sử dụng từ đồng nghĩa một cách máy móc:** Việc thay đổi từ vựng nhưng không hiểu rõ sắc thái (register) hoặc tạo ra các câu diễn giải (paraphrase) có nghĩa rộng hơn hoặc hẹp hơn so với câu gốc là một lỗi rất phổ biến [[Trang 27]].\n*   **Lạm dụng từ vựng học thuật trong Speaking:** Một số bạn cố gắng đưa các cụm từ trong bài viết (essay) vào bài nói Part 1, khiến câu trả lời nghe không tự nhiên, giống như đang đọc kịch bản [[Trang 32]].\n*   **Sử dụng từ vựng không đúng ngữ cảnh:** Việc sử dụng các từ trang trọng với cách phát âm hoặc trọng âm sai sẽ làm giảm độ rõ ràng của thông tin truyền tải [[Trang 32]].\n\n---\n**Lời khuyên để cải thiện:**\n*   Thay vì dùng *very*, hãy sử dụng các trạng từ chỉ mức độ như: *highly, increasingly, relatively, comparatively* [[Trang 30]].\n*   Khi đánh giá một vấn đề, hãy sử dụng các tính từ chính xác hơn như: *beneficial, harmful, counterproductive, short-sighted* thay vì chỉ dùng *good* hay *bad* [[Trang 30]].\n\nHy vọng những thông tin này giúp bạn tránh được các lỗi trên và tự tin hơn trong bài thi IELTS!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Tại sao không nên dùng 'too' thay cho 'very'?\", \"back_text\": \"Từ 'too' mang nghĩa tiêu cực, chỉ sự dư thừa hoặc vấn đề gây cản trở, trong khi 'very' chỉ dùng để nhấn mạnh mức độ. Sử dụng sai sẽ làm thay đổi ý nghĩa câu.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là lỗi phổ biến nhất của người học Việt Nam được nêu trong tài liệu.\"}>>>",
+    "retrieval_latency_ms": 970.8972230000654,
+    "generation_latency_ms": 3708.397499998682
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_ielts::textbook_ielts_q07::What are the three practice sprint activities suggested for ": {
+    "retrieved_pages": [
+      36,
+      21,
+      32,
+      29,
+      28
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn tìm hiểu về các bài tập thực hành trong tài liệu.\n\nDựa trên nội dung của **Section 4: Advanced lexical range and precision**, có ba hoạt động \"Practice sprint\" được gợi ý để giúp bạn cải thiện vốn từ vựng và độ chính xác như sau [[Trang 36]]:\n\n1. **Lập danh sách đen (blacklist):** Liệt kê mười cụm từ mà bạn thường xuyên lạm dụng và viết hai phương án thay thế tốt hơn cho mỗi cụm từ đó.\n2. **Chỉnh sửa bài luận:** Chỉnh sửa một bài luận chỉ tập trung vào việc loại bỏ các từ vựng nghe như được dịch trực tiếp từ ngôn ngữ mẹ đẻ (translated-sounding vocabulary).\n3. **Luyện tập thay thế:** Thực hành thay thế các cụm từ mở đầu yếu (weak starter phrases) trong các câu trả lời nói (speaking answers).\n\nHy vọng những gợi ý này sẽ giúp bạn luyện tập hiệu quả hơn!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Làm thế nào để cải thiện 'lexical range and precision' trong IELTS?\", \"back_text\": \"1. Lập danh sách các từ lạm dụng để thay thế. 2. Chỉnh sửa bài viết để loại bỏ từ vựng dịch máy. 3. Thay thế các cụm từ mở đầu yếu trong bài nói.\", \"category\": \"concept\", \"trigger_reason\": \"Người học đang tìm hiểu về các phương pháp thực hành để nâng cao vốn từ vựng.\"}>>>",
+    "retrieval_latency_ms": 963.6650669999653,
+    "generation_latency_ms": 2112.351687001137
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_ielts::textbook_ielts_q08::What is the definition of 'knowledge gap' and how is it used": {
+    "retrieved_pages": [
+      41,
+      52,
+      53,
+      40,
+      60
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn trong việc học tập.\n\nDựa trên tài liệu học tập của chúng ta, dưới đây là thông tin về cụm từ \"knowledge gap\":\n\n*   **Định nghĩa:** \"Knowledge gap\" được hiểu là sự thiếu hụt kiến thức trong một lĩnh vực cụ thể [[Trang 41]].\n*   **Ví dụ:** \"The course helped me close a major knowledge gap.\" (Tạm dịch: Khóa học đã giúp tôi lấp đầy một lỗ hổng kiến thức lớn) [[Trang 41]].\n\nHy vọng giải đáp này giúp bạn nắm vững kiến thức hơn. Nếu bạn cần thêm thông tin gì, đừng ngần ngại hỏi mình nhé!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"knowledge gap\", \"back_text\": \"Missing knowledge in an area.\", \"category\": \"term\", \"trigger_reason\": \"Đây là một thuật ngữ quan trọng trong chủ đề Education and Learning cần ghi nhớ để sử dụng trong bài viết/nói IELTS.\"}>>>",
+    "retrieval_latency_ms": 967.334500999641,
+    "generation_latency_ms": 2454.080743000304
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_ielts::textbook_ielts_q09::What does the term 'sedentary lifestyle' mean according to t": {
+    "retrieved_pages": [
+      46,
+      45,
+      44,
+      47,
+      78
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn giải đáp thắc mắc về thuật ngữ này dựa trên tài liệu học tập.\n\nTheo tài liệu, **\"sedentary lifestyle\"** được định nghĩa là một lối sống có quá ít sự vận động thể chất [[Trang 46]].\n\nVề đối tượng thường gặp khó khăn với lối sống này, tài liệu chỉ ra rằng những người làm văn phòng (**office workers**) thường là nhóm người phải đối mặt với tình trạng này [[Trang 46]].\n\nHy vọng thông tin này giúp bạn hiểu rõ hơn về thuật ngữ trên! Nếu bạn cần thêm ví dụ hoặc giải thích về các từ vựng khác trong chủ đề sức khỏe và lối sống, đừng ngần ngại hỏi mình nhé.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"sedentary lifestyle\", \"back_text\": \"A lifestyle characterized by too little physical movement.\", \"category\": \"term\", \"trigger_reason\": \"Đây là một thuật ngữ quan trọng trong chủ đề sức khỏe và lối sống, thường xuất hiện trong các bài thi IELTS.\"}>>>",
+    "retrieval_latency_ms": 936.0131369994633,
+    "generation_latency_ms": 2177.6677630004997
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_ielts::textbook_ielts_q10::What are some common traps to avoid when discussing technolo": {
+    "retrieved_pages": [
+      50,
+      52,
+      27,
+      19,
+      65
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn trong quá trình ôn luyện IELTS. Khi thảo luận về chủ đề Công nghệ (Technology) trong bài thi IELTS, có một số \"bẫy\" phổ biến mà bạn cần lưu ý để tránh mất điểm đáng tiếc.\n\nDựa trên tài liệu học tập, dưới đây là những lưu ý quan trọng bạn cần ghi nhớ:\n\n### Các lỗi thường gặp (Common traps) khi nói về Công nghệ\nTheo tài liệu [[Trang 52]], bạn nên tránh các lỗi sau:\n\n1.  **Sử dụng từ ngữ quá chung chung:** Đừng nói \"information technology\" khi ý bạn chỉ đơn thuần muốn nói về \"technology\" (công nghệ nói chung). Việc dùng sai thuật ngữ sẽ khiến bài nói/viết của bạn thiếu sự chính xác.\n2.  **Lạm dụng từ \"addict\" và \"addicted\":** Thay vì dùng các từ này, bạn nên sử dụng các cụm từ diễn đạt sự phụ thuộc hoặc sử dụng quá mức (excessive use and dependence) để nghe tự nhiên và an toàn hơn trong văn phong học thuật.\n3.  **Coi AI là \"chìa khóa vạn năng\":** Đừng coi \"Artificial intelligence\" (trí tuệ nhân tạo) là giải pháp kỳ diệu cho mọi vấn đề. Hãy sử dụng nó một cách có chọn lọc và logic trong câu trả lời của mình.\n\n### Lời khuyên bổ sung để nâng cao chất lượng bài làm\nNgoài các lỗi trên, bạn cũng nên lưu ý về cách diễn đạt để bài làm trở nên chuyên nghiệp hơn:\n\n*   **Tránh lặp lại các cụm từ đã học thuộc lòng:** Tài liệu [[Trang 65]] nhấn mạnh rằng việc sử dụng quá thường xuyên các cụm từ đã học thuộc lòng hoặc cố gắng chèn ép các thành ngữ (idioms) không phù hợp với chủ đề sẽ làm giảm tính tự nhiên của bài nói.\n*   **Nâng cấp câu văn:** Thay vì dùng các câu cơ bản, hãy thử nâng cấp chúng. Ví dụ, thay vì nói *\"Technology has good and bad sides\"* (cơ bản), bạn có thể dùng *\"Technology brings major benefits, although it also creates new risks and inequalities\"* (nâng cao) [[Trang 19]].\n*   **Hiểu rõ bản chất:** Hãy chắc chắn rằng bạn có thể giải thích hoặc diễn giải lại (paraphrase) các từ vựng mình sử dụng nếu được hỏi, thay vì chỉ học vẹt [[Trang 65]].\n\nHy vọng những thông tin này giúp bạn tự tin hơn khi thảo luận về chủ đề Công nghệ! Nếu bạn cần thêm ví dụ về cách diễn đạt, đừng ngần ngại hỏi mình nhé.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Common traps when discussing technology in IELTS\", \"back_text\": \"1. Avoid 'information technology' for general tech. 2. Use 'excessive use/dependence' instead of 'addicted'. 3. Don't treat AI as a magic solution. 4. Avoid overusing memorized phrases.\", \"category\": \"concept\", \"trigger_reason\": \"Giúp người học ghi nhớ các lỗi sai phổ biến để tránh mất điểm trong bài thi IELTS.\"}>>>",
+    "retrieval_latency_ms": 919.7604020009749,
+    "generation_latency_ms": 3923.182567999902
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_ielts::textbook_ielts_q11::What does the phrase 'broaden perspective' mean according to": {
+    "retrieved_pages": [
+      40,
+      59,
+      57,
+      28,
+      6
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn trong quá trình học tập.\n\nDựa trên tài liệu *IELTS Vocabulary By Topics (2026 Edition)*, cụm từ **\"broaden perspective\"** được nhắc đến trong phần các câu nói hữu ích cho bài thi Nói (Speaking) [[Trang 59]].\n\nMặc dù tài liệu không đưa ra định nghĩa từ điển trực tiếp, nhưng thông qua ngữ cảnh sử dụng trong câu ví dụ: *\"I think people enjoy tourism not only because it is fun, but also because it broadens their perspective\"* [[Trang 59]], chúng ta có thể hiểu cụm từ này có nghĩa là:\n\n*   **Mở rộng tầm nhìn/quan điểm:** Việc tiếp cận với những trải nghiệm mới (như du lịch) giúp một người có cái nhìn rộng mở hơn, hiểu biết sâu sắc hơn hoặc thay đổi cách nhìn nhận về thế giới xung quanh thay vì chỉ giữ những suy nghĩ hạn hẹp ban đầu.\n\nĐây là một cụm từ rất hữu ích để bạn sử dụng khi muốn diễn đạt về lợi ích của việc học hỏi, đi du lịch hoặc tiếp xúc với các nền văn hóa khác nhau trong bài thi IELTS.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"broaden one's perspective\", \"back_text\": \"Mở rộng tầm nhìn hoặc quan điểm; có cái nhìn sâu sắc và bao quát hơn về thế giới hoặc một vấn đề.\", \"category\": \"term\", \"trigger_reason\": \"Đây là cụm từ hữu ích để nâng cao vốn từ vựng trong bài thi Speaking và Writing về chủ đề du lịch hoặc giáo dục.\"}>>>",
+    "retrieval_latency_ms": 944.7208889996546,
+    "generation_latency_ms": 2551.1841329989693
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_ielts::textbook_ielts_q12::What are the core principles to follow when describing maps ": {
+    "retrieved_pages": [
+      62,
+      61,
+      26,
+      29,
+      34
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn trong quá trình ôn luyện IELTS. Khi mô tả bản đồ (maps) trong bài thi IELTS Writing Task 1, bạn nên tuân thủ các nguyên tắc cốt lõi sau đây để bài viết đạt hiệu quả cao:\n\n1.  **Xác định các thay đổi:** Bạn cần chỉ rõ những gì đã thay đổi, những gì vẫn giữ nguyên và những khu vực nào đã được cải tạo/biến đổi [[Trang 62]].\n2.  **Sử dụng ngôn ngữ định vị chính xác:** Việc sử dụng các cụm từ chỉ vị trí một cách chính xác là rất quan trọng để người đọc hình dung được bố cục bản đồ [[Trang 62]].\n3.  **Nhóm các thay đổi:** Thay vì liệt kê rời rạc, các bài tập về bản đồ thường hiệu quả hơn nếu bạn nhóm các thay đổi theo khu vực hoặc theo chức năng của chúng [[Trang 62]].\n4.  **Tránh các lỗi phổ biến:**\n    *   Không nên sử dụng các từ chỉ hướng như \"trái\" (left) và \"phải\" (right) mà không có một điểm tham chiếu cố định.\n    *   Tránh viết dưới dạng ghi chú (note form), thay vào đó hãy viết thành các câu hoàn chỉnh và có sự liên kết [[Trang 62]].\n\n**Một số cấu trúc hữu ích bạn có thể áp dụng:**\n*   Để chỉ vị trí: \"The area to the north of...\" [[Trang 62]].\n*   Để mô tả sự thay đổi: \"The former farmland was converted into...\" [[Trang 62]].\n\nHy vọng những hướng dẫn này giúp bạn tự tin hơn khi làm bài tập về bản đồ!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Nguyên tắc cốt lõi khi mô tả bản đồ (Maps) trong IELTS Writing Task 1?\", \"back_text\": \"1. Xác định thay đổi, giữ nguyên và cải tạo. 2. Dùng ngôn ngữ định vị chính xác. 3. Nhóm thay đổi theo khu vực/chức năng. 4. Tránh dùng 'trái/phải' nếu không có điểm tham chiếu cố định và viết câu hoàn chỉnh.\", \"category\": \"concept\", \"trigger_reason\": \"Người học cần nắm vững phương pháp tiếp cận bài thi Map để tránh các lỗi diễn đạt phổ biến.\"}>>>",
+    "retrieval_latency_ms": 925.9464959995967,
+    "generation_latency_ms": 2586.115260999577
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_ielts::textbook_ielts_q13::According to the error correction drills, what is the correc": {
+    "retrieved_pages": [
+      68,
+      69,
+      80,
+      66,
+      79
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn trong quá trình học tập.\n\nDựa trên tài liệu \"Error correction drills\" trong giáo trình, câu \"My brother is very good in maths\" là một lỗi sai phổ biến về cách dùng giới từ đi kèm với tính từ.\n\nCách sửa đúng là: **\"My brother is very good at maths.\"** [[Trang 68]]\n\n**Giải thích:** Trong tiếng Anh, cấu trúc đúng để diễn tả sự giỏi về một lĩnh vực nào đó là \"to be good at + [danh từ/V-ing]\", không dùng giới từ \"in\" trong trường hợp này [[Trang 68]].\n\nHy vọng giải đáp này giúp bạn nắm vững hơn về cách sử dụng giới từ!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Cấu trúc diễn tả sự giỏi về một lĩnh vực\", \"back_text\": \"To be good at + [danh từ/V-ing] (Ví dụ: My brother is very good at maths.)\", \"category\": \"concept\", \"trigger_reason\": \"Người học đang nhầm lẫn giới từ đi kèm với tính từ 'good' trong ngữ cảnh chỉ năng lực.\"}>>>",
+    "retrieval_latency_ms": 886.9617620002828,
+    "generation_latency_ms": 1996.5817320007773
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_ielts::textbook_ielts_q14::What are the correct ways to quantify uncountable nouns like": {
+    "retrieved_pages": [
+      73,
+      74,
+      69,
+      68,
+      29
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn giải đáp thắc mắc về cách định lượng các danh từ không đếm được (uncountable nouns) dựa trên tài liệu học tập của chúng ta.\n\nTheo tài liệu, các danh từ không đếm được như **advice** và **equipment** không có dạng số nhiều (không thêm -s) và cần có các từ chỉ định lượng đi kèm để diễn đạt số lượng. Dưới đây là cách sử dụng chính xác:\n\n### 1. Đối với \"advice\"\nBạn không nên dùng \"advices\". Thay vào đó, hãy sử dụng các cách sau:\n*   **some advice** (một vài lời khuyên)\n*   **a piece of advice** (một lời khuyên)\n[[Trang 73]]\n\n### 2. Đối với \"equipment\"\nTương tự, bạn không nên dùng \"equipments\" (lưu ý: tài liệu cũng chỉ ra rằng câu *\"There are many equipments in the room\"* là sai và cần sửa thành *\"There is a lot of equipment in the room\"*) [[Trang 68]]. Cách định lượng chính xác là:\n*   **a piece of equipment** (một thiết bị)\n[[Trang 73]]\n\n### Tóm tắt quy tắc chung cho danh từ không đếm được:\n*   **Không dùng số nhiều:** Các danh từ như *homework, furniture, traffic, luggage, news, progress* không được thêm -s ở dạng thông thường [[Trang 73, 74]].\n*   **Sử dụng \"a piece of\":** Đây là cách phổ biến để đếm các danh từ không đếm được khi bạn cần chỉ định số lượng cụ thể (ví dụ: *a piece of information*, *a piece of luggage*) [[Trang 73, 74]].\n*   **Sử dụng các từ chỉ lượng chung:** Bạn có thể dùng *some* hoặc *a lot of* để chỉ số lượng mà không cần đếm cụ thể [[Trang 73, 74]].\n\nHy vọng giải thích này giúp bạn tự tin hơn khi sử dụng các danh từ này trong bài viết và bài nói của mình!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Cách định lượng danh từ không đếm được (uncountable nouns)\", \"back_text\": \"Không thêm -s. Sử dụng 'some', 'a lot of' hoặc cụm từ 'a piece of [noun]' để chỉ số lượng cụ thể.\", \"category\": \"concept\", \"trigger_reason\": \"Người học cần nắm vững quy tắc không thêm -s và cách dùng 'a piece of' cho danh từ không đếm được.\"}>>>",
+    "retrieval_latency_ms": 944.5198760004132,
+    "generation_latency_ms": 3096.1940979996143
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_ielts::textbook_ielts_q15::Theo tài liệu, làm thế nào để diễn đạt câu 'Công nghệ vừa có": {
+    "retrieved_pages": [
+      78,
+      52,
+      19,
+      50,
+      79
+    ],
+    "response": "Chào bạn! Để diễn đạt câu \"Công nghệ vừa có lợi vừa có hại\" một cách tự nhiên và ấn tượng trong tiếng Anh, bạn có thể tham khảo các cách diễn đạt được gợi ý trong tài liệu như sau:\n\n1. **Cách diễn đạt thông dụng và giàu hình ảnh:**\n   * \"Technology is a **double-edged sword**: it offers clear benefits, but it also creates new problems.\" [[Trang 78]]\n   * Bạn cũng có thể dùng ngắn gọn hơn trong văn nói: \"It is definitely a double-edged sword.\" [[Trang 52]]\n\n2. **Cách diễn đạt nâng cao (dùng cho bài viết IELTS):**\n   * \"Technology brings major benefits, although it also creates new risks and inequalities.\" [[Trang 19]]\n\n**Một số lưu ý nhỏ từ tài liệu để bạn sử dụng từ vựng chính xác hơn:**\n* Khi nói về công nghệ, hãy tránh dùng cụm từ \"information technology\" nếu ý bạn chỉ muốn nói chung về \"technology\" [[Trang 52]].\n* Bạn có thể nhấn mạnh bản chất vấn đề bằng câu: \"I think the real issue lies not in technology itself but in the way people use it.\" [[Trang 78]]\n\nHy vọng những gợi ý này giúp bạn tự tin hơn khi diễn đạt về chủ đề công nghệ!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Double-edged sword\", \"back_text\": \"Một thành ngữ dùng để chỉ một thứ gì đó vừa có lợi ích (ưu điểm) vừa có tác hại (nhược điểm) tiềm ẩn.\", \"category\": \"term\", \"trigger_reason\": \"Đây là cụm từ đắt giá để diễn đạt sự cân bằng giữa lợi và hại trong IELTS.\"}>>>",
+    "retrieval_latency_ms": 919.3434720000369,
+    "generation_latency_ms": 2503.2881959996303
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_machinelearning::textbook_machinelearning_q01::Bài toán phân tích giỏ hàng (Shopping Baskets) trong môn học": {
+    "retrieved_pages": [
+      3,
+      26,
+      8,
+      15,
+      18
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này!\n\nDựa trên tài liệu học tập của chúng ta, bài toán phân tích giỏ hàng (Shopping Baskets) trong môn Học máy cơ bản tập trung vào việc trả lời câu hỏi của nhà phân tích thị trường là: **\"Which items are frequently purchased together by my customers?\"** (tạm dịch: Những mặt hàng nào thường được khách hàng của tôi mua cùng nhau?) [[Trang 3]].\n\nĐây chính là nền tảng để chúng ta tiến hành khai phá các luật kết hợp nhằm hiểu rõ hơn về hành vi mua sắm của khách hàng.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Câu hỏi cốt lõi của bài toán phân tích giỏ hàng (Shopping Baskets)?\", \"back_text\": \"Which items are frequently purchased together by my customers? (Những mặt hàng nào thường được khách hàng mua cùng nhau?)\", \"category\": \"concept\", \"trigger_reason\": \"Đây là định nghĩa cơ bản nhất để hiểu về mục tiêu của luật kết hợp.\"}>>>",
+    "retrieval_latency_ms": 1239.5195660010359,
+    "generation_latency_ms": 1890.2626640010567
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_machinelearning::textbook_machinelearning_q02::Quy trình khai phá luật kết hợp bao gồm những bước chính nào": {
+    "retrieved_pages": [
+      6,
+      17,
+      7,
+      1,
+      5
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn tìm hiểu về quy trình khai phá luật kết hợp dựa trên tài liệu học tập.\n\nTheo sơ đồ luồng quy trình khai phá luật kết hợp được mô tả tại [[Trang 6]], quy trình này bao gồm 4 bước chính như sau:\n\n1.  **Tiền xử lý (Pre-processing):** Chuyển đổi dữ liệu thô (Raw Data) thành các phần tử quan tâm (Items of Interest).\n2.  **Khai phá (Mining):** Thực hiện các thuật toán khai phá trên các phần tử quan tâm để tìm ra các mối quan hệ giữa các phần tử (Relationships among Items), hay còn gọi là các luật (Rules).\n3.  **Hậu xử lý (Post-processing):** Đánh giá và tinh chỉnh các luật đã tìm được để đảm bảo tính hữu ích.\n4.  **Người dùng (User):** Kết quả cuối cùng được trình bày để người dùng sử dụng và đưa ra quyết định.\n\nBạn có thể hình dung luồng đi của dữ liệu như sau:\n**Raw Data** $\\rightarrow$ **Pre-processing** $\\rightarrow$ **Items of Interest** $\\rightarrow$ **Mining** $\\rightarrow$ **Relationships among Items (Rules)** $\\rightarrow$ **Post-processing** $\\rightarrow$ **User** [[Trang 6]].\n\nHy vọng giải đáp này giúp bạn nắm rõ hơn về quy trình tổng quan này!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Các bước chính trong quy trình khai phá luật kết hợp\", \"back_text\": \"1. Tiền xử lý (Pre-processing); 2. Khai phá (Mining); 3. Hậu xử lý (Post-processing); 4. Người dùng (User).\", \"category\": \"concept\", \"trigger_reason\": \"Đây là kiến thức nền tảng về quy trình tổng quan của môn học.\"}>>>",
+    "retrieval_latency_ms": 1034.2303960005665,
+    "generation_latency_ms": 3208.221233000586
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_machinelearning::textbook_machinelearning_q03::Dựa vào dữ liệu mẫu của AllElectronics, hãy liệt kê các mặt ": {
+    "retrieved_pages": [
+      8,
+      22,
+      34,
+      11,
+      27
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này dựa trên tài liệu học tập.\n\nDựa vào bảng dữ liệu giao dịch của AllElectronics được cung cấp trong tài liệu, tại giao dịch có mã **T800**, các mặt hàng (item_IDs) bao gồm: **I1, I2, I3, I5**.\n\nThông tin này được trích dẫn từ bảng dữ liệu giao dịch tại [[Trang 8]] và [[Trang 22]].\n\nHy vọng câu trả lời này giúp ích cho việc học tập của bạn!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Các mặt hàng trong giao dịch T800 (AllElectronics)\", \"back_text\": \"I1, I2, I3, I5\", \"category\": \"term\", \"trigger_reason\": \"Cần ghi nhớ dữ liệu mẫu để thực hành các thuật toán khai phá luật kết hợp như Apriori hoặc FP-Growth.\"}>>>",
+    "retrieval_latency_ms": 1011.0600089992658,
+    "generation_latency_ms": 2431.4585860010993
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_machinelearning::textbook_machinelearning_q04::Trong khai phá luật kết hợp, thế nào là một k-itemset?": {
+    "retrieved_pages": [
+      10,
+      9,
+      14,
+      16,
+      12
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này!\n\nTrong khai phá luật kết hợp, khái niệm **k-itemset** được định nghĩa dựa trên số lượng phần tử (item) có trong tập hợp đó. Cụ thể như sau:\n\n*   **Item (phần tử):** Là các đối tượng, mẫu hoặc phần tử đang được quan tâm trong tập dữ liệu [[Trang 10]].\n*   **Itemset (tập phần tử):** Là một tập hợp bao gồm các items [[Trang 10]].\n*   **k-itemset:** Là một tập hợp (itemset) chứa đúng $k$ phần tử [[Trang 10]].\n\nVí dụ, nếu bạn có một tập hợp gồm 3 phần tử như $\\{I_1, I_2, I_3\\}$, thì đó được gọi là một 3-itemset.\n\nHy vọng giải thích này giúp bạn nắm rõ hơn về các khái niệm cơ bản trong khai phá luật kết hợp!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"k-itemset là gì?\", \"back_text\": \"k-itemset là một tập hợp (itemset) chứa đúng k phần tử (items) trong khai phá luật kết hợp.\", \"category\": \"term\", \"trigger_reason\": \"Đây là khái niệm nền tảng để hiểu về cấu trúc dữ liệu trong khai phá luật kết hợp.\"}>>>",
+    "retrieval_latency_ms": 977.5464300000749,
+    "generation_latency_ms": 2388.07881700086
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_machinelearning::textbook_machinelearning_q05::Trong khai phá luật kết hợp, luật kết hợp (Association rule)": {
+    "retrieved_pages": [
+      12,
+      16,
+      14,
+      17,
+      9
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn tìm hiểu về khái niệm luật kết hợp trong môn Học máy cơ bản.\n\nDựa trên tài liệu học tập, luật kết hợp (**Association rule**) được định nghĩa như sau:\n\n*   **Định nghĩa cơ bản:** Luật kết hợp là quy tắc kết hợp có điều kiện giữa các tập phần tử, thể hiện mối liên hệ (có điều kiện) giữa chúng [[Trang 12]].\n*   **Ký hiệu:** Cho $A$ và $B$ là các tập phần tử, luật kết hợp giữa $A$ và $B$ được ký hiệu là $A \\rightarrow B$, trong đó $B$ xuất hiện trong điều kiện $A$ xuất hiện [[Trang 12]].\n*   **Biểu diễn:** Một luật kết hợp thường được biểu diễn kèm theo hai chỉ số quan trọng là độ hỗ trợ (support) và độ tin cậy (confidence): $A \\rightarrow B$ [support, confidence] [[Trang 16]].\n*   **Luật kết hợp mạnh (Strong association rule):** Một luật kết hợp $A \\rightarrow B$ được gọi là luật kết hợp mạnh nếu nó thỏa mãn đồng thời hai ngưỡng tối thiểu:\n    *   $\\text{Support}(A \\rightarrow B) \\ge \\text{min\\_sup}$\n    *   $\\text{Confidence}(A \\rightarrow B) \\ge \\text{min\\_conf}$ [[Trang 14]]\n\nHy vọng giải thích này giúp bạn nắm rõ bản chất của luật kết hợp. Nếu bạn cần thêm ví dụ hoặc công thức tính toán cụ thể, đừng ngần ngại hỏi mình nhé!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Luật kết hợp mạnh (Strong association rule) là gì?\", \"back_text\": \"Là luật kết hợp A -> B thỏa mãn đồng thời hai điều kiện: Support(A -> B) >= min_sup và Confidence(A -> B) >= min_conf.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là khái niệm cốt lõi để xác định các luật có giá trị trong khai phá dữ liệu.\"}>>>",
+    "retrieval_latency_ms": 992.2700030001579,
+    "generation_latency_ms": 3039.817733999371
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_machinelearning::textbook_machinelearning_q06::Một luật kết hợp A -> B được coi là luật kết hợp mạnh khi nà": {
+    "retrieved_pages": [
+      16,
+      17,
+      14,
+      12,
+      24
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này dựa trên tài liệu học tập nhé!\n\nTheo tài liệu, một luật kết hợp $A \\rightarrow B$ được coi là **luật kết hợp mạnh** (strong association rule) khi nó thỏa mãn đồng thời hai điều kiện về ngưỡng tối thiểu sau đây [[Trang 14]]:\n\n1.  **Độ hỗ trợ (Support):** $\\text{Support}(A \\rightarrow B) \\ge \\text{min\\_sup}$\n2.  **Độ tin cậy (Confidence):** $\\text{Confidence}(A \\rightarrow B) \\ge \\text{min\\_conf}$\n\nTrong đó:\n*   $\\text{Support}(A \\rightarrow B)$ được tính bằng $\\text{Support}(A \\cup B)$ [[Trang 16]].\n*   $\\text{Confidence}(A \\rightarrow B)$ được tính bằng công thức: $\\frac{\\text{Support}(A \\cup B)}{\\text{Support}(A)}$ [[Trang 16]].\n\nTóm lại, luật kết hợp mạnh là luật có cả độ hỗ trợ và độ tin cậy đều đạt hoặc vượt qua các ngưỡng tối thiểu (minimum support threshold và minimum confidence threshold) đã được thiết lập trước đó [[Trang 14]].\n\nHy vọng giải thích này giúp bạn nắm vững kiến thức!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Điều kiện để một luật kết hợp A -> B là luật kết hợp mạnh?\", \"back_text\": \"Luật A -> B là luật mạnh khi: Support(A -> B) >= min_sup VÀ Confidence(A -> B) >= min_conf.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là định nghĩa cốt lõi để xác định tính 'mạnh' của một luật kết hợp trong khai phá dữ liệu.\"}>>>",
+    "retrieval_latency_ms": 964.5800369999051,
+    "generation_latency_ms": 3777.1345540004404
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_machinelearning::textbook_machinelearning_q07::Điều kiện nào cần được thỏa mãn để tạo ra một luật kết hợp \"": {
+    "retrieved_pages": [
+      17,
+      24,
+      16,
+      14,
+      26
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này dựa trên tài liệu học tập.\n\nĐể tạo ra một luật kết hợp $s \\rightarrow (l-s)$ từ một tập phổ biến $l$ và tập con không rỗng $s$ của nó, điều kiện cần được thỏa mãn là độ tin cậy (confidence) của luật đó phải lớn hơn hoặc bằng ngưỡng độ tin cậy tối thiểu ($\\text{min\\_conf}$).\n\nCụ thể, theo tài liệu [[Trang 17]], công thức xác định điều kiện này là:\n\n$$\\frac{\\mathrm{Support\\_count}(l)}{\\mathrm{Support\\_count}(s)} \\ge \\text{min\\_conf}$$\n\nTrong đó:\n* $l$ là tập phổ biến đã cho.\n* $s$ là một tập con không rỗng của $l$.\n* $\\mathrm{Support\\_count}(l)$ là số lần xuất hiện của tập $l$ trong cơ sở dữ liệu.\n* $\\mathrm{Support\\_count}(s)$ là số lần xuất hiện của tập $s$ trong cơ sở dữ liệu.\n\nNgoài ra, để một luật được coi là \"luật kết hợp mạnh\", nó còn phải thỏa mãn thêm điều kiện về độ hỗ trợ tối thiểu ($\\text{min\\_sup}$) như đã nêu tại [[Trang 14]]:\n$$\\mathrm{support}(A \\rightarrow B) \\ge \\text{min\\_sup}$$\n\nHy vọng giải thích này giúp bạn nắm vững cách sinh luật kết hợp!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Điều kiện để tạo luật kết hợp s -> (l-s) từ tập phổ biến l?\", \"back_text\": \"Luật s -> (l-s) được tạo ra nếu thỏa mãn: Support_count(l) / Support_count(s) >= min_conf.\", \"category\": \"formula\", \"trigger_reason\": \"Đây là công thức cốt lõi để sinh luật kết hợp từ tập phổ biến.\"}>>>",
+    "retrieval_latency_ms": 929.575626998485,
+    "generation_latency_ms": 2704.4885479990626
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_machinelearning::textbook_machinelearning_q08::Trong giải thuật Apriori, bước nào được thực hiện để xác địn": {
+    "retrieved_pages": [
+      21,
+      20,
+      19,
+      27,
+      23
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn tìm hiểu về giải thuật Apriori!\n\nĐể xác định các tập phổ biến $L_k$ từ tập các ứng viên $C_k$ trong giải thuật Apriori, chúng ta thực hiện bước **quét cơ sở dữ liệu (scan transaction database)** để đếm số lần xuất hiện (support count) của từng ứng viên, sau đó so sánh với ngưỡng tối thiểu ($\\text{min\\_sup}$).\n\nCụ thể, quy trình này được thực hiện như sau:\n\n1.  **Quét cơ sở dữ liệu:** Sau khi đã sinh ra tập ứng viên $C_k$ (thông qua thủ tục `apriori_gen`), thuật toán sẽ duyệt qua từng giao dịch $t$ trong cơ sở dữ liệu $D$ để đếm số lần xuất hiện của các ứng viên trong $C_k$ [[Trang 20]].\n2.  **Lọc tập phổ biến:** Sau khi đã có số lần xuất hiện (count) của mỗi ứng viên, chúng ta thực hiện so sánh:\n    $$L_k = \\{c \\in C_k \\mid c.\\text{count} \\geq \\text{min\\_sup}\\}$$\n    Nói cách khác, chỉ những ứng viên nào có số lần xuất hiện lớn hơn hoặc bằng ngưỡng $\\text{min\\_sup}$ mới được giữ lại để trở thành tập phổ biến $L_k$ [[Trang 20]].\n\nTóm lại, đây là bước thứ 3 trong quy trình tổng quát của thuật toán: \"Scan transaction database để có được support của mỗi candidate k-itemset, so sánh $C_k$ với $\\text{min\\_sup}$ để thu được frequent k-itemset ($L_k$)\" [[Trang 19]].\n\nHy vọng giải thích này giúp bạn nắm rõ hơn về cách thức hoạt động của giải thuật!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Làm thế nào để xác định tập phổ biến L_k từ tập ứng viên C_k trong Apriori?\", \"back_text\": \"Quét cơ sở dữ liệu để đếm số lần xuất hiện (support count) của từng ứng viên trong C_k, sau đó giữ lại các ứng viên có count >= min_sup.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là bước cốt lõi để chuyển từ tập ứng viên sang tập phổ biến trong thuật toán Apriori.\"}>>>",
+    "retrieval_latency_ms": 1035.3990120001981,
+    "generation_latency_ms": 2404.8589390004054
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_machinelearning::textbook_machinelearning_q09::Trong sơ đồ minh họa giải thuật Apriori ở trang 23, giá trị ": {
+    "retrieved_pages": [
+      23,
+      27,
+      20,
+      22,
+      19
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp thắc mắc này!\n\nDựa trên thông tin được cung cấp trong tài liệu học tập, tại trang 23, giá trị **Min_sup** (độ hỗ trợ tối thiểu) cho giải thuật Apriori được thiết lập là **20%** [[Trang 23]].\n\nHy vọng thông tin này giúp ích cho quá trình học tập của bạn. Nếu bạn cần giải thích thêm về cách tính toán dựa trên giá trị này, đừng ngần ngại cho mình biết nhé!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Min_sup trong giải thuật Apriori là gì?\", \"back_text\": \"Min_sup (Minimum Support) là ngưỡng độ hỗ trợ tối thiểu được thiết lập để xác định các tập mục phổ biến (frequent itemsets) trong cơ sở dữ liệu giao dịch.\", \"category\": \"concept\", \"trigger_reason\": \"Người học đang tìm hiểu về tham số đầu vào của thuật toán Apriori.\"}>>>",
+    "retrieval_latency_ms": 947.717389999525,
+    "generation_latency_ms": 2796.1791429988807
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_machinelearning::textbook_machinelearning_q10::Tại sao giải thuật Apriori lại gây ra chi phí lớn khi kích t": {
+    "retrieved_pages": [
+      25,
+      21,
+      19,
+      20,
+      27
+    ],
+    "response": "Chào bạn, mình rất vui được giải đáp thắc mắc này của bạn về giải thuật Apriori.\n\nGiải thuật Apriori gây ra chi phí lớn khi kích thước các itemsets ($k$) tăng dần chủ yếu do hai nguyên nhân chính được đề cập trong tài liệu học tập như sau:\n\n1.  **Sự bùng nổ về số lượng tập dự tuyển (Candidate generation):**\n    Để tạo ra các tập ứng viên $C_k$ từ các tập phổ biến $L_{k-1}$, thuật toán phải thực hiện bước \"nối\" (join step). Theo tài liệu, một $k$-itemset cần ít nhất $2^k - 1$ itemsets dự tuyển trước đó [[Trang 25]]. Khi $k$ càng lớn, số lượng các tổ hợp ứng viên tiềm năng được sinh ra tăng lên rất nhanh, dẫn đến việc tiêu tốn tài nguyên bộ nhớ và thời gian xử lý để lưu trữ cũng như quản lý các tập này.\n\n2.  **Chi phí quét cơ sở dữ liệu (Database scanning):**\n    Thuật toán yêu cầu phải kiểm tra tập dữ liệu nhiều lần để đếm tần suất xuất hiện (support count) của các ứng viên. Cụ thể, nếu chúng ta đang khám phá các $k$-itemsets, hệ thống cần phải quét toàn bộ cơ sở dữ liệu giao dịch để xác định xem các ứng viên đó có thỏa mãn ngưỡng $\\text{min\\_sup}$ hay không [[Trang 19]], [[Trang 20]]. Việc phải thực hiện quét lại toàn bộ dữ liệu cho mỗi cấp độ $k$ tăng dần tạo ra chi phí tính toán rất lớn, đặc biệt khi cơ sở dữ liệu có kích thước khổng lồ [[Trang 25]].\n\nTóm lại, sự kết hợp giữa việc phải sinh ra một lượng lớn ứng viên và việc phải quét đi quét lại cơ sở dữ liệu nhiều lần chính là \"nút thắt\" khiến hiệu năng của Apriori giảm dần khi độ dài của các tập mục tăng lên.\n\nHy vọng lời giải thích này giúp bạn hiểu rõ hơn về bản chất của giải thuật!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Tại sao giải thuật Apriori tốn kém khi k tăng?\", \"back_text\": \"Do số lượng tập dự tuyển tăng theo hàm mũ (ít nhất 2^k - 1) và yêu cầu quét lại toàn bộ cơ sở dữ liệu cho mỗi cấp độ k.\", \"category\": \"concept\", \"trigger_reason\": \"Người học đang tìm hiểu về hạn chế hiệu năng của thuật toán Apriori.\"}>>>",
+    "retrieval_latency_ms": 1012.8096539992839,
+    "generation_latency_ms": 3058.853206999629
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_machinelearning::textbook_machinelearning_q11::Trong thuật toán Apriori được mô tả ở trang này, giá trị min": {
+    "retrieved_pages": [
+      27,
+      20,
+      23,
+      19,
+      22
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp thắc mắc về cách tính giá trị `mincount` trong thuật toán Apriori dựa trên tài liệu học tập.\n\nTheo nội dung tại **[[Trang 27]]**, giá trị `mincount` (ngưỡng hỗ trợ tối thiểu) được tính toán dựa trên công thức sau:\n\n$$\\text{mincount} = \\lceil \\text{min sup} * |D| \\rceil$$\n\nTrong đó:\n*   $\\text{min sup}$ là ngưỡng hỗ trợ tối thiểu (tỷ lệ phần trăm).\n*   $|D|$ là tổng số lượng giao dịch trong cơ sở dữ liệu.\n*   Ký hiệu $\\lceil \\dots \\rceil$ là hàm làm tròn lên (ceiling function).\n\n**Áp dụng với dữ liệu mẫu tại trang 27:**\n*   $\\text{min sup} = 25\\%$\n*   $|D| = 5$ (tổng số giao dịch từ T1 đến T5)\n\nPhép tính cụ thể như sau:\n$$\\text{mincount} = \\lceil 25\\% * 5 \\rceil = \\lceil 0.25 * 5 \\rceil = \\lceil 1.25 \\rceil = 2$$\n\nVậy, kết quả của `mincount` trong ví dụ này bằng **2**. Điều này có nghĩa là một tập mục được coi là phổ biến nếu nó xuất hiện ít nhất 2 lần trong cơ sở dữ liệu.\n\nHy vọng lời giải thích này giúp bạn nắm rõ hơn về cách xác định ngưỡng hỗ trợ trong thuật toán Apriori!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Công thức tính mincount trong thuật toán Apriori\", \"back_text\": \"mincount = ceil(min_sup * |D|), trong đó |D| là tổng số giao dịch và ceil là hàm làm tròn lên.\", \"category\": \"formula\", \"trigger_reason\": \"Đây là bước khởi đầu quan trọng để xác định các tập mục phổ biến trong thuật toán Apriori.\"}>>>",
+    "retrieval_latency_ms": 958.7153810007294,
+    "generation_latency_ms": 2646.7999319993396
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_machinelearning::textbook_machinelearning_q12::Trong giải thuật FP-Growth, các bước để xây dựng FP-tree đượ": {
+    "retrieved_pages": [
+      32,
+      31,
+      30,
+      33,
+      36
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn tìm hiểu về giải thuật FP-Growth. Đây là một giải thuật rất hiệu quả để khai phá tập phổ biến mà không cần tạo ra các tập ứng viên.\n\nDựa trên tài liệu học tập, các bước để xây dựng một cây FP-tree được thực hiện cụ thể như sau:\n\n### 1. Chuẩn bị dữ liệu (Tiền xử lý)\n*   **Quét cơ sở dữ liệu:** Đầu tiên, chúng ta cần quét toàn bộ cơ sở dữ liệu giao dịch $D$ một lần để thu thập tập hợp các mục phổ biến ($F$) và đếm tần suất xuất hiện (support count) của chúng [[Trang 32]].\n*   **Sắp xếp:** Sắp xếp các mục trong $F$ theo thứ tự giảm dần của tần suất xuất hiện. Danh sách này được gọi là $L$ [[Trang 32]].\n\n### 2. Khởi tạo cây\n*   Tạo nút gốc (root) của FP-tree và gán nhãn là \"null\" $\\{\\}$ [[Trang 32]], [[Trang 30]].\n\n### 3. Chèn các giao dịch vào cây\nVới mỗi giao dịch trong cơ sở dữ liệu, chúng ta thực hiện các bước sau:\n*   **Lọc và sắp xếp:** Chọn ra các mục phổ biến có trong giao dịch đó và sắp xếp chúng theo thứ tự đã xác định trong danh sách $L$ [[Trang 32]].\n*   **Chèn vào cây:** Gọi hàm `insert_tree` để chèn danh sách các mục đã sắp xếp vào cây:\n    *   Nếu cây hiện tại đã có một nút con $N$ có cùng tên với mục đang xét, ta tăng giá trị `support count` của nút $N$ lên $1$ [[Trang 32]].\n    *   Nếu chưa có, ta tạo một nút mới $N$, thiết lập `support count` bằng $1$, thiết lập liên kết cha-con và cập nhật cấu trúc `node-link` để kết nối với các nút có cùng tên mục khác trong cây [[Trang 32]].\n    *   Nếu giao dịch vẫn còn các mục phía sau, ta tiếp tục gọi đệ quy hàm `insert_tree` cho các mục còn lại đó [[Trang 32]].\n\n**Lưu ý quan trọng:** Các giao dịch có chung các mục sẽ tạo thành các nhánh có chung tiền tố (prefix), giúp cây FP-tree nén dữ liệu một cách hiệu quả [[Trang 30]].\n\nHy vọng phần giải thích này giúp bạn nắm rõ quy trình xây dựng FP-tree! Nếu bạn cần làm rõ thêm về bước khai phá cây (mining), đừng ngần ngại hỏi mình nhé.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Các bước chính xây dựng FP-tree\", \"back_text\": \"1. Quét DB tìm frequent 1-itemsets và sắp xếp theo support count giảm dần. 2. Tạo nút gốc 'null'. 3. Với mỗi giao dịch, sắp xếp các item theo thứ tự đã định và chèn vào cây, tăng support count hoặc tạo nút mới, cập nhật node-link.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là quy trình cốt lõi để bắt đầu giải thuật FP-Growth.\"}>>>",
+    "retrieval_latency_ms": 1015.0402449999092,
+    "generation_latency_ms": 6660.494273999575
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_machinelearning::textbook_machinelearning_q13::Trong giải thuật FP-Growth, các bước để xây dựng cây FP-tree": {
+    "retrieved_pages": [
+      32,
+      30,
+      31,
+      33,
+      36
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn tìm hiểu về giải thuật FP-Growth. Đây là một giải thuật rất hiệu quả để khai phá tập phổ biến mà không cần tạo ra các tập ứng viên.\n\nDựa trên tài liệu học tập, các bước để xây dựng cây FP-tree được thực hiện cụ thể như sau [[Trang 32]]:\n\n### 1. Thu thập và sắp xếp các mục phổ biến (Frequent items)\n*   **Quét cơ sở dữ liệu:** Đầu tiên, chúng ta quét toàn bộ cơ sở dữ liệu giao dịch $D$ một lần để thu thập tập hợp các mục phổ biến $F$ và đếm tần suất xuất hiện (support count) của chúng [[Trang 32]].\n*   **Sắp xếp:** Sắp xếp các mục trong $F$ theo thứ tự giảm dần của support count. Danh sách này được gọi là $L$ [[Trang 32]].\n\n### 2. Khởi tạo cây FP-tree\n*   Tạo nút gốc (root) của cây và gán nhãn là \"null\" [[Trang 32]].\n\n### 3. Chèn các giao dịch vào cây\nVới mỗi giao dịch trong cơ sở dữ liệu $D$, chúng ta thực hiện các bước sau:\n*   **Lọc và sắp xếp:** Chọn ra các mục phổ biến có trong giao dịch đó và sắp xếp chúng theo thứ tự đã xác định trong danh sách $L$ [[Trang 32]].\n*   **Chèn vào cây:** Gọi hàm `insert_tree` để chèn danh sách các mục đã sắp xếp vào cây:\n    *   Nếu cây hiện tại có một nút con $N$ trùng với mục đang xét, ta tăng giá trị `count` của nút $N$ lên 1 [[Trang 32]].\n    *   Nếu không có nút con nào trùng, ta tạo một nút mới $N$ với `count = 1`, thiết lập liên kết cha-con và cập nhật cấu trúc `node-link` để kết nối các nút có cùng tên mục với nhau [[Trang 32]].\n    *   Nếu giao dịch vẫn còn các mục phía sau, ta tiếp tục gọi đệ quy hàm `insert_tree` cho các mục còn lại đó với nút $N$ làm gốc mới [[Trang 32]].\n\n**Một số lưu ý quan trọng:**\n*   Mỗi giao dịch sẽ tương ứng với một nhánh của cây FP-tree [[Trang 30]].\n*   Các giao dịch có chung các mục sẽ tạo thành các nhánh có chung tiền tố (prefix), giúp cây tối ưu hóa không gian lưu trữ [[Trang 30]].\n\nHy vọng phần giải thích này giúp bạn nắm vững quy trình xây dựng cây FP-tree!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Các bước chính xây dựng FP-tree\", \"back_text\": \"1. Quét DB tìm frequent items và sắp xếp theo support count giảm dần. 2. Tạo nút gốc 'null'. 3. Với mỗi giao dịch, sắp xếp các mục theo thứ tự đã định và chèn vào cây, cập nhật count và node-link.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là quy trình cốt lõi của giải thuật FP-Growth cần ghi nhớ để thực hiện bài tập.\"}>>>",
+    "retrieval_latency_ms": 936.576074000186,
+    "generation_latency_ms": 4585.103409001022
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_machinelearning::textbook_machinelearning_q14::Dựa vào bảng dữ liệu của giải thuật FP-Growth, hãy cho biết ": {
+    "retrieved_pages": [
+      34,
+      36,
+      27,
+      30,
+      35
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này dựa trên tài liệu học tập về giải thuật FP-Growth.\n\nDựa vào bảng thống kê tần suất xuất hiện (support count) của các item trong tập dữ liệu được cung cấp tại [[Trang 34]], chúng ta có kết quả cụ thể như sau:\n\n*   **Item I2**: 7 lần\n*   **Item I1**: 6 lần\n*   **Item I3**: 6 lần\n*   **Item I4**: 2 lần\n*   **Item I5**: 2 lần\n\nCác giá trị này được xác định sau khi đã đếm tổng số lần xuất hiện của từng item trong tất cả các giao dịch (từ T100 đến T900) và là cơ sở quan trọng để sắp xếp thứ tự các item trước khi xây dựng cây FP-tree [[Trang 30]], [[Trang 34]].\n\nHy vọng thông tin này giúp bạn nắm vững hơn về bước đầu tiên trong giải thuật FP-Growth!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Các bước cơ bản của giải thuật FP-Growth là gì?\", \"back_text\": \"1. Tìm các frequent 1-itemsets; 2. Sắp xếp các item theo thứ tự giảm dần của support count; 3. Xây dựng FP-tree; 4. Khai thác các tập mục phổ biến từ FP-tree thông qua Conditional Pattern Base và Conditional FP-tree.\", \"category\": \"concept\", \"trigger_reason\": \"Người học đang tìm hiểu về các bước thực hiện của giải thuật FP-Growth.\"}>>>",
+    "retrieval_latency_ms": 897.3440199988545,
+    "generation_latency_ms": 2347.4925119990075
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_machinelearning::textbook_machinelearning_q15::Dựa vào bảng giải thuật FP-Growth, hãy liệt kê các Frequent ": {
+    "retrieved_pages": [
+      36,
+      34,
+      24,
+      27,
+      33
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này dựa trên tài liệu học tập về giải thuật FP-Growth.\n\nDựa vào bảng dữ liệu về giải thuật FP-Growth tại [[Trang 36]], các **Frequent Patterns** (tập phổ biến) được tạo ra từ **Item I5** là:\n\n*   $\\{I2, I5\\}$ với support count là $2$.\n*   $\\{I1, I5\\}$ với support count là $2$.\n*   $\\{I2, I1, I5\\}$ với support count là $2$.\n\nĐể có được kết quả này, giải thuật đã thực hiện xây dựng *Conditional Pattern Base* cho $I5$ là $\\{\\{I2, I1: 1\\}, \\{I2, I1, I3: 1\\}\\}$, từ đó rút gọn thành *Conditional FP-tree* là $\\langle I2: 2, I1: 2 \\rangle$ [[Trang 36]].\n\nHy vọng thông tin này giúp bạn hiểu rõ hơn về cách trích xuất các tập phổ biến trong giải thuật FP-Growth!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Conditional Pattern Base là gì trong FP-Growth?\", \"back_text\": \"Là tập hợp các tiền tố (prefix paths) của một item trong cây FP-tree, cùng với số lần xuất hiện (support count) của chúng, được dùng để xây dựng cây FP-tree điều kiện (Conditional FP-tree).\", \"category\": \"concept\", \"trigger_reason\": \"Đây là khái niệm cốt lõi để hiểu cách FP-Growth sinh ra các tập phổ biến.\"}>>>",
+    "retrieval_latency_ms": 911.1884070007363,
+    "generation_latency_ms": 2853.6005719997775
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_imageprocessing::textbook_imageprocessing_q01::Tập hợp B được định nghĩa như thế nào trong ví dụ về phép to": {
+    "retrieved_pages": [
+      2,
+      3,
+      6,
+      4,
+      16
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này!\n\nTrong ví dụ về phép toán Dilation được trình bày trong tài liệu học tập, tập hợp $B$ (đóng vai trò là phần tử cấu trúc - structuring element) được định nghĩa là một tập hợp các tọa độ điểm trên lưới $3 \\times 3$ với tâm tại $(0, 0)$.\n\nCụ thể, tập hợp $B$ bao gồm các tọa độ sau:\n$$B = \\{(0, 0), (1, 1), (-1, 1), (1, -1), (-1, -1)\\}$$\n\nThông tin này được trích dẫn từ tài liệu học tập [[Trang 2]].\n\nHy vọng lời giải đáp này giúp bạn nắm rõ hơn về cấu trúc của tập hợp $B$ trong phép toán Dilation!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Định nghĩa tập hợp B trong ví dụ Dilation\", \"back_text\": \"B = {(0, 0), (1, 1), (-1, 1), (1, -1), (-1, -1)}\", \"category\": \"formula\", \"trigger_reason\": \"Đây là phần tử cấu trúc cơ bản được sử dụng để minh họa phép toán Dilation trong tài liệu.\"}>>>",
+    "retrieval_latency_ms": 908.8705829999526,
+    "generation_latency_ms": 2457.2580930016557
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_imageprocessing::textbook_imageprocessing_q02::Phép toán Erosion (A ⊖ B) được định nghĩa như thế nào dựa tr": {
+    "retrieved_pages": [
+      4,
+      5,
+      6,
+      9,
+      17
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp thắc mắc về phép toán Erosion trong xử lý ảnh.\n\nDựa trên tài liệu học tập, phép toán **Erosion** (phép co) của tập hợp $A$ bởi phần tử cấu trúc $B$ được định nghĩa như sau:\n\n### 1. Định nghĩa toán học\nPhép Erosion của $A$ bởi $B$ được ký hiệu là $A \\ominus B$ và được định nghĩa là tập hợp các điểm $w$ sao cho khi dịch chuyển phần tử cấu trúc $B$ đến vị trí $w$ (ký hiệu là $B_w$), thì $B_w$ vẫn nằm trọn vẹn trong tập hợp $A$ [[Trang 4]]:\n\n$$A \\ominus B = \\{w : B_w \\subseteq A\\}$$\n\n### 2. Cách hiểu dựa trên các lần xuất hiện của B trong A\nĐể thực hiện phép Erosion, chúng ta có thể hiểu theo các bước sau:\n* **Tìm kiếm:** Xác định tất cả các vị trí mà phần tử cấu trúc $B$ có thể \"khớp\" hoàn toàn vào bên trong ảnh $A$ [[Trang 4]].\n* **Đánh dấu tâm:** Tại mỗi vị trí mà $B$ khớp với $A$, chúng ta đánh dấu điểm tâm (origin) của $B$ tại vị trí đó [[Trang 5]].\n* **Kết quả:** Kết quả cuối cùng của phép Erosion $A \\ominus B$ chính là tập hợp (hợp) của tất cả các điểm tâm đã được đánh dấu từ các lần khớp đó [[Trang 5]].\n\nNói một cách đơn giản, phép Erosion giúp ta tìm ra những vùng trong ảnh $A$ mà phần tử cấu trúc $B$ có thể nằm gọn bên trong, và kết quả là một tập hợp các điểm đại diện cho các vị trí đó.\n\nHy vọng giải thích này giúp bạn nắm vững bản chất của phép toán này!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Định nghĩa phép Erosion (A ⊖ B)\", \"back_text\": \"A ⊖ B = {w : B_w ⊆ A}. Là tập hợp các điểm w sao cho khi dịch chuyển phần tử cấu trúc B đến w, B_w nằm trọn trong A.\", \"category\": \"formula\", \"trigger_reason\": \"Đây là định nghĩa cốt lõi của phép toán Erosion trong xử lý ảnh.\"}>>>",
+    "retrieval_latency_ms": 958.7372590012819,
+    "generation_latency_ms": 3504.7470289991907
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_imageprocessing::textbook_imageprocessing_q03::Phép toán Closing của tập hợp A bởi phần tử cấu trúc B được ": {
+    "retrieved_pages": [
+      9,
+      6,
+      10,
+      13,
+      12
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này!\n\nDựa trên tài liệu học tập, phép toán **Closing** (phép đóng) của tập hợp $A$ bởi phần tử cấu trúc $B$ được định nghĩa là phép giãn (dilation) theo sau bởi phép co (erosion).\n\nCông thức toán học của phép Closing được biểu diễn như sau:\n\n$$A \\bullet B = (A \\oplus B) \\ominus B$$\n\nTrong đó:\n* $A \\oplus B$ là phép giãn (dilation) của $A$ bởi $B$.\n* $(A \\oplus B) \\ominus B$ là kết quả của phép giãn sau đó thực hiện phép co (erosion) trên kết quả đó [[Trang 9]].\n\nPhép toán này có vai trò quan trọng trong xử lý ảnh như làm mịn biên, nối các khe hở hẹp, các vịnh nhỏ và loại bỏ các lỗ nhỏ trong ảnh [[Trang 10]].\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Định nghĩa phép toán Closing (A • B)\", \"back_text\": \"A • B = (A ⊕ B) ⊖ B. Đây là phép giãn (dilation) theo sau bởi phép co (erosion).\", \"category\": \"formula\", \"trigger_reason\": \"Đây là công thức nền tảng của phép toán hình thái học Closing.\"}>>>",
+    "retrieval_latency_ms": 961.9239210005617,
+    "generation_latency_ms": 2230.636415000845
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_imageprocessing::textbook_imageprocessing_q04::What is the mathematical formula for the noise removal metho": {
+    "retrieved_pages": [
+      12,
+      6,
+      9,
+      23,
+      11
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này!\n\nDựa trên tài liệu học tập về xử lý ảnh (Image Processing), phương pháp loại bỏ nhiễu bằng cách kết hợp phép toán **Opening** (mở) theo sau bởi phép toán **Closing** (đóng) được biểu diễn bằng công thức toán học như sau:\n\n$$(A \\circ B) \\bullet B$$\n\nTrong đó:\n* $A$ là ảnh gốc bị nhiễu.\n* $B$ là phần tử cấu trúc (structuring element).\n* Phép toán **Opening** được định nghĩa là: $A \\circ B = (A \\ominus B) \\oplus B$ [[Trang 6]].\n* Phép toán **Closing** được định nghĩa là: $A \\bullet B = (A \\oplus B) \\ominus B$ [[Trang 9]].\n\nPhương pháp này giúp làm sạch ảnh bằng cách loại bỏ các nhiễu xung (impulse noise) thông qua việc thực hiện liên tiếp các phép toán hình thái học [[Trang 12]].\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Công thức toán học của phương pháp loại bỏ nhiễu bằng Opening theo sau bởi Closing?\", \"back_text\": \"(A ∘ B) • B, trong đó A là ảnh gốc và B là phần tử cấu trúc.\", \"category\": \"formula\", \"trigger_reason\": \"Đây là công thức cốt lõi để kết hợp các phép toán hình thái học trong xử lý nhiễu ảnh.\"}>>>",
+    "retrieval_latency_ms": 969.8411140016105,
+    "generation_latency_ms": 2585.7998479987145
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_imageprocessing::textbook_imageprocessing_q05::What is the mathematical formula for grayscale dilation (I ⊕": {
+    "retrieved_pages": [
+      16,
+      17,
+      20,
+      3,
+      14
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn trong việc học tập.\n\nDựa trên tài liệu học tập của chúng ta, công thức toán học cho phép giãn ảnh xám (Grayscale Dilation) được định nghĩa như sau:\n\n$$(I \\oplus H)(u, v) = \\max_{(i,j) \\in H} \\{I(u+i, v+j) + H(i, j)\\}$$\n\nTrong đó:\n* $I$ là ma trận ảnh đầu vào.\n* $H$ là bộ lọc (structuring element).\n* Phép toán thực hiện bằng cách cộng giá trị của bộ lọc $H$ vào vùng ảnh tương ứng, sau đó lấy giá trị lớn nhất (max) [[Trang 16]].\n\nHy vọng thông tin này giúp ích cho quá trình học tập của bạn!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Công thức Grayscale Dilation (I ⊕ H)(u, v)\", \"back_text\": \"(I ⊕ H)(u, v) = max_{(i,j) ∈ H} {I(u+i, v+j) + H(i, j)}\", \"category\": \"formula\", \"trigger_reason\": \"Đây là công thức cốt lõi để thực hiện phép giãn ảnh xám trong xử lý ảnh.\"}>>>",
+    "retrieval_latency_ms": 896.805800999573,
+    "generation_latency_ms": 2520.834831000684
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_imageprocessing::textbook_imageprocessing_q06::Phép toán giãn và co ảnh xám (Grayscale dilation and erosion": {
+    "retrieved_pages": [
+      20,
+      15,
+      19,
+      17,
+      14
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi về các loại phần tử cấu trúc (structuring elements) trong phép toán hình thái học ảnh xám.\n\nDựa trên tài liệu học tập, các phép toán giãn (dilation) và co (erosion) ảnh xám có thể được thực hiện với nhiều loại phần tử cấu trúc khác nhau, cụ thể như sau:\n\n1.  **Phần tử cấu trúc dạng tự do (free-form structuring elements):** Các phép toán này có thể áp dụng với các phần tử cấu trúc có hình dạng tự do, đa dạng để đạt được các hiệu ứng xử lý ảnh khác nhau [[Trang 20]].\n2.  **Phần tử cấu trúc dạng đĩa (disk-shaped structuring elements):** Tài liệu minh họa việc sử dụng phần tử cấu trúc dạng đĩa với các bán kính $r$ khác nhau (ví dụ: $r = 2.5, 5.0, 10.0$) để thực hiện giãn và co ảnh xám [[Trang 19]].\n3.  **Phần tử cấu trúc dạng lưới (ví dụ: $3 \\times 3$):** Trong quá trình tính toán cụ thể, phần tử cấu trúc thường được biểu diễn dưới dạng ma trận (ví dụ ma trận $3 \\times 3$ chứa các giá trị số) [[Trang 15]], [[Trang 17]].\n\n**Một số lưu ý quan trọng về phần tử cấu trúc trong ảnh xám:**\n*   Đối với ảnh xám, phần tử cấu trúc chứa các giá trị thực (real values), các giá trị này có thể là số âm hoặc bằng $0$ [[Trang 14]].\n*   Cần phân biệt rõ giữa giá trị $0$ và giá trị \"trống\" (don't care) khi thiết kế phần tử cấu trúc, vì các phần tử có giá trị $0$ vẫn đóng góp vào kết quả tính toán [[Trang 15]].\n\nHy vọng thông tin này giúp bạn hiểu rõ hơn về cách lựa chọn phần tử cấu trúc trong xử lý ảnh xám!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Các loại phần tử cấu trúc trong Grayscale Morphology\", \"back_text\": \"Phần tử cấu trúc trong ảnh xám có thể là dạng tự do (free-form), dạng đĩa (disk-shaped) với bán kính r, hoặc dạng lưới (ví dụ 3x3) chứa các giá trị thực (có thể âm hoặc 0).\", \"category\": \"concept\", \"trigger_reason\": \"Người học cần nắm vững các dạng phần tử cấu trúc để áp dụng vào bài tập thực tế.\"}>>>",
+    "retrieval_latency_ms": 949.5945060007216,
+    "generation_latency_ms": 2569.178011999611
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_imageprocessing::textbook_imageprocessing_q07::How is the 'close' operation implemented in terms of erosion": {
+    "retrieved_pages": [
+      23,
+      9,
+      18,
+      12,
+      6
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi này dựa trên tài liệu học tập.\n\nTheo tài liệu được cung cấp, phép toán **Closing** (đóng) được thực hiện bằng cách kết hợp hai phép toán cơ bản là **dilation** (giãn) và **erosion** (co) theo trình tự cụ thể.\n\nCụ thể, dựa trên đoạn mã nguồn tại [[Trang 23]], phép toán `close` được triển khai như sau:\n\n```java\n33    void close(ImageProcessor I, int[][] H) {\n34        dilate(I,H);\n35        erode(I,H);\n36    }\n```\n\n**Giải thích chi tiết:**\n1. **Dilation (Giãn):** Đầu tiên, ảnh $I$ sẽ được thực hiện phép giãn với phần tử cấu trúc $H$ (dòng 34).\n2. **Erosion (Co):** Sau đó, kết quả thu được từ bước giãn sẽ tiếp tục được thực hiện phép co với cùng phần tử cấu trúc $H$ (dòng 35).\n\nVề mặt toán học, phép toán này được ký hiệu là $A \\bullet B = (A \\oplus B) \\ominus B$ [[Trang 9]]. Việc thực hiện phép giãn trước rồi đến phép co giúp lấp đầy các lỗ hổng nhỏ trong ảnh trong khi vẫn giữ nguyên kích thước tổng thể của các đối tượng [[Trang 9]].\n\nHy vọng lời giải thích này giúp bạn nắm rõ cách triển khai phép toán Closing!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Phép toán Closing (Đóng) được thực hiện như thế nào?\", \"back_text\": \"Closing = Dilation (Giãn) sau đó đến Erosion (Co). Công thức: A • B = (A ⊕ B) ⊖ B.\", \"category\": \"formula\", \"trigger_reason\": \"Đây là kiến thức nền tảng về xử lý ảnh hình thái học cần ghi nhớ để phân biệt với Opening.\"}>>>",
+    "retrieval_latency_ms": 1005.3959139986546,
+    "generation_latency_ms": 2507.9122909992293
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_imageprocessing::textbook_imageprocessing_q08::Để thực hiện thuật toán lấp đầy vùng (region filling) cho mộ": {
+    "retrieved_pages": [
+      27,
+      29,
+      28,
+      45,
+      40
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp câu hỏi về thuật toán lấp đầy vùng (region filling).\n\nDựa trên tài liệu học tập, để thực hiện thuật toán lấp đầy vùng cho một ảnh có đường biên 8-connected, bạn cần thực hiện các bước sau:\n\n1.  **Điểm bắt đầu:** Bạn cần xác định một điểm gốc $\\mathbf{p}$ nằm bên trong vùng cần lấp đầy [[Trang 27]].\n2.  **Cấu trúc phần tử (Structuring element):** Bạn sử dụng cấu trúc phần tử $B$ có dạng hình chữ thập (cross-shaped) với kích thước $3 \\times 3$ [[Trang 27]].\n3.  **Quy trình thực hiện:**\n    *   Bạn bắt đầu với tập hợp ban đầu $X_0 = \\{p\\}$ [[Trang 28]].\n    *   Thực hiện phép toán giãn nở (dilation) lặp đi lặp lại với cấu trúc phần tử $B$ và lấy giao với phần bù của biên ảnh ($\\overline{A}$) theo công thức:\n        $$X_n = (X_{n-1} \\oplus B) \\cap \\overline{A}$$\n    *   Quá trình này được lặp lại cho đến khi đạt trạng thái ổn định, tức là $X_k = X_{k+1}$ [[Trang 28]].\n    *   Kết quả cuối cùng của vùng được lấp đầy là hợp của tập hợp $X_k$ và biên ảnh $A$ ($X_k \\cup A$) [[Trang 28]].\n\nViệc sử dụng cấu trúc phần tử hình chữ thập giúp thuật toán lan truyền từ điểm gốc $\\mathbf{p}$ ra toàn bộ không gian bên trong đường biên một cách chính xác.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Công thức lấp đầy vùng (Region Filling)\", \"back_text\": \"X_n = (X_{n-1} \\oplus B) \\cap \\overline{A}, với X_0 = {p} là điểm gốc và B là cấu trúc phần tử hình chữ thập.\", \"category\": \"formula\", \"trigger_reason\": \"Đây là công thức cốt lõi để thực hiện thuật toán lấp đầy vùng trong xử lý ảnh.\"}>>>",
+    "retrieval_latency_ms": 909.5422730006248,
+    "generation_latency_ms": 3245.5486329999985
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_imageprocessing::textbook_imageprocessing_q09::How is the skeleton of an image defined based on the table o": {
+    "retrieved_pages": [
+      30,
+      31,
+      6,
+      17,
+      28
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn tìm hiểu về quá trình làm mảnh (Skeletonization) trong xử lý ảnh.\n\nDựa trên tài liệu học tập, bộ khung (skeleton) của một ảnh $A$ được định nghĩa thông qua phương pháp của Lantuéjoul bằng cách sử dụng các phép toán hình thái học (morphological operations). Cụ thể như sau:\n\n### 1. Quy trình thực hiện\nĐể xây dựng bộ khung, chúng ta thực hiện một chuỗi các phép toán lặp đi lặp lại cho đến khi kết quả của phép toán mở (opening) trở nên rỗng. Các bước thực hiện được tóm tắt trong bảng sau [[Trang 30]]:\n\n*   **Bước 1 (Erosion):** Thực hiện các phép co ảnh liên tiếp với phần tử cấu trúc $B$ theo thứ tự $A \\ominus kB$ (với $k = 0, 1, 2, \\dots$).\n*   **Bước 2 (Opening):** Thực hiện phép mở ảnh trên kết quả của bước co ảnh: $(A \\ominus kB) \\circ B$.\n*   **Bước 3 (Set Difference):** Tính hiệu tập hợp giữa kết quả của bước co ảnh và kết quả của bước mở ảnh:\n    $$(A \\ominus kB) - ((A \\ominus kB) \\circ B)$$\n\n### 2. Định nghĩa Skeleton\nBộ khung (skeleton) của ảnh $A$ được định nghĩa là **hợp của tất cả các tập hợp hiệu** thu được từ cột thứ 3 trong bảng thao tác [[Trang 30], [Trang 31]]:\n\n$$Skeleton(A) = \\bigcup_{k=0}^{K} [(A \\ominus kB) - ((A \\ominus kB) \\circ B)]$$\n\nTrong đó:\n*   $A \\ominus kB$ là phép co ảnh $A$ liên tiếp $k$ lần với phần tử cấu trúc $B$ [[Trang 30]].\n*   $A \\circ B$ là phép mở ảnh, được định nghĩa là phép co theo sau bởi phép giãn: $A \\circ B = (A \\ominus B) \\oplus B$ [[Trang 6]].\n*   Quá trình này dừng lại khi $(A \\ominus kB) \\circ B$ là tập hợp rỗng [[Trang 30]].\n\nTóm lại, phương pháp này giúp trích xuất cấu trúc cốt lõi của đối tượng bằng cách loại bỏ dần các lớp biên thông qua các phép co và mở ảnh liên tiếp.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Phương pháp Lantuéjoul trong Skeletonization\", \"back_text\": \"Skeleton(A) là hợp của các tập hợp hiệu: (A ⊖ kB) - ((A ⊖ kB) ∘ B), thực hiện cho đến khi (A ⊖ kB) ∘ B rỗng.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là định nghĩa cốt lõi của phương pháp làm mảnh ảnh được yêu cầu trong câu hỏi.\"}>>>",
+    "retrieval_latency_ms": 920.175888999438,
+    "generation_latency_ms": 4505.914680999922
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_imageprocessing::textbook_imageprocessing_q10::What are some examples of high-level vision tasks mentioned ": {
+    "retrieved_pages": [
+      34,
+      35,
+      36,
+      37,
+      24
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn tìm hiểu về các tác vụ thị giác máy tính.\n\nDựa trên tài liệu học tập, các tác vụ thị giác cấp cao (high-level vision tasks) liên quan đến việc nhận diện đối tượng trong các hình ảnh đen trắng phẳng bao gồm:\n\n*   **Nhận diện văn bản trên trang tài liệu** (Text on a page).\n*   **Nhận diện các đối tượng trong hình ảnh** (Objects in a picture).\n*   **Nhận diện các đối tượng trong hình ảnh kính hiển vi** (Microscope images).\n\nNhững tác vụ này thường yêu cầu xử lý hình ảnh (có thể là ảnh thang độ xám - grayscale) và chuyển đổi chúng sang dạng ảnh đen trắng để phục vụ cho việc phân tích [[Trang 34]].\n\nHy vọng thông tin này giúp ích cho việc học tập của bạn!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Các tác vụ thị giác cấp cao (high-level vision tasks) trong ảnh đen trắng là gì?\", \"back_text\": \"Các tác vụ bao gồm: nhận diện văn bản trên trang tài liệu, nhận diện đối tượng trong hình ảnh và nhận diện đối tượng trong ảnh kính hiển vi.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là các ví dụ nền tảng về ứng dụng của xử lý ảnh trong tài liệu.\"}>>>",
+    "retrieval_latency_ms": 935.6039779995626,
+    "generation_latency_ms": 3344.4014710003103
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_imageprocessing::textbook_imageprocessing_q11::Trong xử lý ảnh nhị phân, các giá trị pixel được quy ước như": {
+    "retrieved_pages": [
+      49,
+      50,
+      38,
+      35,
+      36
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp thắc mắc về quy ước giá trị pixel trong xử lý ảnh nhị phân dựa trên tài liệu học tập của chúng ta.\n\nTrong xử lý ảnh nhị phân, để phân biệt giữa nền (background), đối tượng (foreground) và các vùng đã được gán nhãn (region label), chúng ta tuân theo quy ước giá trị như sau [[Trang 38]]:\n\n*   **Giá trị $0$**: Đại diện cho các điểm ảnh thuộc về **nền (background pixel)**.\n*   **Giá trị $1$**: Đại diện cho các điểm ảnh thuộc về **đối tượng (foreground pixel)**.\n*   **Giá trị từ $2$ trở lên ($2, 3, \\dots$)**: Đại diện cho các **nhãn vùng (region label)** sau khi thuật toán đã thực hiện quá trình gán nhãn cho các đối tượng tìm thấy.\n\nCông thức tổng quát được quy ước như sau [[Trang 38]]:\n\n$$\nI(u, v) = \\begin{cases} \n0 & \\text{background pixel} \\\\ \n1 & \\text{foreground pixel} \\\\ \n2, 3, \\dots & \\text{region label.} \n\\end{cases}\n$$\n\nViệc gán nhãn này là bước quan trọng để máy tính có thể nhóm các điểm ảnh liên thông lại với nhau, từ đó xác định được số lượng và loại đối tượng có trong ảnh [[Trang 36]]. Khi bắt đầu quá trình gán nhãn, điểm ảnh đối tượng đầu tiên tìm thấy thường được gán nhãn bắt đầu từ giá trị $2$ nếu các lân cận của nó đều là nền [[Trang 50]].\n\nHy vọng giải thích này giúp bạn nắm rõ hơn về quy ước trong xử lý ảnh!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Quy ước giá trị pixel trong ảnh nhị phân\", \"back_text\": \"0: Nền (background); 1: Đối tượng (foreground); 2, 3, ...: Nhãn vùng (region label).\", \"category\": \"concept\", \"trigger_reason\": \"Đây là kiến thức nền tảng để hiểu cách thuật toán gán nhãn vùng hoạt động.\"}>>>",
+    "retrieval_latency_ms": 910.1594799994928,
+    "generation_latency_ms": 3176.1661310010822
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_imageprocessing::textbook_imageprocessing_q12::Tại sao thuật toán Recursive Flood Filling lại bị hạn chế kh": {
+    "retrieved_pages": [
+      41,
+      39,
+      44,
+      42,
+      46
+    ],
+    "response": "Chào bạn, mình rất vui được giải đáp thắc mắc này giúp bạn!\n\nDựa trên tài liệu học tập, thuật toán **Recursive Flood Filling** (Lấp đầy đệ quy) bị hạn chế khi áp dụng cho các hình ảnh có kích thước lớn vì hai lý do chính sau đây [[Trang 41]]:\n\n1.  **Giới hạn về ngăn xếp (Stack):** Thuật toán này sử dụng cơ chế đệ quy, trong đó độ sâu của đệ quy tỉ lệ thuận với kích thước của vùng cần lấp đầy. Khi hình ảnh lớn, số lượng các lời gọi hàm đệ quy tăng lên rất nhanh, dẫn đến việc ngăn xếp (stack) của hệ thống có thể bị cạn kiệt (stack overflow).\n2.  **Hiệu suất thấp:** Mỗi pixel có thể bị kiểm tra lại tới 4 lần (tương ứng với 4 láng giềng của nó), điều này gây ra sự lãng phí tài nguyên tính toán đáng kể.\n\nChính vì những hạn chế này, tài liệu khuyến cáo rằng phương pháp đệ quy chỉ nên được sử dụng cho các hình ảnh có kích thước nhỏ (thường là dưới $200 \\times 200$ pixel) [[Trang 41]].\n\nHy vọng lời giải thích này giúp bạn hiểu rõ hơn về bản chất của thuật toán!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Tại sao Recursive Flood Filling không phù hợp với ảnh lớn?\", \"back_text\": \"Do độ sâu đệ quy tỉ lệ thuận với kích thước vùng cần lấp đầy, dễ gây tràn ngăn xếp (stack) và hiệu suất thấp do mỗi pixel có thể bị kiểm tra lại nhiều lần.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là nhược điểm cốt lõi của thuật toán đệ quy trong xử lý ảnh.\"}>>>",
+    "retrieval_latency_ms": 939.289206000467,
+    "generation_latency_ms": 2653.8249329987593
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_imageprocessing::textbook_imageprocessing_q13::What are the two types of coherence that make the region fil": {
+    "retrieved_pages": [
+      45,
+      37,
+      39,
+      44,
+      27
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn trong việc học tập.\n\nDựa trên tài liệu học tập về thuật toán **Region Filling Using Coherence**, hai loại tính chất (coherence) giúp thuật toán đạt hiệu quả cao nhất là:\n\n1.  **Span coherence**: Đây là tính chất khi các pixel nằm trên cùng một đường quét (scanline) có cùng giá trị.\n2.  **Scan-line coherence**: Đây là tính chất khi các đường quét liên tiếp nhau có sự tương đồng.\n\nViệc tận dụng hai tính chất này giúp thuật toán xử lý các vùng ảnh một cách tối ưu hơn [[Trang 45]].\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Hai loại coherence trong Region Filling là gì?\", \"back_text\": \"Span coherence (các pixel trên cùng scanline có giá trị giống nhau) và Scan-line coherence (các scanline liên tiếp có sự tương đồng).\", \"category\": \"concept\", \"trigger_reason\": \"Đây là kiến thức cốt lõi để hiểu tại sao thuật toán Region Filling đạt hiệu quả cao.\"}>>>",
+    "retrieval_latency_ms": 1178.5395110000536,
+    "generation_latency_ms": 2905.222842000512
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_imageprocessing::textbook_imageprocessing_q14::What are the two steps involved in the sequential region lab": {
+    "retrieved_pages": [
+      48,
+      55,
+      37,
+      52,
+      51
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn tìm hiểu về thuật toán gán nhãn vùng tuần tự (Sequential Region Labeling). Dựa trên tài liệu học tập, mình xin giải đáp câu hỏi của bạn như sau:\n\n### Hai bước của thuật toán gán nhãn vùng tuần tự\nThuật toán này được thực hiện qua hai giai đoạn chính [[Trang 48]]:\n\n1.  **Giai đoạn gán nhãn sơ bộ (Preliminary labeling):** Quét ảnh để gán các nhãn ban đầu cho các vùng. Trong quá trình này, thuật toán sẽ kiểm tra các pixel lân cận (dựa trên kết nối 4-connected hoặc 8-connected) để quyết định nhãn cho pixel hiện tại [[Trang 48]]. Nếu một pixel có các lân cận mang nhãn khác nhau, thuật toán sẽ chọn một nhãn để lan truyền và ghi nhận lại các xung đột nhãn (label collisions) [[Trang 52]].\n2.  **Giai đoạn giải quyết xung đột (Resolving cases):** Xử lý các trường hợp có nhiều hơn một nhãn xuất hiện cho cùng một vùng (do các nhãn này đã được gán trước đó nhưng thực chất thuộc cùng một thành phần liên thông) [[Trang 48]].\n\n### Tại sao thuật toán này được ưu tiên?\nMặc dù thuật toán gán nhãn vùng tuần tự có độ phức tạp cao, đặc biệt là ở giai đoạn thứ hai, nhưng nó vẫn được ưu tiên sử dụng vì **yêu cầu về bộ nhớ thấp hơn** so với các phương pháp khác [[Trang 48]].\n\nViệc hiểu rõ quy trình này là nền tảng quan trọng để thực hiện các tác vụ tìm kiếm vùng trong xử lý ảnh, chẳng hạn như xác định vị trí, số lượng và các pixel thuộc về từng vùng cụ thể [[Trang 37]].\n\nHy vọng lời giải thích này giúp bạn nắm vững kiến thức! Nếu bạn cần thêm ví dụ về cách lan truyền nhãn, đừng ngần ngại hỏi mình nhé.\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Tại sao thuật toán Sequential Region Labeling được ưu tiên dù có độ phức tạp cao?\", \"back_text\": \"Thuật toán được ưu tiên vì nó có yêu cầu về bộ nhớ thấp hơn so với các phương pháp khác.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là lý do cốt lõi giải thích cho việc lựa chọn thuật toán trong xử lý ảnh.\"}>>>",
+    "retrieval_latency_ms": 965.2069990006567,
+    "generation_latency_ms": 4509.579382000084
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_imageprocessing::textbook_imageprocessing_q15::Trong quá trình gán nhãn sơ bộ (preliminary labeling), điều ": {
+    "retrieved_pages": [
+      52,
+      51,
+      50,
+      53,
+      48
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn giải đáp thắc mắc về quá trình gán nhãn sơ bộ trong xử lý ảnh.\n\nDựa trên tài liệu học tập, khi một pixel có hai nhãn lân cận khác nhau (ví dụ là 2 và 5), quá trình xử lý sẽ diễn ra như sau:\n\n1.  **Lan truyền nhãn:** Một trong hai giá trị nhãn sẽ được chọn để lan truyền cho pixel hiện tại. Trong ví dụ cụ thể tại tài liệu, giá trị **2** đã được chọn để gán cho pixel đó [[Trang 52]].\n2.  **Ghi nhận xung đột:** Vì xuất hiện hai nhãn khác nhau tại cùng một vùng lân cận, hệ thống sẽ ghi nhận một **xung đột nhãn (label collision)**, được ký hiệu là **<2, 5>** [[Trang 52]].\n\nViệc ghi nhận các xung đột này là bước quan trọng để chuẩn bị cho giai đoạn thứ hai của thuật toán *Sequential Region Labeling*, đó là giải quyết các trường hợp có nhiều hơn một nhãn xuất hiện (resolving cases where more than one label occurs) [[Trang 48], [Trang 53]].\n\nHy vọng giải thích này giúp bạn hiểu rõ hơn về cơ chế lan truyền và xử lý xung đột nhãn!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Xung đột nhãn (Label Collision) là gì?\", \"back_text\": \"Là hiện tượng xảy ra khi một pixel có các pixel lân cận mang các nhãn khác nhau. Khi đó, một nhãn được chọn để lan truyền và cặp nhãn xung đột được ghi nhận để xử lý ở bước sau.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là khái niệm cốt lõi trong thuật toán gán nhãn thành phần liên thông.\"}>>>",
+    "retrieval_latency_ms": 934.4184080000559,
+    "generation_latency_ms": 3023.403342000165
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_equation::textbook_equation_q01::What are the specific topics covered in the 'Topic banks' se": {
+    "retrieved_pages": [
+      52,
+      41,
+      43,
+      3,
+      46
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn tìm hiểu về nội dung của phần \"Topic banks\" trong tài liệu học tập.\n\nDựa trên tài liệu được cung cấp, phần **\"Topic banks: from easy to advanced\"** (từ trang 33 đến trang 55) bao gồm 10 chủ đề chính sau đây:\n\n1.  **Topic 1:** Personal Life, Family, and Relationships [[Trang 33]]\n2.  **Topic 2:** Education and Learning [[Trang 36]]\n3.  **Topic 3:** Work, Career, Business, and the Economy [[Trang 38]]\n4.  **Topic 4:** Daily Routine, Habits, Food, Health, Lifestyle, and Well-Being [[Trang 40]]\n5.  **Topic 5:** Travel, Places, City Life, Housing, and Transport [[Trang 44]]\n6.  **Topic 6:** Technology, Media, the Internet, and Artificial Intelligence [[Trang 46]]\n7.  **Topic 7:** Environment, Climate, Sustainability, and Public Issues [[Trang 48]]\n8.  **Topic 8:** Society, Government, Crime, and Public Policy [[Trang 50]]\n9.  **Topic 9:** Culture, Tourism, Entertainment, Media, and Globalisation [[Trang 53]]\n10. **Topic 10:** Describing Change, Comparison, Data, Processes, and Maps [[Trang 55]]\n\nHy vọng danh sách này giúp bạn nắm bắt được cấu trúc nội dung của tài liệu một cách dễ dàng hơn. Nếu bạn cần tìm hiểu chi tiết về từ vựng hay các câu mẫu của bất kỳ chủ đề nào trong số này, đừng ngần ngại hỏi mình nhé!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Các chủ đề chính trong Topic banks (Lecture 07)\", \"back_text\": \"Gồm 10 chủ đề: Personal Life, Education, Work/Economy, Daily Routine/Health, Travel/City, Technology/AI, Environment, Society/Policy, Culture/Globalisation, và Describing Change/Data.\", \"category\": \"concept\", \"trigger_reason\": \"Giúp người học nắm vững phạm vi kiến thức của tài liệu để ôn tập hiệu quả.\"}>>>",
+    "retrieval_latency_ms": 941.496202000053,
+    "generation_latency_ms": 2960.0798659994325
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_equation::textbook_equation_q02::Based on the vocabulary foundations table, what are the mean": {
+    "retrieved_pages": [
+      9,
+      8,
+      10,
+      15,
+      12
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn học tập. Dựa trên bảng từ vựng (Vocabulary table) tại [[Trang 9]], dưới đây là ý nghĩa và ví dụ cho các tiền tố (prefixes) mà bạn đã hỏi:\n\n| Tiền tố (Affix) | Ý nghĩa (Meaning) | Ví dụ (Example) |\n| :--- | :--- | :--- |\n| **un-** | không / đối lập (not/opposite) | unfair, unclear, unsafe |\n| **re-** | lại / quay lại (again/back) | review, rebuild, rewrite |\n| **mis-** | sai / tồi tệ (wrongly/badly) | misunderstand, mismanage |\n\nViệc nắm vững các tiền tố này sẽ giúp bạn mở rộng vốn từ vựng một cách nhanh chóng bằng cách hiểu được cấu trúc và ý nghĩa của từ gốc [[Trang 8]].\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Ý nghĩa của các tiền tố un-, re-, mis-\", \"back_text\": \"un- (không/đối lập), re- (lại/quay lại), mis- (sai/tồi tệ).\", \"category\": \"concept\", \"trigger_reason\": \"Giúp ghi nhớ nhanh các tiền tố phổ biến để suy luận nghĩa của từ mới.\"}>>>",
+    "retrieval_latency_ms": 1007.1974330003286,
+    "generation_latency_ms": 2437.214032999691
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_equation::textbook_equation_q03::According to the vocabulary foundations section, what are so": {
+    "retrieved_pages": [
+      14,
+      16,
+      17,
+      29,
+      35
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn trong việc nâng cao vốn từ vựng học thuật.\n\nDựa trên tài liệu học tập của chúng ta, dưới đây là các lựa chọn thay thế trang trọng hơn cho hai từ \"big\" và \"bad\" để giúp bài viết của bạn trở nên chuyên nghiệp và chính xác hơn:\n\n### 1. Thay thế cho từ \"big\"\nTrong văn viết trang trọng, thay vì dùng \"big\", bạn có thể sử dụng các từ sau tùy vào ngữ cảnh [[Trang 14]]:\n*   **Major** (ví dụ: *a major challenge*)\n*   **Significant**\n*   **Substantial**\n\nNgoài ra, trong các chủ đề IELTS, nếu bạn muốn diễn đạt về một vấn đề lớn, bạn có thể dùng các cụm từ như:\n*   **Major issue** hoặc **Pressing challenge** [[Trang 16]]\n*   **Sharp increase** hoặc **Substantial growth** (khi nói về xu hướng tăng trưởng) [[Trang 17]]\n\n### 2. Thay thế cho từ \"bad\"\nTương tự, để thay thế cho \"bad\", tài liệu gợi ý các từ mang tính học thuật cao hơn [[Trang 14]]:\n*   **Harmful**\n*   **Negative**\n*   **Damaging**\n\nTrong các bảng nâng cấp từ vựng (upgrade ladders), bạn còn có thể sử dụng các từ mạnh hơn tùy theo sắc thái ý nghĩa [[Trang 16]]:\n*   **Detrimental** (có hại)\n*   **Counterproductive** (phản tác dụng)\n*   **Adverse consequence** (khi nói về kết quả xấu)\n\nViệc sử dụng các từ vựng này thay vì những từ thông dụng sẽ giúp bạn thể hiện được sự kiểm soát tốt hơn đối với ngôn ngữ và tạo ra giọng văn (voice) thuyết phục hơn trong các bài luận [[Trang 29]].\n\nHy vọng thông tin này giúp ích cho việc học của bạn!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Formal alternatives for 'big' and 'bad'\", \"back_text\": \"Big: major, significant, substantial. Bad: harmful, negative, damaging, detrimental, counterproductive.\", \"category\": \"term\", \"trigger_reason\": \"Người học cần ghi nhớ các từ vựng thay thế để nâng cao tính trang trọng trong văn viết.\"}>>>",
+    "retrieval_latency_ms": 1018.0201580005814,
+    "generation_latency_ms": 3242.007127000761
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_equation::textbook_equation_q04::According to the text, why is memorizing lists of 'advanced ": {
+    "retrieved_pages": [
+      27,
+      7,
+      8,
+      14,
+      21
+    ],
+    "response": "Chào bạn! Dựa trên tài liệu học tập, việc chỉ học thuộc lòng các danh sách từ vựng \"nâng cao\" thường phản tác dụng đối với người học Việt Nam vì những lý do chính sau đây:\n\n1.  **Thiếu sự kết hợp từ (Collocations):** Người học thường ghi nhớ các từ đồng nghĩa hiếm gặp mà không nắm được cách kết hợp từ đi kèm. Điều này dẫn đến việc sử dụng từ không tự nhiên [[Trang 21]].\n2.  **Sai lệch về ngữ cảnh (Register):** Người học có xu hướng thay đổi từ vựng nhưng không hiểu rõ sự khác biệt về ngữ cảnh (register). Việc sử dụng một từ \"cao cấp\" trong ngữ cảnh không phù hợp sẽ khiến câu văn trở nên thiếu tự nhiên [[Trang 27]].\n3.  **Bẫy dịch thuật trực tiếp:** Nhiều người học mắc kẹt trong thói quen dịch từ tiếng Việt sang tiếng Anh. Việc học từ vựng đơn lẻ mà không đi kèm với câu mẫu, ngữ pháp hay cách dùng thực tế khiến người học chỉ có thể nhận diện từ khi đọc, nhưng không thể sử dụng chính xác trong nói hoặc viết [[Trang 7]].\n4.  **Thiếu tính ứng dụng:** Thay vì học các từ vựng học thuật ổn định, việc cố gắng ghi nhớ các từ đồng nghĩa \"bất ổn\" (unstable synonyms) không giúp ích nhiều cho việc lập luận. Tài liệu nhấn mạnh rằng một số lượng nhỏ các từ học thuật đáng tin cậy sẽ hữu ích hơn nhiều so với một danh sách dài các từ đồng nghĩa không chắc chắn [[Trang 21]].\n5.  **Tư duy \"học vẹt\":** Việc học từ vựng theo kiểu liệt kê danh sách khiến người học không thể truy xuất từ vựng một cách tự nhiên khi nói, dẫn đến việc ngôn ngữ nghe như đã được học thuộc lòng thay vì là kiến thức thực sự của bản thân [[Trang 21]].\n\n**Lời khuyên từ tài liệu:** Thay vì học danh sách từ, bạn nên áp dụng phương pháp học theo cụm (chunk-based learning), học cả gia đình từ (word families), và luôn ghi chú kèm theo câu mẫu, cách kết hợp từ (collocations) và ngữ cảnh sử dụng [[Trang 7]], [[Trang 8]].\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Tại sao không nên chỉ học thuộc lòng danh sách từ vựng đơn lẻ?\", \"back_text\": \"Vì thiếu collocations, sai ngữ cảnh (register), dễ mắc bẫy dịch thuật trực tiếp và khó truy xuất tự nhiên khi giao tiếp.\", \"category\": \"concept\", \"trigger_reason\": \"Người học cần hiểu bản chất của việc học từ vựng sâu thay vì học vẹt.\"}>>>",
+    "retrieval_latency_ms": 978.4728979993815,
+    "generation_latency_ms": 5309.970083000735
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_equation::textbook_equation_q05::What are some common traps for Vietnamese learners when usin": {
+    "retrieved_pages": [
+      8,
+      25,
+      27,
+      24,
+      9
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn trong quá trình học tập. Dựa trên tài liệu giảng dạy, dưới đây là những \"cạm bẫy\" phổ biến mà người học tiếng Việt thường gặp phải khi sử dụng các nhóm từ (word families) trong kỳ thi IELTS:\n\n### Các cạm bẫy phổ biến khi sử dụng Word Families\nTheo tài liệu, có ba lưu ý quan trọng để tránh mắc lỗi khi sử dụng các dạng từ khác nhau [[Trang 25]]:\n\n1.  **Không nên đoán dạng từ (Do not guess the form):** Nhiều người học thường tự suy luận ra các dạng từ mới từ gốc từ đã biết. Tuy nhiên, những dạng từ này dù có thể hiểu được nhưng thường không chính xác hoặc không tự nhiên.\n2.  **Nhầm lẫn giữa tính từ và trạng từ:** Bạn cần đặc biệt cẩn thận với sự khác biệt giữa các cặp từ như *economic* (tính từ) vs *economically* (trạng từ), hoặc *social* (tính từ) vs *socially* (trạng từ) [[Trang 25]].\n3.  **Sử dụng các dạng từ không phổ biến:** Một số dạng danh từ có tồn tại trong từ điển nhưng lại rất ít khi được sử dụng trong ngữ cảnh IELTS. Bạn nên ưu tiên học những nhóm từ thực sự hữu ích thay vì cố gắng hoàn thiện toàn bộ các dạng của một từ [[Trang 25]].\n\n### Lời khuyên để cải thiện\nĐể sử dụng word families hiệu quả và tránh các lỗi trên, bạn nên lưu ý:\n*   **Học kèm ngữ pháp:** Việc học nhóm từ phải đi đôi với việc học hành vi ngữ pháp của chúng, vì mỗi dạng từ sẽ có cách kết hợp với các từ khác (collocations) khác nhau [[Trang 24]].\n*   **Chú ý sự thay đổi chính tả:** Khi chuyển đổi giữa các dạng từ, hãy cẩn thận với các thay đổi về chính tả, ví dụ: *decide* $\\rightarrow$ *decision*, *permit* $\\rightarrow$ *permission*, *expose* $\\rightarrow$ *exposure* [[Trang 24]].\n*   **Ưu tiên tính tự nhiên:** Trong văn nói, hãy ưu tiên các dạng từ đơn giản và tự nhiên thay vì cố gắng sử dụng các từ quá học thuật như trong văn viết [[Trang 25]].\n\nHy vọng những thông tin này giúp bạn tự tin hơn khi sử dụng word families trong bài thi IELTS!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Tại sao không nên tự đoán dạng từ (word form) khi học từ vựng?\", \"back_text\": \"Vì nhiều dạng từ tự đoán có thể hiểu được nhưng lại không chính xác hoặc không tự nhiên trong cách dùng của người bản ngữ. Cần học theo các nhóm từ đã được xác nhận trong tài liệu học tập.\", \"category\": \"concept\", \"trigger_reason\": \"Người học thường có xu hướng tự suy luận dạng từ dẫn đến sai sót phổ biến trong IELTS.\"}>>>",
+    "retrieval_latency_ms": 961.2585919985577,
+    "generation_latency_ms": 3792.6680199998373
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_equation::textbook_equation_q06::What are some common traps for Vietnamese learners when usin": {
+    "retrieved_pages": [
+      29,
+      30,
+      27,
+      15,
+      35
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn trong việc nâng cao kỹ năng sử dụng ngôn ngữ học thuật. Dựa trên tài liệu học tập, dưới đây là những \"cạm bẫy\" phổ biến mà người học tiếng Việt thường gặp phải khi sử dụng ngôn ngữ chỉ mức độ (degree) và đánh giá (evaluation):\n\n### Các lỗi thường gặp khi sử dụng ngôn ngữ chỉ mức độ và đánh giá\n\n1.  **Sử dụng \"too\" thay cho \"very\":**\n    *   Nhiều người học dùng \"too\" để nhấn mạnh (ví dụ: \"It is too good\"), nhưng trong tiếng Anh, \"too\" mang nghĩa tiêu cực, chỉ sự dư thừa hoặc một vấn đề nào đó [[Trang 30]].\n2.  **Đưa ra đánh giá mạnh mẽ mà thiếu lập luận hỗ trợ:**\n    *   Việc sử dụng các từ đánh giá mạnh như \"This is a terrible policy\" sẽ khiến lập luận của bạn trở nên yếu ớt nếu bạn không giải thích rõ lý do tại sao nó lại \"tồi tệ\" như vậy [[Trang 30]].\n3.  **Lạm dụng từ \"really\" trong văn viết trang trọng:**\n    *   Thay vì dùng \"really\" để nhấn mạnh, bạn nên sử dụng các tính từ hoặc trạng từ chính xác hơn để làm nổi bật ý nghĩa [[Trang 30]].\n4.  **Sử dụng các từ vựng mang tính \"công thức\" hoặc dịch sát nghĩa:**\n    *   Người học thường mắc lỗi khi sử dụng các từ như \"nowadays\" (nên dùng sparingly - tiết kiệm), \"more and more\" (nên thay bằng *growing, rising, increasing*), hoặc \"have policies\" (nên thay bằng *introduce policies, implement measures, adopt regulations*) [[Trang 35]].\n5.  **Sử dụng từ vựng không phù hợp với ngữ cảnh (Register):**\n    *   Một số người học thay đổi từ vựng nhưng không hiểu rõ sự khác biệt về sắc thái trang trọng, hoặc tạo ra các cách diễn đạt (paraphrase) đúng ngữ pháp nhưng lại có nghĩa rộng hơn hoặc hẹp hơn so với câu gốc [[Trang 27]].\n6.  **Lạm dụng các từ đồng nghĩa từ danh sách học thuộc lòng:**\n    *   Việc cố gắng thay thế từ vựng một cách máy móc từ các danh sách có sẵn thường dẫn đến việc sử dụng từ không tự nhiên [[Trang 27]].\n\n### Lời khuyên để cải thiện:\n*   **Thay thế \"very\":** Hãy sử dụng các tính từ hoặc trạng từ chính xác hơn. Ví dụ: thay vì nói \"very big\", hãy dùng các từ chỉ mức độ cụ thể hơn [[Trang 30]].\n*   **Sử dụng các cấu trúc từ vựng hữu ích:**\n    *   Để chỉ mức độ thay đổi: $\\text{substantial/significant/marginal/negligible}$ [[Trang 30]].\n    *   Để đánh giá chính sách/hành vi: $\\text{beneficial/harmful/counterproductive/short-sighted}$ [[Trang 30]].\n    *   Để đánh giá tầm quan trọng: $\\text{a major/minor/central/secondary factor}$ [[Trang 30]].\n    *   Để đánh giá một vấn đề: $\\text{a serious/pressing/long-term/immediate challenge}$ [[Trang 30]].\n\nHy vọng những thông tin này giúp bạn tránh được các lỗi phổ biến và sử dụng ngôn ngữ tự nhiên, chính xác hơn!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Tại sao không nên dùng 'too' thay cho 'very'?\", \"back_text\": \"Trong tiếng Anh, 'too' mang nghĩa tiêu cực, chỉ sự dư thừa hoặc một vấn đề, trong khi 'very' chỉ dùng để nhấn mạnh mức độ.\", \"category\": \"concept\", \"trigger_reason\": \"Đây là lỗi phổ biến nhất của người học Việt Nam được nêu trong tài liệu.\"}>>>",
+    "retrieval_latency_ms": 911.565062999216,
+    "generation_latency_ms": 5018.113420999725
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_equation::textbook_equation_q07::What are the three specific tasks suggested in the 'Practice": {
+    "retrieved_pages": [
+      36,
+      21,
+      34,
+      27,
+      23
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn trong việc học tập. Dựa trên tài liệu học tập mà bạn cung cấp, dưới đây là ba nhiệm vụ cụ thể được gợi ý trong phần \"Practice sprint\" để cải thiện phạm vi từ vựng và độ chính xác:\n\nTheo tài liệu tại **[[Trang 36]]**, ba nhiệm vụ đó là:\n\n1.  **Lập danh sách đen (blacklist):** Liệt kê mười cụm từ mà bạn thường xuyên lạm dụng và viết hai phương án thay thế tốt hơn cho mỗi cụm từ đó.\n2.  **Chỉnh sửa bài luận:** Chỉnh sửa một bài luận chỉ tập trung vào việc loại bỏ các từ vựng nghe giống như dịch từ ngôn ngữ khác sang (translated-sounding vocabulary).\n3.  **Luyện tập thay thế:** Thực hành thay thế các cụm từ mở đầu yếu (weak starter phrases) trong các câu trả lời nói.\n\nHy vọng những gợi ý này sẽ giúp bạn nâng cao kỹ năng sử dụng từ vựng của mình một cách tự nhiên và chính xác hơn!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Làm thế nào để cải thiện 'lexical range and precision' trong bài viết?\", \"back_text\": \"Sử dụng các cụm từ kết hợp (collocations) để xây dựng lập luận, ưu tiên các từ học thuật đáng tin cậy thay vì danh sách từ đồng nghĩa không ổn định, và tập trung vào việc diễn đạt lại (paraphrasing) chính xác nội dung đề bài. [[Trang 21, 23]]\", \"category\": \"concept\", \"trigger_reason\": \"Người học đang tìm hiểu về cách cải thiện từ vựng, cần nắm vững nguyên tắc cốt lõi để áp dụng hiệu quả.\"}>>>",
+    "retrieval_latency_ms": 1012.1665970000322,
+    "generation_latency_ms": 2699.8183379982947
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_equation::textbook_equation_q08::What is the definition of a 'knowledge gap' as provided in t": {
+    "retrieved_pages": [
+      41,
+      40,
+      53,
+      6,
+      50
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn trong việc học tập.\n\nDựa trên tài liệu giáo trình mà bạn đã cung cấp, mình xin giải đáp câu hỏi của bạn như sau:\n\nTheo nội dung tại [[Trang 41]], định nghĩa và ví dụ về **\"knowledge gap\"** được trình bày như sau:\n\n*   **Định nghĩa (Meaning/use):** \"missing knowledge in an area\" (thiếu hụt kiến thức trong một lĩnh vực nào đó).\n*   **Ví dụ (Example):** \"The course helped me close a major knowledge gap.\" (Khóa học đã giúp tôi lấp đầy một lỗ hổng kiến thức lớn).\n\nHy vọng thông tin này giúp ích cho quá trình ôn tập của bạn!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"knowledge gap\", \"back_text\": \"Missing knowledge in a specific area.\", \"category\": \"term\", \"trigger_reason\": \"Đây là một thuật ngữ quan trọng trong chủ đề giáo dục giúp diễn đạt sự thiếu hụt kiến thức.\"}>>>",
+    "retrieval_latency_ms": 1043.5539259997313,
+    "generation_latency_ms": 2099.977107000086
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_equation::textbook_equation_q09::What is the definition of a 'sedentary lifestyle' according ": {
+    "retrieved_pages": [
+      46,
+      45,
+      44,
+      47,
+      78
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn tìm hiểu về các thuật ngữ trong tài liệu học tập.\n\nDựa trên nội dung được cung cấp trong tài liệu, mình xin giải đáp câu hỏi của bạn như sau:\n\n*   **Định nghĩa:** \"Sedentary lifestyle\" được định nghĩa là một lối sống có quá ít sự vận động thể chất (life with too little physical movement) [[Trang 46]].\n*   **Đối tượng thường gặp khó khăn:** Tài liệu chỉ ra rằng những nhân viên văn phòng (office workers) thường là những người phải đối mặt và đấu tranh với lối sống ít vận động này [[Trang 46]].\n\nHy vọng thông tin này giúp bạn nắm vững kiến thức hơn!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Sedentary lifestyle\", \"back_text\": \"A life with too little physical movement.\", \"category\": \"term\", \"trigger_reason\": \"Đây là một thuật ngữ quan trọng về chủ đề sức khỏe và lối sống trong tài liệu.\"}>>>",
+    "retrieval_latency_ms": 975.8287990007375,
+    "generation_latency_ms": 2283.7622040005954
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_equation::textbook_equation_q10::What are some common traps to avoid when discussing technolo": {
+    "retrieved_pages": [
+      50,
+      52,
+      15,
+      27,
+      19
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn trong việc nâng cao kỹ năng sử dụng tiếng Anh học thuật. Khi thảo luận về chủ đề công nghệ trong bài viết hoặc bài nói, có một số \"bẫy\" phổ biến mà bạn cần lưu ý để tránh làm giảm tính chuyên nghiệp của bài làm:\n\nDưới đây là các lưu ý quan trọng được tổng hợp từ tài liệu học tập của chúng ta:\n\n1.  **Tránh dùng từ \"information technology\" khi bạn chỉ muốn nói về \"technology\" nói chung:** Nhiều người thường nhầm lẫn và dùng cụm từ này một cách dư thừa. Nếu ý của bạn chỉ là công nghệ nói chung, hãy dùng từ \"technology\" để diễn đạt tự nhiên hơn [[Trang 52]].\n2.  **Cẩn thận với từ \"addict\" và \"addicted\":** Việc sử dụng các từ này đôi khi quá mạnh hoặc không chính xác trong ngữ cảnh học thuật. Thay vào đó, bạn nên sử dụng các cụm từ như \"excessive use\" (sử dụng quá mức) hoặc \"dependence\" (sự phụ thuộc) để diễn đạt an toàn và chính xác hơn [[Trang 52]].\n3.  **Không coi trí tuệ nhân tạo (AI) là \"phép màu\":** Đừng đối xử với \"Artificial intelligence\" như một giải pháp vạn năng cho mọi vấn đề trong câu trả lời của bạn [[Trang 52]].\n4.  **Lưu ý về sự khác biệt giữa các từ vựng liên quan đến nhà ở:** Mặc dù không nằm trực tiếp trong chủ đề công nghệ, nhưng tài liệu cũng nhắc nhở rằng các từ như \"house\", \"home\", \"accommodation\", \"housing\", và \"property\" có ý nghĩa khác nhau, bạn cần tránh dùng lẫn lộn [[Trang 50]].\n5.  **Tránh các lỗi diễn đạt cơ bản:** Đừng quên các quy tắc như không dùng \"discuss about\" (chỉ dùng \"discuss\") hay \"make exercise\" (phải dùng \"do exercise\") để đảm bảo tính chính xác trong văn phong [[Trang 15]].\n\n**Lời khuyên thêm:** Để bài nói hoặc bài viết của bạn trở nên sắc bén hơn, hãy cố gắng nâng cấp các động từ yếu (như *make, do, have, get, show, cause*) bằng các động từ chính xác hơn để tăng tính học thuật và thẩm quyền cho lập luận của bạn [[Trang 27]].\n\nHy vọng những lưu ý này giúp bạn tự tin hơn khi thảo luận về chủ đề công nghệ!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Common traps when discussing technology\", \"back_text\": \"1. Don't use 'information technology' for general 'technology'. 2. Avoid 'addict/addicted'; use 'excessive use' or 'dependence' instead. 3. Don't treat AI as a magic solution.\", \"category\": \"concept\", \"trigger_reason\": \"Giúp người học ghi nhớ các lỗi sai phổ biến khi nói về công nghệ để tránh mất điểm trong bài thi.\"}>>>",
+    "retrieval_latency_ms": 942.7707909999299,
+    "generation_latency_ms": 3870.716461999109
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_equation::textbook_equation_q11::What does the term 'catchy' mean in the context of the found": {
+    "retrieved_pages": [
+      57,
+      58,
+      59,
+      51,
+      37
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn trong việc học tập.\n\nTrong ngữ cảnh của \"Foundation bank: culture, entertainment, and opinions\" thuộc chủ đề về văn hóa và giải trí, thuật ngữ **\"catchy\"** được định nghĩa là:\n\n*   **Ý nghĩa:** Dễ nhớ (easy to remember), đặc biệt là đối với âm nhạc [[Trang 57]].\n*   **Ví dụ:** \"The song is simple but very catchy.\" (Bài hát này đơn giản nhưng rất dễ nhớ/bắt tai) [[Trang 57]].\n\nHy vọng giải thích này giúp bạn hiểu rõ hơn về cách sử dụng từ vựng này!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Catchy\", \"back_text\": \"Dễ nhớ, dễ đi vào tâm trí (thường dùng cho âm nhạc hoặc giai điệu).\", \"category\": \"term\", \"trigger_reason\": \"Đây là một tính từ thông dụng trong chủ đề giải trí cần ghi nhớ để mô tả âm nhạc hoặc nội dung truyền thông.\"}>>>",
+    "retrieval_latency_ms": 966.0453510005027,
+    "generation_latency_ms": 2476.7546279999806
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_equation::textbook_equation_q12::What are the common traps to avoid when writing map descript": {
+    "retrieved_pages": [
+      62,
+      61,
+      15,
+      65,
+      59
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn trong việc ôn tập kỹ năng viết mô tả bản đồ (map descriptions) dựa trên tài liệu học tập của chúng ta.\n\nKhi thực hiện các bài tập mô tả bản đồ trong phần \"The Forum Center\", bạn cần đặc biệt lưu ý tránh các lỗi phổ biến sau đây để bài viết trở nên chuyên nghiệp và chính xác hơn [[Trang 62]]:\n\n1.  **Sử dụng các từ chỉ phương hướng thiếu điểm tham chiếu cố định:** Tránh việc chỉ sử dụng \"bên trái\" (left) hoặc \"bên phải\" (right) một cách chung chung. Thay vào đó, hãy sử dụng các cụm từ chỉ vị trí một cách chính xác (ví dụ: \"The area to the north of...\") để người đọc dễ hình dung hơn [[Trang 62]].\n2.  **Viết dưới dạng ghi chú (note form):** Bạn cần tránh viết theo kiểu liệt kê gạch đầu dòng hoặc ghi chú ngắn gọn. Thay vào đó, hãy viết thành các câu hoàn chỉnh và có sự liên kết chặt chẽ với nhau [[Trang 62]].\n3.  **Không nhóm các thay đổi một cách logic:** Một lỗi thường gặp là mô tả rời rạc từng chi tiết. Thay vào đó, các bài tập bản đồ sẽ hiệu quả hơn nếu bạn biết cách nhóm các thay đổi theo khu vực hoặc theo chức năng của chúng [[Trang 62]].\n\n**Lời khuyên thêm:** Hãy luôn nhớ xác định rõ những gì đã thay đổi, những gì vẫn giữ nguyên và những khu vực nào đã được chuyển đổi (ví dụ: \"The former farmland was converted into...\") để bài viết có cấu trúc rõ ràng [[Trang 62]].\n\nChúc bạn học tập thật tốt và áp dụng hiệu quả các lưu ý này vào bài viết của mình nhé!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Common traps in map descriptions\", \"back_text\": \"1. Using 'left/right' without a stable reference point. 2. Writing in note form instead of full sentences. 3. Failing to group changes by area or function.\", \"category\": \"concept\", \"trigger_reason\": \"Cần ghi nhớ các lỗi sai thường gặp để tránh mất điểm trong bài thi mô tả bản đồ.\"}>>>",
+    "retrieval_latency_ms": 1021.7012560005969,
+    "generation_latency_ms": 5492.601414000092
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_equation::textbook_equation_q13::What is the correct way to fix the sentence 'My brother is v": {
+    "retrieved_pages": [
+      68,
+      80,
+      79,
+      69,
+      15
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn trong việc cải thiện kỹ năng tiếng Anh.\n\nTheo tài liệu học tập của chúng ta, câu \"My brother is very good in maths\" là một lỗi sai phổ biến về cách dùng giới từ đi kèm với tính từ. Cách sửa đúng là:\n\n**\"My brother is very good at maths.\"**\n\n**Giải thích:**\nTrong tiếng Anh, cấu trúc đúng để diễn tả sự giỏi về một lĩnh vực nào đó là \"to be good **at** + [danh từ/V-ing]\", không dùng giới từ \"in\" trong trường hợp này [[Trang 68]].\n\nViệc luyện tập sửa các lỗi sai như thế này thường xuyên sẽ giúp bạn chuyển đổi kiến thức ngữ pháp từ dạng \"nhận biết\" sang \"sử dụng thực tế\" một cách tự nhiên hơn đấy!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Cấu trúc diễn tả sự giỏi về một lĩnh vực\", \"back_text\": \"To be good at + [danh từ/V-ing] (Ví dụ: He is good at maths/playing football)\", \"category\": \"formula\", \"trigger_reason\": \"Đây là lỗi sai về giới từ thường gặp trong các bài tập sửa lỗi ngữ pháp.\"}>>>",
+    "retrieval_latency_ms": 949.5024499992724,
+    "generation_latency_ms": 2020.77666599871
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_equation::textbook_equation_q14::What are the rules for using the uncountable noun 'homework'": {
+    "retrieved_pages": [
+      73,
+      69,
+      74,
+      8,
+      68
+    ],
+    "response": "Chào bạn! Rất vui được hỗ trợ bạn giải đáp thắc mắc về cách sử dụng danh từ không đếm được \"homework\" dựa trên tài liệu học tập của chúng ta.\n\nTheo tài liệu, quy tắc sử dụng danh từ **\"homework\"** được quy định như sau:\n\n1. **Là danh từ không đếm được:** \"Homework\" được phân loại là danh từ không đếm được (uncountable noun) [[Trang 73]].\n2. **Không có dạng số nhiều:** Bạn tuyệt đối không được thêm đuôi \"-s\" vào sau từ này. Cụ thể, tài liệu nhấn mạnh rằng chúng ta không dùng \"homeworks\" [[Trang 73], [Trang 69]].\n3. **Ví dụ về lỗi sai thường gặp:** Tài liệu chỉ ra rằng câu *\"I have a lot of homeworks tonight\"* là sai và cần được sửa thành *\"I have a lot of homework tonight\"* [[Trang 69]].\n\nTóm lại, bạn hãy luôn nhớ giữ nguyên dạng \"homework\" trong mọi ngữ cảnh nhé!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Cách dùng danh từ 'homework'?\", \"back_text\": \"'Homework' là danh từ không đếm được, không bao giờ thêm -s (không dùng 'homeworks').\", \"category\": \"concept\", \"trigger_reason\": \"Người học cần ghi nhớ đặc điểm của danh từ không đếm được để tránh lỗi sai phổ biến.\"}>>>",
+    "retrieval_latency_ms": 970.9224540001742,
+    "generation_latency_ms": 2299.9310249997507
+  },
+  "rag_eval_textbooks::gemini-3.1-flash-lite::textbook_equation::textbook_equation_q15::Dịch câu sau sang tiếng Anh dựa trên nội dung bài học: 'Nhiề": {
+    "retrieved_pages": [
+      78,
+      67,
+      77,
+      79,
+      66
+    ],
+    "response": "Chào bạn, mình rất vui được hỗ trợ bạn dịch câu này sang tiếng Anh dựa trên tài liệu học tập của chúng ta.\n\nCâu dịch tự nhiên cho ý này là:\n**\"Many young people prefer flexible working arrangements to a lifelong stable job.\"**\n\nĐây là cách diễn đạt được gợi ý trong tài liệu học tập tại [[Trang 78]]. Bạn có thể lưu ý một số điểm hay trong câu này:\n*   **\"Flexible working arrangements\"**: Cụm từ này diễn đạt tự nhiên hơn cho ý \"làm việc linh hoạt\".\n*   **\"Prefer A to B\"**: Cấu trúc so sánh ưa thích cái gì hơn cái gì, giúp câu văn mạch lạc và chuyên nghiệp hơn.\n\nHy vọng cách dịch này giúp ích cho việc học của bạn!\n\n<<<FLASHCARD_SUGGESTION:{\"front_text\": \"Cấu trúc diễn đạt sự ưu tiên (thích cái gì hơn cái gì)\", \"back_text\": \"Prefer + [A] + to + [B] (Ví dụ: I prefer flexible working to a stable job.)\", \"category\": \"formula\", \"trigger_reason\": \"Đây là cấu trúc quan trọng để so sánh hai sự vật/hiện tượng một cách tự nhiên trong tiếng Anh.\"}>>>",
+    "retrieval_latency_ms": 875.8776790000411,
+    "generation_latency_ms": 2975.249081000584
+  }
+}

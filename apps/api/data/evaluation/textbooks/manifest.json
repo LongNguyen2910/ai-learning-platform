@@ -1,0 +1,25 @@
+{
+  "textbooks": [
+    {
+      "doc_id": "textbook_machinelearning",
+      "title": "DANH MỤC BÀI TẬP LỚN CUỐI KÌ MÔN HỌC MÁY CƠ BẢN",
+      "pdf_path": "apps/api/data/evaluation/textbooks/pdfs/DANH MỤC BÀI TẬP LỚN CUỐI KÌ MÔN HỌC MÁY CƠ BẢN.pdf",
+      "parsed_pages_dir": "storage/parsed/97f1662e-0f96-4f41-9fb0-5b72980e59a3/pages",
+      "language": "vi"
+    },
+    {
+      "doc_id": "textbook_imageprocessing",
+      "title": "ImageProcessing (2)",
+      "pdf_path": "apps/api/data/evaluation/textbooks/pdfs/ImageProcessing (2).pdf",
+      "parsed_pages_dir": "storage/parsed/a8df90a7-4a14-4e35-aaf6-ecd52d9aef04/pages",
+      "language": "en"
+    },
+    {
+      "doc_id": "textbook_equation",
+      "title": "lecture07",
+      "pdf_path": "apps/api/data/evaluation/textbooks/pdfs/lecture07.pdf",
+      "parsed_pages_dir": "storage/parsed/62628422-8ebf-4267-a55d-2786965fc856/pages",
+      "language": "en"
+    }
+  ]
+}

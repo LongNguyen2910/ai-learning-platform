@@ -1,0 +1,452 @@
+[
+  {
+    "id": "textbook_machinelearning_q01",
+    "doc_id": "textbook_machinelearning",
+    "user_input": "Bài toán phân tích giỏ hàng (Shopping Baskets) trong môn học máy cơ bản thường tập trung vào việc trả lời câu hỏi nào của nhà phân tích thị trường?",
+    "expected_pages": [
+      3
+    ],
+    "reference": "Bài toán phân tích giỏ hàng tập trung vào việc trả lời câu hỏi: \"Which items are frequently purchased together by my customers?\" (Những mặt hàng nào thường được khách hàng mua cùng nhau?).",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_machinelearning_q02",
+    "doc_id": "textbook_machinelearning",
+    "user_input": "Quy trình khai phá luật kết hợp bao gồm những bước chính nào theo sơ đồ luồng được mô tả?",
+    "expected_pages": [
+      6
+    ],
+    "reference": "Quy trình khai phá luật kết hợp bao gồm 4 bước chính: tiền xử lý dữ liệu thô (Pre-processing), xác định các phần tử quan tâm (Items of Interest), thực hiện khai phá để tìm ra mối quan hệ giữa các phần tử (Mining), và cuối cùng là hậu xử lý (Post-processing) để đưa ra kết quả cho người dùng.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_machinelearning_q03",
+    "doc_id": "textbook_machinelearning",
+    "user_input": "Dựa vào dữ liệu mẫu của AllElectronics, hãy liệt kê các mặt hàng (item_IDs) có trong giao dịch T800?",
+    "expected_pages": [
+      8
+    ],
+    "reference": "Trong dữ liệu mẫu của AllElectronics, giao dịch T800 bao gồm các mặt hàng là I1, I2, I3 và I5.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_machinelearning_q04",
+    "doc_id": "textbook_machinelearning",
+    "user_input": "Trong khai phá luật kết hợp, thế nào là một k-itemset?",
+    "expected_pages": [
+      10
+    ],
+    "reference": "Một k-itemset là một tập hợp các phần tử (itemset) bao gồm chính xác k phần tử. Khái niệm này được định nghĩa dựa trên tập hợp các item trong dữ liệu.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_machinelearning_q05",
+    "doc_id": "textbook_machinelearning",
+    "user_input": "Trong khai phá luật kết hợp, luật kết hợp (Association rule) được định nghĩa như thế nào?",
+    "expected_pages": [
+      12
+    ],
+    "reference": "Luật kết hợp (Association rule) là quy tắc kết hợp có điều kiện giữa các tập phần tử, thể hiện mối liên hệ giữa chúng. Nếu cho A và B là các tập phần tử, luật kết hợp được biểu diễn là A → B, có nghĩa là B sẽ xuất hiện trong điều kiện A xuất hiện.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_machinelearning_q06",
+    "doc_id": "textbook_machinelearning",
+    "user_input": "Một luật kết hợp A -> B được coi là luật kết hợp mạnh khi nào?",
+    "expected_pages": [
+      14
+    ],
+    "reference": "Một luật kết hợp A -> B được coi là luật kết hợp mạnh khi nó thỏa mãn đồng thời hai điều kiện: support(A -> B) lớn hơn hoặc bằng ngưỡng hỗ trợ tối thiểu (min_sup) và confidence(A -> B) lớn hơn hoặc bằng ngưỡng tin cậy tối thiểu (min_conf).",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_machinelearning_q07",
+    "doc_id": "textbook_machinelearning",
+    "user_input": "Điều kiện nào cần được thỏa mãn để tạo ra một luật kết hợp \"s -> (l-s)\" từ một tập phổ biến l và tập con s của nó?",
+    "expected_pages": [
+      17
+    ],
+    "reference": "Để tạo ra luật kết hợp \"s -> (l-s)\", điều kiện cần thỏa mãn là tỉ lệ giữa Support_count(l) và Support_count(s) phải lớn hơn hoặc bằng ngưỡng tin cậy tối thiểu (min_conf). Cụ thể, công thức là Support_count(l) / Support_count(s) >= min_conf.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_machinelearning_q08",
+    "doc_id": "textbook_machinelearning",
+    "user_input": "Trong giải thuật Apriori, bước nào được thực hiện để xác định các tập phổ biến L_k từ các ứng viên C_k?",
+    "expected_pages": [
+      20
+    ],
+    "reference": "Trong giải thuật Apriori, sau khi quét cơ sở dữ liệu D để đếm số lần xuất hiện của các ứng viên trong C_k, bước 9 sẽ xác định L_k bằng cách chọn ra các ứng viên c thuộc C_k có số lần xuất hiện (c.count) lớn hơn hoặc bằng ngưỡng hỗ trợ tối thiểu (min_sup).",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_machinelearning_q09",
+    "doc_id": "textbook_machinelearning",
+    "user_input": "Trong sơ đồ minh họa giải thuật Apriori ở trang 23, giá trị Min_sup được thiết lập là bao nhiêu?",
+    "expected_pages": [
+      23
+    ],
+    "reference": "Trong sơ đồ minh họa các bước chạy của giải thuật Apriori, giá trị Min_sup được thiết lập là 20%.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_machinelearning_q10",
+    "doc_id": "textbook_machinelearning",
+    "user_input": "Tại sao giải thuật Apriori lại gây ra chi phí lớn khi kích thước các itemsets tăng dần?",
+    "expected_pages": [
+      25
+    ],
+    "reference": "Giải thuật Apriori gây ra chi phí lớn vì nó yêu cầu kiểm tra tập dữ liệu nhiều lần. Cụ thể, nếu các k-itemsets đã được khám phá, hệ thống cần phải kiểm tra tập dữ liệu thêm k+1 lần nữa.",
+    "question_type": "conceptual"
+  },
+  {
+    "id": "textbook_machinelearning_q11",
+    "doc_id": "textbook_machinelearning",
+    "user_input": "Trong thuật toán Apriori được mô tả ở trang này, giá trị mincount được tính toán như thế nào và kết quả bằng bao nhiêu?",
+    "expected_pages": [
+      27
+    ],
+    "reference": "Giá trị mincount được tính bằng công thức làm tròn lên của tích giữa độ hỗ trợ tối thiểu (min sup) và tổng số giao dịch (|D|). Với min sup là 25% và |D| là 5, giá trị mincount được tính là ceil(25% * 5) = ceil(1.25), kết quả bằng 2.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_machinelearning_q12",
+    "doc_id": "textbook_machinelearning",
+    "user_input": "Trong giải thuật FP-Growth, các bước để xây dựng FP-tree được thực hiện như thế nào?",
+    "expected_pages": [
+      30
+    ],
+    "reference": "Việc xây dựng FP-tree bắt đầu bằng việc kiểm tra tập dữ liệu để tìm các frequent 1-itemsets và sắp xếp chúng theo thứ tự giảm dần của support count. Sau đó, tạo root của FP-tree với nhãn 'null', mỗi giao dịch sẽ tạo thành một nhánh với các item được sắp xếp theo thứ tự giảm dần, và các giao dịch có chung item sẽ chia sẻ các nhánh có prefix chung.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_machinelearning_q13",
+    "doc_id": "textbook_machinelearning",
+    "user_input": "Trong giải thuật FP-Growth, các bước để xây dựng cây FP-tree được thực hiện như thế nào?",
+    "expected_pages": [
+      32
+    ],
+    "reference": "Việc xây dựng cây FP-tree bắt đầu bằng cách quét cơ sở dữ liệu giao dịch để thu thập tập các mục phổ biến và sắp xếp chúng theo thứ tự giảm dần của tần suất hỗ trợ. Sau đó, tạo một nút gốc \"null\" và với mỗi giao dịch, các mục phổ biến được sắp xếp lại theo thứ tự đã xác định trước đó. Cuối cùng, thực hiện hàm insert_tree để chèn các mục vào cây, cập nhật số đếm của các nút hiện có hoặc tạo nút mới nếu cần thiết.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_machinelearning_q14",
+    "doc_id": "textbook_machinelearning",
+    "user_input": "Dựa vào bảng dữ liệu của giải thuật FP-Growth, hãy cho biết tần suất xuất hiện (support count) của các item I2, I1, I3, I4 và I5 là bao nhiêu?",
+    "expected_pages": [
+      34
+    ],
+    "reference": "Dựa trên bảng thống kê tần suất xuất hiện trong tài liệu, các giá trị cụ thể là: I2 xuất hiện 7 lần, I1 xuất hiện 6 lần, I3 xuất hiện 6 lần, I4 xuất hiện 2 lần và I5 xuất hiện 2 lần.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_machinelearning_q15",
+    "doc_id": "textbook_machinelearning",
+    "user_input": "Dựa vào bảng giải thuật FP-Growth, hãy liệt kê các Frequent Patterns được tạo ra từ Item I5.",
+    "expected_pages": [
+      36
+    ],
+    "reference": "Các Frequent Patterns được tạo ra từ Item I5 bao gồm: {I2, I5: 2}, {I1, I5: 2} và {I2, I1, I5: 2}.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_imageprocessing_q01",
+    "doc_id": "textbook_imageprocessing",
+    "user_input": "Tập hợp B được định nghĩa như thế nào trong ví dụ về phép toán Dilation?",
+    "expected_pages": [
+      2
+    ],
+    "reference": "Trong ví dụ về phép toán Dilation, tập hợp B được định nghĩa là tập hợp các tọa độ sau: B = {(0, 0), (1, 1), (-1, 1), (1, -1), (-1, -1)}.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_imageprocessing_q02",
+    "doc_id": "textbook_imageprocessing",
+    "user_input": "Phép toán Erosion (A ⊖ B) được định nghĩa như thế nào dựa trên các lần xuất hiện của cấu trúc B trong ảnh A?",
+    "expected_pages": [
+      5
+    ],
+    "reference": "Phép toán Erosion (A ⊖ B) được xác định bằng cách tìm tất cả các lần xuất hiện của cấu trúc B trong ảnh A. Sau đó, tại mỗi vị trí khớp, ta đánh dấu điểm tâm của B. Kết quả cuối cùng của phép Erosion chính là hợp của tất cả các điểm tâm này.",
+    "question_type": "conceptual"
+  },
+  {
+    "id": "textbook_imageprocessing_q03",
+    "doc_id": "textbook_imageprocessing",
+    "user_input": "Phép toán Closing của tập hợp A bởi phần tử cấu trúc B được định nghĩa như thế nào?",
+    "expected_pages": [
+      9
+    ],
+    "reference": "Phép toán Closing của A bởi phần tử cấu trúc B được định nghĩa bằng công thức A • B = (A ⊕ B) ⊖ B. Điều này có nghĩa là Closing là kết quả của phép toán dilation (giãn) theo sau bởi phép toán erosion (co).",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_imageprocessing_q04",
+    "doc_id": "textbook_imageprocessing",
+    "user_input": "What is the mathematical formula for the noise removal method that combines opening followed by closing?",
+    "expected_pages": [
+      12
+    ],
+    "reference": "The noise removal method consisting of opening followed by closing is represented by the formula (A ∘ B) • B. This process involves performing an opening operation first, followed by a closing operation.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_imageprocessing_q05",
+    "doc_id": "textbook_imageprocessing",
+    "user_input": "What is the mathematical formula for grayscale dilation (I ⊕ H)(u, v) as defined in the textbook?",
+    "expected_pages": [
+      16
+    ],
+    "reference": "The formula for grayscale dilation is (I ⊕ H)(u, v) = max_{(i,j) ∈ H} {I(u+i, v+j) + H(i, j)}. This operation involves placing the filter H over a region of the image I, adding the corresponding values, and selecting the maximum value from the resulting set.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_imageprocessing_q06",
+    "doc_id": "textbook_imageprocessing",
+    "user_input": "Phép toán giãn và co ảnh xám (Grayscale dilation and erosion) có thể được thực hiện với loại phần tử cấu trúc nào?",
+    "expected_pages": [
+      20
+    ],
+    "reference": "Phép toán giãn và co ảnh xám có thể được thực hiện với nhiều loại phần tử cấu trúc tự do (free-form structuring elements) khác nhau. Các phần tử này có thể có hình dạng đa dạng để tạo ra các kết quả xử lý ảnh khác nhau.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_imageprocessing_q07",
+    "doc_id": "textbook_imageprocessing",
+    "user_input": "How is the 'close' operation implemented in terms of erosion and dilation according to the provided code?",
+    "expected_pages": [
+      23
+    ],
+    "reference": "The 'close' operation is implemented by first performing a dilation followed by an erosion. This is demonstrated in the provided Java code where the dilate function is called before the erode function.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_imageprocessing_q08",
+    "doc_id": "textbook_imageprocessing",
+    "user_input": "Để thực hiện thuật toán lấp đầy vùng (region filling) cho một ảnh có đường biên 8-connected, chúng ta cần bắt đầu từ đâu và sử dụng cấu trúc phần tử (structuring element) như thế nào?",
+    "expected_pages": [
+      27
+    ],
+    "reference": "Để lấp đầy vùng, bạn cần bắt đầu từ một điểm ảnh p nằm bên trong vùng đó. Sau đó, thực hiện phép toán giãn (dilation) nhiều lần tùy ý với cấu trúc phần tử B dạng chữ thập có kích thước 3x3 cho đến khi vùng được lấp đầy hoàn toàn.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_imageprocessing_q09",
+    "doc_id": "textbook_imageprocessing",
+    "user_input": "How is the skeleton of an image defined based on the table of operations provided?",
+    "expected_pages": [
+      30
+    ],
+    "reference": "The skeleton is defined as the union of all set differences calculated in the table. These set differences are obtained by subtracting the opening of the eroded image from the eroded image itself, specifically using the formula (A ⊖ kB) - ((A ⊖ kB) ∘ B). This process continues iteratively until the opening (A ⊖ kB) ∘ B becomes empty.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_imageprocessing_q10",
+    "doc_id": "textbook_imageprocessing",
+    "user_input": "What are some examples of high-level vision tasks mentioned in the context of recognizing objects in flat black and white images?",
+    "expected_pages": [
+      34
+    ],
+    "reference": "High-level vision tasks include recognizing text on a page, identifying objects in a picture, and analyzing microscope images. In cases where the original image is grayscale, it must be converted to black and white to perform these tasks.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_imageprocessing_q11",
+    "doc_id": "textbook_imageprocessing",
+    "user_input": "Trong xử lý ảnh nhị phân, các giá trị pixel được quy ước như thế nào để phân biệt giữa nền, đối tượng và nhãn vùng?",
+    "expected_pages": [
+      38
+    ],
+    "reference": "Trong ảnh nhị phân, giá trị 0 đại diện cho pixel nền, giá trị 1 đại diện cho pixel đối tượng (foreground), và các giá trị từ 2 trở lên được sử dụng để biểu thị nhãn của các vùng (region label).",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_imageprocessing_q12",
+    "doc_id": "textbook_imageprocessing",
+    "user_input": "Tại sao thuật toán Recursive Flood Filling lại bị hạn chế khi áp dụng cho các hình ảnh có kích thước lớn?",
+    "expected_pages": [
+      41
+    ],
+    "reference": "Thuật toán này bị hạn chế với các hình ảnh lớn vì độ sâu của đệ quy tỉ lệ thuận với kích thước của vùng cần xử lý, dẫn đến nguy cơ cạn kiệt ngăn xếp (stack) nhanh chóng. Ngoài ra, mỗi pixel có thể bị kiểm tra tới 4 lần, gây ra sự kém hiệu quả trong quá trình thực thi.",
+    "question_type": "conceptual"
+  },
+  {
+    "id": "textbook_imageprocessing_q13",
+    "doc_id": "textbook_imageprocessing",
+    "user_input": "What are the two types of coherence that make the region filling algorithm most efficient?",
+    "expected_pages": [
+      45
+    ],
+    "reference": "The region filling algorithm is most efficient when there is span coherence, where pixels on a scanline have the same value, and scan-line coherence, where consecutive scanlines are similar.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_imageprocessing_q14",
+    "doc_id": "textbook_imageprocessing",
+    "user_input": "What are the two steps involved in the sequential region labeling algorithm, and why is this algorithm preferred despite its complexity?",
+    "expected_pages": [
+      48
+    ],
+    "reference": "The sequential region labeling algorithm consists of two steps: preliminary labeling of image regions and resolving cases where more than one label occurs. It is preferred over other methods because it has lower memory requirements.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_imageprocessing_q15",
+    "doc_id": "textbook_imageprocessing",
+    "user_input": "Trong quá trình gán nhãn sơ bộ (preliminary labeling), điều gì xảy ra khi một pixel có hai nhãn lân cận khác nhau là 2 và 5?",
+    "expected_pages": [
+      52
+    ],
+    "reference": "Khi một pixel có hai nhãn lân cận khác nhau là 2 và 5, một trong hai giá trị này sẽ được chọn để lan truyền (trong ví dụ này là giá trị 2). Đồng thời, một xung đột nhãn <2, 5> sẽ được ghi nhận lại.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_equation_q01",
+    "doc_id": "textbook_equation",
+    "user_input": "What are the specific topics covered in the 'Topic banks' section of lecture07?",
+    "expected_pages": [
+      3
+    ],
+    "reference": "The topic banks section covers ten distinct areas: Personal Life, Family, and Relationships; Education and Learning; Work, Career, Business, and the Economy; Daily Routine, Habits, Food, Health, Lifestyle, and Well-Being; Travel, Places, City Life, Housing, and Transport; Technology, Media, the Internet, and Artificial Intelligence; Environment, Climate, Sustainability, and Public Issues; Society, Government, Crime, and Public Policy; Culture, Tourism, Entertainment, Media, and Globalisation; and Describing Change, Comparison, Data, Processes, and Maps.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_equation_q02",
+    "doc_id": "textbook_equation",
+    "user_input": "Based on the vocabulary foundations table, what are the meanings and examples for the affixes 'un-', 're-', and 'mis-'?",
+    "expected_pages": [
+      9
+    ],
+    "reference": "The affix 'un-' means 'not' or 'opposite', with examples such as unfair, unclear, and unsafe. The prefix 're-' means 'again' or 'back', exemplified by words like review, rebuild, and rewrite. Finally, 'mis-' means 'wrongly' or 'badly', as seen in words like misunderstand and mismanage.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_equation_q03",
+    "doc_id": "textbook_equation",
+    "user_input": "According to the vocabulary foundations section, what are some formal alternatives for the words 'big' and 'bad'?",
+    "expected_pages": [
+      14
+    ],
+    "reference": "In formal writing, the word 'big' can be replaced with 'major', 'significant', or 'substantial'. The word 'bad' can be replaced with 'harmful', 'negative', or 'damaging'.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_equation_q04",
+    "doc_id": "textbook_equation",
+    "user_input": "According to the text, why is memorizing lists of 'advanced words' often counterproductive for Vietnamese learners?",
+    "expected_pages": [
+      20
+    ],
+    "reference": "Memorizing lists of advanced words without learning how they behave in real sentences often leads learners to produce language that sounds forced, slightly wrong, or copied from sample essays. Instead of focusing on difficulty, learners should aim to build a controlled, reusable vocabulary system where they understand how to use words naturally, vary them with related forms, and combine them with correct collocations.",
+    "question_type": "conceptual"
+  },
+  {
+    "id": "textbook_equation_q05",
+    "doc_id": "textbook_equation",
+    "user_input": "What are some common traps for Vietnamese learners when using word families in IELTS?",
+    "expected_pages": [
+      25
+    ],
+    "reference": "Vietnamese learners should avoid guessing word forms, as many guessed forms are incorrect even if understandable. They should be particularly careful with the distinctions between adjectives and adverbs, such as 'economic' versus 'economically'. Additionally, learners should prioritize useful word families rather than trying to learn every possible noun form, as some forms are uncommon in general IELTS use.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_equation_q06",
+    "doc_id": "textbook_equation",
+    "user_input": "What are some common traps for Vietnamese learners when using degree and evaluation language?",
+    "expected_pages": [
+      30
+    ],
+    "reference": "Common traps include using 'too' when 'very' is intended, which incorrectly implies excess or a problem. Learners also often use strong evaluation language without providing supporting explanations and tend to overuse 'really' in formal writing.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_equation_q07",
+    "doc_id": "textbook_equation",
+    "user_input": "What are the three specific tasks suggested in the 'Practice sprint' section for improving lexical range and precision?",
+    "expected_pages": [
+      36
+    ],
+    "reference": "The three tasks are to create a blacklist of ten overused phrases with two better alternatives for each, edit one essay specifically for translated-sounding vocabulary, and practice replacing weak starter phrases in speaking answers.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_equation_q08",
+    "doc_id": "textbook_equation",
+    "user_input": "What is the definition of a 'knowledge gap' as provided in the textbook, and can you provide the example sentence given for its usage?",
+    "expected_pages": [
+      41
+    ],
+    "reference": "A knowledge gap is defined as missing knowledge in a specific area. The example provided for its usage is: 'The course helped me close a major knowledge gap.'",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_equation_q09",
+    "doc_id": "textbook_equation",
+    "user_input": "What is the definition of a 'sedentary lifestyle' according to the provided text, and who does the text suggest often struggles with it?",
+    "expected_pages": [
+      46
+    ],
+    "reference": "A sedentary lifestyle is defined as a life with too little physical movement. The text notes that office workers often struggle with this type of lifestyle.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_equation_q10",
+    "doc_id": "textbook_equation",
+    "user_input": "What are some common traps to avoid when discussing technology in formal writing or speaking?",
+    "expected_pages": [
+      52
+    ],
+    "reference": "When discussing technology, you should avoid using the term 'information technology' when you simply mean technology. Additionally, be careful with the words 'addict' and 'addicted', as terms like 'excessive use' and 'dependence' are often safer. Finally, do not treat artificial intelligence as a magic solution in every answer.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_equation_q11",
+    "doc_id": "textbook_equation",
+    "user_input": "What does the term 'catchy' mean in the context of the foundation bank for culture and entertainment?",
+    "expected_pages": [
+      57
+    ],
+    "reference": "In the context of the foundation bank, 'catchy' describes something that is easy to remember, particularly when referring to music. An example provided is that a song can be simple but very catchy.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_equation_q12",
+    "doc_id": "textbook_equation",
+    "user_input": "What are the common traps to avoid when writing map descriptions in the Forum Center task?",
+    "expected_pages": [
+      62
+    ],
+    "reference": "Common traps for map tasks include using left and right without a stable reference point and writing in note form rather than full connected sentences. Additionally, it is important to avoid these errors to ensure the description is clear and professional.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_equation_q13",
+    "doc_id": "textbook_equation",
+    "user_input": "What is the correct way to fix the sentence 'My brother is very good in maths' according to the error correction drills?",
+    "expected_pages": [
+      68
+    ],
+    "reference": "The correct version of the sentence is 'My brother is very good at maths.' This correction addresses the common preposition error by changing 'in' to 'at'.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_equation_q14",
+    "doc_id": "textbook_equation",
+    "user_input": "What are the rules for using the uncountable noun 'homework' according to the textbook?",
+    "expected_pages": [
+      73
+    ],
+    "reference": "According to the textbook, 'homework' is classified as an uncountable noun. It should not be used in the plural form as 'homeworks'.",
+    "question_type": "factual"
+  },
+  {
+    "id": "textbook_equation_q15",
+    "doc_id": "textbook_equation",
+    "user_input": "Dịch câu sau sang tiếng Anh dựa trên nội dung bài học: 'Nhiều người trẻ thích làm việc linh hoạt hơn là có một công việc ổn định cả đời.'",
+    "expected_pages": [
+      78
+    ],
+    "reference": "Câu dịch sang tiếng Anh là: 'Many young people prefer flexible working arrangements to a lifelong stable job.'",
+    "question_type": "factual"
+  }
+]
