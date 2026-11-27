@@ -4,6 +4,11 @@ import logging
 from collections.abc import AsyncIterator
 from typing import Any
 
+from app.modules.analytics.service import (
+    ACTION_CHAT_TUTOR,
+    extract_gemini_usage,
+    token_usage_service,
+)
 from app.modules.chat.guardrails import (
     JAILBREAK_REFUSAL_MESSAGE,
     GuardrailResult,
@@ -464,6 +469,19 @@ class SocraticChatService:
             mode="reverse_tutoring",
             mode_metadata=mode_metadata,
         )
+        usage_meta = getattr(self.llm_client, "last_usage_metadata", None)
+        usage = extract_gemini_usage(
+            usage_meta,
+            fallback_input_text=f"{system_prompt}\n{request.content}",
+            fallback_output_text=answer,
+        )
+        await token_usage_service.record_usage_standalone(
+            user_id=getattr(session, "user_id", None),
+            action_type=ACTION_CHAT_TUTOR,
+            input_tokens=usage.input_tokens,
+            output_tokens=usage.output_tokens,
+            total_tokens=usage.total_tokens,
+        )
         yield _sse(
             "done",
             {
@@ -489,8 +507,8 @@ class SocraticChatService:
                     "error",
                     {
                         "message": (
-                            f"Bạn đã sử dụng hết hạn mức {daily_limit:,} token trong ngày hôm nay. "
-                            "Vui lòng quay lại vào ngày mai hoặc liên hệ Admin để nâng hạn mức."
+                            f"Daily AI quota reached ({daily_limit:,} tokens). "
+                            "Your quota resets at 00:00 UTC or contact an Admin to raise your limit."
                         )
                     },
                 )
@@ -680,6 +698,19 @@ class SocraticChatService:
             token_count=_estimate_tokens(answer),
             mode=mode,
             mode_metadata=mode_metadata,
+        )
+        usage_meta = getattr(self.llm_client, "last_usage_metadata", None)
+        usage = extract_gemini_usage(
+            usage_meta,
+            fallback_input_text=f"{system_prompt}\n{request.content}",
+            fallback_output_text=answer,
+        )
+        await token_usage_service.record_usage_standalone(
+            user_id=getattr(session, "user_id", None),
+            action_type=ACTION_CHAT_TUTOR,
+            input_tokens=usage.input_tokens,
+            output_tokens=usage.output_tokens,
+            total_tokens=usage.total_tokens,
         )
         yield _sse(
             "done",

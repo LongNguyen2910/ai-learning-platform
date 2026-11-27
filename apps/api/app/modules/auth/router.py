@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.database import get_db
+from app.modules.analytics.service import token_usage_service
 from app.modules.auth.dependencies import get_current_active_user
 from app.modules.auth.exceptions import (
     AccountSuspendedException,
@@ -86,8 +87,18 @@ async def login(
 )
 async def get_me(
     current_user: Annotated[User, Depends(get_current_active_user)],
+    db: Annotated[AsyncSession, Depends(get_db)],
 ) -> UserResponse:
-    return UserResponse.model_validate(current_user)
+    used_today = int(current_user.used_token_today or 0)
+    try:
+        used_today, _ = await token_usage_service.get_today_quota_status(
+            db, current_user.id
+        )
+    except Exception:
+        pass
+    return UserResponse.model_validate(current_user).model_copy(
+        update={"used_token_today": used_today}
+    )
 
 
 @router.post(

@@ -99,6 +99,12 @@ async def ensure_roadmap_exam_schema() -> None:
     async with engine.begin() as conn:
         await conn.execute(
             text(
+                "CREATE INDEX IF NOT EXISTS idx_token_usage_user_created "
+                "ON token_usage_logs (user_id, created_at);"
+            )
+        )
+        await conn.execute(
+            text(
                 "UPDATE users "
                 "SET role = 'admin' "
                 "WHERE id = (SELECT id FROM users ORDER BY created_at ASC LIMIT 1) "

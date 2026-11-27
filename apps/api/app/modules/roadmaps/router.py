@@ -6,6 +6,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import AsyncSessionLocal, get_db
+from app.modules.analytics.service import DailyQuotaExceededError
 from app.modules.auth.dependencies import get_current_user
 from app.modules.auth.models import User
 from app.modules.quizzes.exceptions import GeminiGenerationError, QuizNotFoundError
@@ -104,6 +105,11 @@ async def generate_initial_roadmap(
         await db.rollback()
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST, detail=err.message
+        ) from err
+    except DailyQuotaExceededError as err:
+        await db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail=str(err)
         ) from err
     except IntegrityError as err:
         await db.rollback()
@@ -230,6 +236,11 @@ async def generate_roadmap_final_exam(
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY, detail=str(err)
         ) from err
+    except DailyQuotaExceededError as err:
+        await db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail=str(err)
+        ) from err
     except Exception as err:
         await db.rollback()
         logger.exception("Unexpected error generating roadmap exam for %s", roadmap_id)
@@ -329,6 +340,11 @@ async def remediate_failed_roadmap(
         await db.rollback()
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST, detail=err.message
+        ) from err
+    except DailyQuotaExceededError as err:
+        await db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail=str(err)
         ) from err
     except Exception as err:
         await db.rollback()

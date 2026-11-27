@@ -11,6 +11,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.config import settings
+from app.modules.analytics.service import (
+    ACTION_FLASHCARD_EXTRACT,
+    ACTION_FLASHCARD_GENERATE,
+    extract_gemini_usage,
+    token_usage_service,
+)
 from app.modules.documents.models import Document
 from app.modules.documents.storage import DocumentStorage, document_storage
 from app.modules.flashcards.models import Flashcard, FlashcardDeck
@@ -151,6 +157,8 @@ class FlashcardService:
 
         user_prompt = build_quiz_extraction_prompt(wrong_items_data)
 
+        await token_usage_service.enforce_daily_quota(db, user_id)
+
         # Gọi Gemini với Structured Output
         candidate_models = [
             settings.GEMINI_MODEL,
@@ -220,6 +228,21 @@ class FlashcardService:
                 ) from parse_exc
 
         cards: list[ExtractedFlashcardItem] = parsed_payload.cards
+
+        usage = extract_gemini_usage(
+            response,
+            fallback_input_text=user_prompt,
+            fallback_output_text=getattr(response, "text", None) or "",
+        )
+        await token_usage_service.record_usage(
+            db,
+            user_id,
+            ACTION_FLASHCARD_EXTRACT,
+            usage.input_tokens,
+            usage.output_tokens,
+            usage.total_tokens,
+            commit=True,
+        )
 
         return FlashcardExtractResponse(
             source_type=ExtractionSourceType.QUIZ_ATTEMPT,
@@ -487,6 +510,8 @@ class FlashcardService:
             num_cards=request.num_cards,
         )
 
+        await token_usage_service.enforce_daily_quota(db, user_id)
+
         candidate_models = list(
             dict.fromkeys(
                 filter(
@@ -576,6 +601,21 @@ class FlashcardService:
             created_cards.append(card)
 
         db.add_all(created_cards)
+
+        usage = extract_gemini_usage(
+            response,
+            fallback_input_text=user_prompt,
+            fallback_output_text=getattr(response, "text", None) or "",
+        )
+        await token_usage_service.record_usage(
+            db,
+            user_id,
+            ACTION_FLASHCARD_GENERATE,
+            usage.input_tokens,
+            usage.output_tokens,
+            usage.total_tokens,
+        )
+
         await db.commit()
 
         return FlashcardDeckDetailResponse(

@@ -44,6 +44,37 @@ export interface MessageResponse {
   message: string
 }
 
+export type TokenUsageFeatureKey =
+  | "chat"
+  | "quiz"
+  | "flashcards"
+  | "roadmap"
+  | "ocr"
+
+export interface TokenUsageFeatureBreakdown {
+  key: TokenUsageFeatureKey
+  label: string
+  tokens: number
+  input_tokens: number
+  output_tokens: number
+  requests_count: number
+  counts_toward_quota: boolean
+}
+
+export interface TodayTokenUsageResponse {
+  daily_token_limit: number
+  used_today: number
+  remaining_today: number
+  quota_percent: number
+  is_unlimited: boolean
+  input_tokens_today: number
+  output_tokens_today: number
+  ocr_tokens_today: number
+  total_tokens_today: number
+  resets_at: string
+  breakdown: TokenUsageFeatureBreakdown[]
+}
+
 export function resolveAvatarUrl(avatarUrl?: string | null): string | null {
   if (!avatarUrl) return null
   const trimmed = avatarUrl.trim()
@@ -72,6 +103,21 @@ export async function fetchUserProfile(): Promise<UserProfileResponse> {
   if (!response.ok) {
     const err = await response.json().catch(() => null)
     throw new Error(err?.detail || `Failed to fetch profile (${response.status})`)
+  }
+
+  return response.json()
+}
+
+export async function fetchTodayTokenUsage(): Promise<TodayTokenUsageResponse> {
+  const response = await fetch(`${API_BASE_URL}/analytics/token-usage/today`, {
+    method: "GET",
+    headers: getAuthHeaders({ Accept: "application/json" }),
+    cache: "no-store",
+  })
+
+  if (!response.ok) {
+    const err = await response.json().catch(() => null)
+    throw new Error(err?.detail || `Failed to fetch daily token usage (${response.status})`)
   }
 
   return response.json()

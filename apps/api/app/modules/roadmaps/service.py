@@ -9,6 +9,12 @@ from google import genai
 from google.genai import types
 
 from app.core.config import settings
+from app.modules.analytics.service import (
+    ACTION_ROADMAP_EXAM_GENERATE,
+    ACTION_ROADMAP_GENERATE,
+    extract_gemini_usage,
+    token_usage_service,
+)
 from app.modules.documents.models import Document
 from app.modules.quizzes.exceptions import GeminiGenerationError, QuizNotFoundError
 from app.modules.quizzes.models import Quiz, QuizAttempt, QuizAttemptAnswer, QuizQuestion
@@ -277,6 +283,8 @@ class RoadmapService:
             fallback_title=req.title,
         )
 
+        await token_usage_service.enforce_daily_quota(self.repo.session, user_id)
+
         roadmap = await self.repo.create_roadmap(
             user_id=user_id,
             subject_id=req.subject_id,
@@ -340,6 +348,18 @@ class RoadmapService:
                     incorrect_questions_summary=incorrect_questions_summary,
                     iteration=iteration,
                 )
+
+            if roadmap is not None:
+                usage = getattr(self.extractor, "last_usage", None)
+                if usage and getattr(usage, "total_tokens", 0) > 0:
+                    await token_usage_service.record_usage(
+                        self.repo.session,
+                        roadmap.user_id,
+                        ACTION_ROADMAP_GENERATE,
+                        usage.input_tokens,
+                        usage.output_tokens,
+                        usage.total_tokens,
+                    )
 
             self._update_task(
                 task_id, 60, "Đang tính toán phân bổ khối học Pomodoro..."
@@ -632,6 +652,9 @@ class RoadmapService:
         parsed_payload: GeneratedQuizPayload | None = None
 
         if settings.GEMINI_API_KEY:
+            await token_usage_service.enforce_daily_quota(
+                self.repo.session, roadmap.user_id
+            )
             candidate_models = [
                 settings.GEMINI_MODEL,
                 "gemini-3.1-flash-lite",
@@ -660,6 +683,19 @@ class RoadmapService:
                             candidate = GeneratedQuizPayload.model_validate_json(
                                 raw_text
                             )
+                        usage = extract_gemini_usage(
+                            response,
+                            fallback_input_text=user_prompt,
+                            fallback_output_text=getattr(response, "text", None) or "",
+                        )
+                        await token_usage_service.record_usage(
+                            self.repo.session,
+                            roadmap.user_id,
+                            ACTION_ROADMAP_EXAM_GENERATE,
+                            usage.input_tokens,
+                            usage.output_tokens,
+                            usage.total_tokens,
+                        )
                         parsed_payload = candidate
                         break
                 except Exception as exc:
@@ -936,6 +972,10 @@ class RoadmapService:
                 roadmap.id,
                 "already_remediated" if roadmap.status == "archived" else current_exam_status,
             )
+
+        await token_usage_service.enforce_daily_quota(
+            self.repo.session, roadmap.user_id
+        )
 
         quiz = await self.repo.get_latest_exam_quiz(roadmap_id)
         weak_topics = list(getattr(roadmap, "weak_topics", None) or [])

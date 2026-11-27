@@ -7,6 +7,11 @@ from google import genai
 from google.genai import errors, types
 
 from app.core.config import settings
+from app.modules.analytics.service import (
+    ACTION_DOCUMENT_OCR,
+    extract_gemini_usage,
+    token_usage_service,
+)
 from app.modules.documents.schemas import ParsedPageMetadata
 
 logger = logging.getLogger(__name__)
@@ -182,6 +187,7 @@ class GeminiVisionParser:
         page_number: int,
         max_retries: int = 3,
         initial_backoff: float = 2.0,
+        user_id: str | None = None,
     ) -> tuple[str, ParsedPageMetadata]:
         """Parses a single page image bytes with bounded concurrency and exponential backoff retry.
 
@@ -222,6 +228,19 @@ class GeminiVisionParser:
                     )
 
                     raw_text = response.text or ""
+                    if user_id:
+                        usage = extract_gemini_usage(
+                            response,
+                            fallback_input_text=user_prompt,
+                            fallback_output_text=raw_text,
+                        )
+                        await token_usage_service.record_usage_standalone(
+                            user_id=user_id,
+                            action_type=ACTION_DOCUMENT_OCR,
+                            input_tokens=usage.input_tokens,
+                            output_tokens=usage.output_tokens,
+                            total_tokens=usage.total_tokens,
+                        )
                     markdown_content = clean_markdown_fences(raw_text)
                     markdown_content = normalize_katex_syntax(markdown_content)
 
@@ -292,6 +311,7 @@ class GeminiVisionParser:
         pages: list[tuple[int, bytes]],
         max_retries: int = 3,
         initial_backoff: float = 2.0,
+        user_id: str | None = None,
     ) -> dict[int, tuple[str, ParsedPageMetadata]]:
         """Parses a batch of page images in a single Gemini Vision API call.
 
@@ -315,6 +335,7 @@ class GeminiVisionParser:
                 page_num,
                 max_retries=max_retries,
                 initial_backoff=initial_backoff,
+                user_id=user_id,
             )
             return {page_num: (content, meta)}
 
@@ -359,6 +380,19 @@ class GeminiVisionParser:
                         config=config,
                     )
                     raw_text = response.text or ""
+                    if user_id:
+                        usage = extract_gemini_usage(
+                            response,
+                            fallback_input_text=str(contents[0]) if contents else "",
+                            fallback_output_text=raw_text,
+                        )
+                        await token_usage_service.record_usage_standalone(
+                            user_id=user_id,
+                            action_type=ACTION_DOCUMENT_OCR,
+                            input_tokens=usage.input_tokens,
+                            output_tokens=usage.output_tokens,
+                            total_tokens=usage.total_tokens,
+                        )
                     break
                 except Exception as exc:
                     last_exception = exc
@@ -443,6 +477,7 @@ class GeminiVisionParser:
                     m_num,
                     max_retries=max_retries,
                     initial_backoff=initial_backoff,
+                    user_id=user_id,
                 )
                 results[m_num] = (fb_content, fb_meta)
 

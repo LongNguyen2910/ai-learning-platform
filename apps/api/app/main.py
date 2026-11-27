@@ -1,13 +1,16 @@
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 import app.core.models_registry
 from app.core.config import settings
 from app.core.database import ensure_roadmap_exam_schema
 from app.modules.admin import admin_router
+from app.modules.analytics.router import router as analytics_router
+from app.modules.analytics.service import DailyQuotaExceededError
 from app.modules.auth import auth_router
 from app.modules.chat import chat_router
 from app.modules.documents import documents_router, ingestion_service, subjects_router
@@ -61,6 +64,7 @@ app.add_middleware(
 
 # Routers
 app.include_router(auth_router, prefix="/api/v1")
+app.include_router(analytics_router, prefix="/api/v1")
 app.include_router(admin_router, prefix="/api/v1")
 app.include_router(subjects_router, prefix="/api/v1")
 app.include_router(documents_router, prefix="/api/v1")
@@ -69,6 +73,13 @@ app.include_router(roadmaps_router, prefix="/api/v1")
 app.include_router(study_sessions_router, prefix="/api/v1")
 app.include_router(quizzes_router, prefix="/api/v1")
 app.include_router(flashcards_router, prefix="/api/v1")
+
+
+@app.exception_handler(DailyQuotaExceededError)
+async def daily_quota_exceeded_handler(
+    _request: Request, exc: DailyQuotaExceededError
+) -> JSONResponse:
+    return JSONResponse(status_code=429, content={"detail": str(exc)})
 
 
 @app.get("/health", tags=["Health"])
