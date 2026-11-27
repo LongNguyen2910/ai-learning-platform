@@ -23,10 +23,6 @@ import {
   Flame,
   Trophy,
   RefreshCw,
-  MessageSquare,
-  HelpCircle,
-  Layers,
-  ScanText,
 } from "lucide-react"
 import {
   fetchUserProfile,
@@ -36,7 +32,6 @@ import {
   changeUserPassword,
   resolveAvatarUrl,
   type TodayTokenUsageResponse,
-  type TokenUsageFeatureKey,
   type UserProfileResponse,
 } from "@/lib/api/profile"
 import { fetchDocuments, type DocumentItem } from "@/lib/api/documents"
@@ -50,26 +45,15 @@ import {
 
 function formatResetCountdown(
   resetsAtIso: string | undefined,
-  nowMs: number
+  nowMs: number | null
 ): string {
-  if (!resetsAtIso) return "Resets at 00:00 UTC"
+  if (!resetsAtIso || nowMs === null) return "Resets at 00:00 UTC"
   const targetMs = new Date(resetsAtIso).getTime()
   if (!Number.isFinite(targetMs)) return "Resets at 00:00 UTC"
   const diffMinutes = Math.max(0, Math.floor((targetMs - nowMs) / 60_000))
   const hours = Math.floor(diffMinutes / 60)
   const minutes = diffMinutes % 60
   return `Resets in ${hours}h ${minutes}m · 00:00 UTC`
-}
-
-const FEATURE_ICON_MAP: Record<
-  TokenUsageFeatureKey,
-  React.ComponentType<{ className?: string }>
-> = {
-  chat: MessageSquare,
-  quiz: HelpCircle,
-  flashcards: Layers,
-  roadmap: Network,
-  ocr: ScanText,
 }
 
 export default function ProfilePage() {
@@ -114,11 +98,11 @@ export default function ProfilePage() {
 
   // Daily AI Token Usage State
   const [tokenUsage, setTokenUsage] = React.useState<TodayTokenUsageResponse | null>(null)
-  const [tokenUsageError, setTokenUsageError] = React.useState<string | null>(null)
   const [isRefreshingUsage, setIsRefreshingUsage] = React.useState(false)
-  const [nowMs, setNowMs] = React.useState(() => Date.now())
+  const [nowMs, setNowMs] = React.useState<number | null>(null)
 
   React.useEffect(() => {
+    setNowMs(Date.now())
     const timer = setInterval(() => {
       setNowMs(Date.now())
     }, 60_000)
@@ -132,14 +116,11 @@ export default function ProfilePage() {
     const loadData = async () => {
       setIsLoadingProfile(true)
       setLoadError(null)
-      setTokenUsageError(null)
 
       try {
         const [userRes, usageRes, docsRes, subjsRes, rdmsRes] = await Promise.all([
           fetchUserProfile(),
-          fetchTodayTokenUsage()
-            .then((data) => ({ ok: true as const, data }))
-            .catch((err) => ({ ok: false as const, err })),
+          fetchTodayTokenUsage().catch(() => null),
           fetchDocuments().catch(() => []),
           fetchSubjects().catch(() => []),
           fetchRoadmaps().catch(() => []),
@@ -148,14 +129,8 @@ export default function ProfilePage() {
         if (!cancelled) {
           setProfile(userRes)
           setFullName(userRes.full_name || "")
-          if (usageRes.ok) {
-            setTokenUsage(usageRes.data)
-          } else {
-            setTokenUsageError(
-              usageRes.err instanceof Error
-                ? usageRes.err.message
-                : "Could not load detailed usage breakdown."
-            )
+          if (usageRes) {
+            setTokenUsage(usageRes)
           }
           setDocuments(docsRes)
           setSubjects(subjsRes)
@@ -186,19 +161,18 @@ export default function ProfilePage() {
   const handleRefreshTokenUsage = async () => {
     if (isRefreshingUsage) return
     setIsRefreshingUsage(true)
-    setTokenUsageError(null)
     try {
       const [userRes, usageRes] = await Promise.all([
         fetchUserProfile(),
-        fetchTodayTokenUsage(),
+        fetchTodayTokenUsage().catch(() => null),
       ])
       setProfile(userRes)
-      setTokenUsage(usageRes)
+      if (usageRes) {
+        setTokenUsage(usageRes)
+      }
       localStorage.setItem("auth_user", JSON.stringify(userRes))
-    } catch (err) {
-      setTokenUsageError(
-        err instanceof Error ? err.message : "Failed to refresh token usage."
-      )
+    } catch {
+      // Preserve existing quota summary if refresh fails transiently
     } finally {
       setIsRefreshingUsage(false)
     }
@@ -336,14 +310,6 @@ export default function ProfilePage() {
     : (tokenUsage?.quota_percent ??
       (dailyLimit > 0 ? Math.min(100, Math.round((usedToday / dailyLimit) * 100)) : 0))
   const isQuotaReached = !isUnlimited && dailyLimit > 0 && usedToday >= dailyLimit
-  const inputTokensToday = tokenUsage?.input_tokens_today ?? 0
-  const outputTokensToday = tokenUsage?.output_tokens_today ?? 0
-  const totalTokensToday = tokenUsage?.total_tokens_today ?? usedToday
-  const quotaBreakdownItems = (tokenUsage?.breakdown ?? []).filter(
-    (item) => item.counts_toward_quota
-  )
-  const ocrBreakdownItem =
-    (tokenUsage?.breakdown ?? []).find((item) => !item.counts_toward_quota) ?? null
 
   // Completed Roadmaps count
   const completedRoadmapsCount = React.useMemo(() => {
@@ -612,15 +578,6 @@ export default function ProfilePage() {
                     {isUnlimited ? "Unlimited" : remainingTokens.toLocaleString()}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-[11px]">
-                  <span className="text-slate-500 dark:text-slate-400">
-                    Input / Output
-                  </span>
-                  <span className="font-mono text-slate-700 dark:text-slate-300 tabular-nums">
-                    {inputTokensToday.toLocaleString()} in ·{" "}
-                    {outputTokensToday.toLocaleString()} out
-                  </span>
-                </div>
                 <div className="flex items-center justify-between pt-1.5 border-t border-slate-200/40 dark:border-slate-800/60 text-[11px] text-slate-400">
                   <span className="flex items-center gap-1">
                     <Clock className="h-3 w-3" />
@@ -630,102 +587,6 @@ export default function ProfilePage() {
                     {formatResetCountdown(tokenUsage?.resets_at, nowMs)}
                   </span>
                 </div>
-              </div>
-
-              {/* Today's Usage Breakdown */}
-              <div className="pt-1 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Today&apos;s Usage
-                  </span>
-                  <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
-                    {totalTokensToday.toLocaleString()} total
-                  </span>
-                </div>
-
-                {tokenUsageError && !tokenUsage ? (
-                  <div className="rounded-xl border border-slate-200/70 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3 text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between gap-2">
-                    <span className="truncate">{tokenUsageError}</span>
-                    <button
-                      type="button"
-                      onClick={() => void handleRefreshTokenUsage()}
-                      className="text-[#0A77FF] font-semibold hover:underline shrink-0 cursor-pointer"
-                    >
-                      Retry
-                    </button>
-                  </div>
-                ) : quotaBreakdownItems.length === 0 ? (
-                  <div className="space-y-2 animate-pulse">
-                    {Array.from({ length: 4 }).map((_, idx) => (
-                      <div
-                        key={idx}
-                        className="h-6 rounded-lg bg-slate-100 dark:bg-slate-800/60"
-                      />
-                    ))}
-                  </div>
-                ) : (
-                  <div className="space-y-2.5">
-                    {quotaBreakdownItems.map((item) => {
-                      const FeatureIcon = FEATURE_ICON_MAP[item.key]
-                      const sharePct =
-                        usedToday > 0
-                          ? Math.min(100, Math.round((item.tokens / usedToday) * 100))
-                          : 0
-                      return (
-                        <div key={item.key} className="space-y-1">
-                          <div className="flex items-center justify-between gap-2 text-[11px]">
-                            <span className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-medium min-w-0 truncate">
-                              <FeatureIcon className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                              <span className="truncate">{item.label}</span>
-                            </span>
-                            <span className="font-mono tabular-nums text-slate-700 dark:text-slate-300 shrink-0">
-                              <span className="font-semibold">
-                                {item.tokens.toLocaleString()}
-                              </span>
-                              <span className="text-slate-400 dark:text-slate-500">
-                                {" "}
-                                · {item.requests_count}x
-                              </span>
-                            </span>
-                          </div>
-                          <div className="h-1 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                            <div
-                              style={{ width: `${sharePct}%` }}
-                              className="h-full rounded-full bg-[#0A77FF]/80 transition-all duration-300"
-                            />
-                          </div>
-                        </div>
-                      )
-                    })}
-
-                    {ocrBreakdownItem && (
-                      <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2 text-[11px]">
-                        <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 min-w-0">
-                          <ScanText className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                          <span className="truncate">{ocrBreakdownItem.label}</span>
-                          <span className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[9px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">
-                            Quota Exempt
-                          </span>
-                        </span>
-                        <span className="font-mono tabular-nums text-slate-600 dark:text-slate-400 shrink-0">
-                          <span className="font-semibold">
-                            {ocrBreakdownItem.tokens.toLocaleString()}
-                          </span>
-                          <span className="text-slate-400 dark:text-slate-500">
-                            {" "}
-                            · {ocrBreakdownItem.requests_count}x
-                          </span>
-                        </span>
-                      </div>
-                    )}
-
-                    {totalTokensToday === 0 && (
-                      <p className="text-[11px] text-slate-400 dark:text-slate-500 pt-0.5">
-                        No AI usage recorded today yet.
-                      </p>
-                    )}
-                  </div>
-                )}
               </div>
             </div>
           </div>

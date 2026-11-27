@@ -11,6 +11,7 @@ from app.modules.admin.schemas import (
     AdminUsersListResponse,
 )
 from app.modules.admin.service import AdminUserNotFoundError, admin_user_service
+from app.modules.analytics.schemas import TodayTokenUsageResponse
 from app.modules.auth.dependencies import require_role
 from app.modules.auth.models import User
 from app.modules.auth.schemas import MessageResponse
@@ -35,12 +36,35 @@ async def list_admin_users(
         default="created_at"
     ),
 ) -> AdminUsersListResponse:
-    return await admin_user_service.list_users_with_stats(
-        db=db,
-        search=search,
-        status_filter=status_filter,
-        sort_by=sort_by,
-    )
+        return await admin_user_service.list_users_with_stats(
+            db=db,
+            search=search,
+            status_filter=status_filter,
+            sort_by=sort_by,
+        )
+
+
+@router.get(
+    "/users/{user_id}/token-usage",
+    response_model=TodayTokenUsageResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Get today's detailed AI token usage breakdown for a specific user (Admin only)",
+)
+async def get_admin_user_token_usage(
+    user_id: UUID,
+    current_admin: Annotated[User, Depends(require_role("admin"))],
+    db: Annotated[AsyncSession, Depends(get_db)],
+) -> TodayTokenUsageResponse:
+    try:
+        return await admin_user_service.get_user_today_token_usage(
+            db=db,
+            target_user_id=user_id,
+        )
+    except AdminUserNotFoundError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(exc),
+        ) from exc
 
 
 @router.patch(

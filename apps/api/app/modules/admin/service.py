@@ -13,6 +13,7 @@ from app.modules.admin.schemas import (
     AdminUsersSummary,
 )
 from app.modules.analytics.models import TokenUsageLog
+from app.modules.analytics.schemas import TodayTokenUsageResponse
 from app.modules.analytics.service import token_usage_service
 from app.modules.auth.models import User
 from app.modules.chat.models import ChatMessage, ChatSession
@@ -230,6 +231,19 @@ class AdminUserService:
             filtered.sort(key=lambda u: u.created_at, reverse=True)
 
         return AdminUsersListResponse(summary=summary, users=filtered)
+
+    async def get_user_today_token_usage(
+        self,
+        db: AsyncSession,
+        target_user_id: UUID,
+    ) -> TodayTokenUsageResponse:
+        target_user = await db.scalar(select(User).where(User.id == target_user_id))
+        if target_user is None:
+            raise AdminUserNotFoundError("User not found.")
+        return await token_usage_service.get_today_usage_summary(
+            db=db,
+            user=target_user,
+        )
 
     async def update_user(
         self,
