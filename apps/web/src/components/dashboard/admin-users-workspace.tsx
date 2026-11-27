@@ -22,21 +22,45 @@ import {
   Loader2,
   Check,
   ArrowUpDown,
+  BarChart3,
+  MessageSquare,
+  HelpCircle,
+  Layers,
+  Network,
+  ScanText,
+  Clock,
 } from "lucide-react"
 import {
   AdminApiError,
   deleteAdminUser,
   fetchAdminUsers,
+  fetchAdminUserTokenUsage,
   updateAdminUser,
   type AdminUserItem,
   type AdminUsersSummary,
 } from "@/lib/api/admin"
-import { resolveAvatarUrl, type UserProfileResponse } from "@/lib/api/profile"
+import {
+  resolveAvatarUrl,
+  type TodayTokenUsageResponse,
+  type TokenUsageFeatureKey,
+  type UserProfileResponse,
+} from "@/lib/api/profile"
 
 type StatusFilter = "all" | "active" | "suspended" | "admin"
 type SortOption = "created_at" | "tokens_today" | "tokens_total"
 
 const QUOTA_PRESETS = [25_000, 50_000, 100_000, 250_000]
+
+const FEATURE_ICON_MAP: Record<
+  TokenUsageFeatureKey,
+  React.ComponentType<{ className?: string }>
+> = {
+  chat: MessageSquare,
+  quiz: HelpCircle,
+  flashcards: Layers,
+  roadmap: Network,
+  ocr: ScanText,
+}
 
 function formatJoinDate(iso: string): string {
   try {
@@ -80,6 +104,16 @@ export function AdminUsersWorkspace() {
     null
   )
   const [isDeleting, setIsDeleting] = React.useState(false)
+
+  // Detailed Token Usage Modal State
+  const [usageModalUser, setUsageModalUser] =
+    React.useState<AdminUserItem | null>(null)
+  const [usageModalData, setUsageModalData] =
+    React.useState<TodayTokenUsageResponse | null>(null)
+  const [isLoadingUsageModal, setIsLoadingUsageModal] = React.useState(false)
+  const [usageModalError, setUsageModalError] = React.useState<string | null>(
+    null
+  )
 
   React.useEffect(() => {
     const syncCurrentUser = () => {
@@ -282,6 +316,29 @@ export function AdminUsersWorkspace() {
     } finally {
       setIsDeleting(false)
     }
+  }
+
+  const loadUserUsageBreakdown = async (userId: string) => {
+    setIsLoadingUsageModal(true)
+    setUsageModalError(null)
+    try {
+      const data = await fetchAdminUserTokenUsage(userId)
+      setUsageModalData(data)
+    } catch (err) {
+      setUsageModalError(
+        err instanceof Error
+          ? err.message
+          : "Failed to load daily token usage breakdown."
+      )
+    } finally {
+      setIsLoadingUsageModal(false)
+    }
+  }
+
+  const openUsageDetailsModal = (user: AdminUserItem) => {
+    setUsageModalUser(user)
+    setUsageModalData(null)
+    void loadUserUsageBreakdown(user.id)
   }
 
   if (isForbidden) {
@@ -780,7 +837,7 @@ export function AdminUsersWorkspace() {
                             )}
 
                             {!isEditingQuota ? (
-                              <div className="flex items-center gap-2 pt-0.5">
+                              <div className="flex items-center gap-2.5 pt-0.5 flex-wrap">
                                 <button
                                   type="button"
                                   disabled={isMutating}
@@ -794,6 +851,15 @@ export function AdminUsersWorkspace() {
                                 >
                                   <SlidersHorizontal className="h-3 w-3" />
                                   <span>Edit limit</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={isMutating}
+                                  onClick={() => openUsageDetailsModal(user)}
+                                  className="text-[11px] font-medium text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                                >
+                                  <BarChart3 className="h-3 w-3" />
+                                  <span>Details</span>
                                 </button>
                                 {user.used_token_today > 0 && (
                                   <button
@@ -1060,6 +1126,288 @@ export function AdminUsersWorkspace() {
                     <span>Delete Permanently</span>
                   </>
                 )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Detailed Daily Token Usage Modal (Admin Telemetry) */}
+      {usageModalUser && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="admin-token-usage-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 backdrop-blur-xs p-4 animate-in fade-in-0 duration-150"
+        >
+          <div className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-xl space-y-5">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start gap-3 min-w-0">
+                <div className="h-10 w-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-900/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                  <BarChart3 className="h-5 w-5" />
+                </div>
+                <div className="min-w-0 space-y-0.5">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h3
+                      id="admin-token-usage-modal-title"
+                      className="text-sm font-bold text-slate-900 dark:text-white truncate"
+                    >
+                      {usageModalUser.full_name?.trim() || usageModalUser.email}
+                    </h3>
+                    {usageModalUser.is_active ? (
+                      <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-900/60 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                        Active
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-rose-50 dark:bg-rose-950/60 border border-rose-200/80 dark:border-rose-900/60 px-2 py-0.5 text-[10px] font-semibold text-rose-700 dark:text-rose-300">
+                        Suspended
+                      </span>
+                    )}
+                  </div>
+                  <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                    {usageModalUser.email}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  disabled={isLoadingUsageModal}
+                  onClick={() => void loadUserUsageBreakdown(usageModalUser.id)}
+                  aria-label="Refresh token usage breakdown"
+                  title="Refresh"
+                  className="h-7 w-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 flex items-center justify-center cursor-pointer disabled:opacity-50"
+                >
+                  <RefreshCw
+                    className={`h-3.5 w-3.5 ${isLoadingUsageModal ? "animate-spin" : ""}`}
+                  />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setUsageModalUser(null)
+                    setUsageModalData(null)
+                    setUsageModalError(null)
+                  }}
+                  aria-label="Close modal"
+                  className="h-7 w-7 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 flex items-center justify-center cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            {isLoadingUsageModal && !usageModalData ? (
+              <div className="space-y-3 animate-pulse">
+                <div className="h-20 rounded-xl bg-slate-100 dark:bg-slate-800/70" />
+                <div className="space-y-2">
+                  {Array.from({ length: 5 }).map((_, idx) => (
+                    <div
+                      key={idx}
+                      className="h-7 rounded-lg bg-slate-100 dark:bg-slate-800/60"
+                    />
+                  ))}
+                </div>
+              </div>
+            ) : usageModalError && !usageModalData ? (
+              <div className="rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/30 p-4 text-xs text-rose-700 dark:text-rose-300 flex items-center justify-between gap-3">
+                <span>{usageModalError}</span>
+                <button
+                  type="button"
+                  onClick={() => void loadUserUsageBreakdown(usageModalUser.id)}
+                  className="h-7 px-2.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-semibold shrink-0 cursor-pointer"
+                >
+                  Retry
+                </button>
+              </div>
+            ) : usageModalData ? (
+              <>
+                {/* Quota Summary Card */}
+                <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/70 p-4 space-y-3">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-slate-800 dark:text-slate-200">
+                      Daily Quota Utilization
+                    </span>
+                    {usageModalData.is_unlimited ? (
+                      <span className="rounded-md bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-900/60 px-2 py-0.5 text-[10px] font-mono font-semibold text-emerald-700 dark:text-emerald-300">
+                        Unlimited
+                      </span>
+                    ) : (
+                      <span
+                        className={`font-mono font-semibold tabular-nums ${
+                          usageModalData.quota_percent > 90
+                            ? "text-rose-600 dark:text-rose-400"
+                            : usageModalData.quota_percent > 70
+                              ? "text-amber-600 dark:text-amber-400"
+                              : "text-slate-700 dark:text-slate-300"
+                        }`}
+                      >
+                        {usageModalData.quota_percent}%
+                      </span>
+                    )}
+                  </div>
+
+                  {!usageModalData.is_unlimited && (
+                    <div className="h-2 w-full rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
+                      <div
+                        style={{ width: `${usageModalData.quota_percent}%` }}
+                        className={`h-full transition-all duration-300 ${
+                          usageModalData.quota_percent > 90
+                            ? "bg-rose-500"
+                            : usageModalData.quota_percent > 70
+                              ? "bg-amber-500"
+                              : "bg-[#0A77FF]"
+                        }`}
+                      />
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-2 gap-2 pt-1 text-xs">
+                    <div>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        Quota Used / Limit
+                      </p>
+                      <p className="font-mono font-semibold text-slate-900 dark:text-white tabular-nums">
+                        {usageModalData.used_today.toLocaleString()}{" "}
+                        <span className="text-slate-400 font-normal">
+                          /{" "}
+                          {usageModalData.is_unlimited
+                            ? "Unlimited"
+                            : usageModalData.daily_token_limit.toLocaleString()}
+                        </span>
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        Tokens Remaining
+                      </p>
+                      <p className="font-mono font-semibold text-slate-900 dark:text-white tabular-nums">
+                        {usageModalData.is_unlimited
+                          ? "Unlimited"
+                          : usageModalData.remaining_today.toLocaleString()}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-200/60 dark:border-slate-800/80 flex items-center justify-between text-[11px]">
+                    <span className="text-slate-500 dark:text-slate-400">
+                      Input / Output (Interactive)
+                    </span>
+                    <span className="font-mono text-slate-700 dark:text-slate-300 tabular-nums">
+                      {usageModalData.input_tokens_today.toLocaleString()} in ·{" "}
+                      {usageModalData.output_tokens_today.toLocaleString()} out
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between text-[11px] text-slate-400">
+                    <span className="flex items-center gap-1">
+                      <Clock className="h-3 w-3" />
+                      <span>Quota Cycle</span>
+                    </span>
+                    <span className="font-mono tabular-nums">
+                      Resets daily at 00:00 UTC
+                    </span>
+                  </div>
+                </div>
+
+                {/* Today's Feature Breakdown */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      Today&apos;s Usage Breakdown
+                    </span>
+                    <span className="font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
+                      {usageModalData.total_tokens_today.toLocaleString()} total
+                    </span>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {usageModalData.breakdown
+                      .filter((item) => item.counts_toward_quota)
+                      .map((item) => {
+                        const FeatureIcon = FEATURE_ICON_MAP[item.key]
+                        const sharePct =
+                          usageModalData.used_today > 0
+                            ? Math.min(
+                                100,
+                                Math.round(
+                                  (item.tokens / usageModalData.used_today) * 100
+                                )
+                              )
+                            : 0
+                        return (
+                          <div key={item.key} className="space-y-1">
+                            <div className="flex items-center justify-between gap-2 text-xs">
+                              <span className="flex items-center gap-2 font-medium text-slate-800 dark:text-slate-200 min-w-0">
+                                <FeatureIcon className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                                <span className="truncate">{item.label}</span>
+                              </span>
+                              <span className="font-mono text-[11px] tabular-nums text-slate-700 dark:text-slate-300 shrink-0">
+                                <span className="font-semibold">
+                                  {item.tokens.toLocaleString()}
+                                </span>
+                                <span className="text-slate-400 dark:text-slate-500">
+                                  {" "}
+                                  ({item.input_tokens.toLocaleString()} in /{" "}
+                                  {item.output_tokens.toLocaleString()} out) ·{" "}
+                                  {item.requests_count}x
+                                </span>
+                              </span>
+                            </div>
+                            <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                              <div
+                                style={{ width: `${sharePct}%` }}
+                                className="h-full rounded-full bg-[#0A77FF]/85 transition-all duration-300"
+                              />
+                            </div>
+                          </div>
+                        )
+                      })}
+
+                    {usageModalData.breakdown
+                      .filter((item) => !item.counts_toward_quota)
+                      .map((ocrItem) => (
+                        <div
+                          key={ocrItem.key}
+                          className="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs"
+                        >
+                          <span className="flex items-center gap-2 text-slate-600 dark:text-slate-400 min-w-0">
+                            <ScanText className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                            <span className="truncate">{ocrItem.label}</span>
+                            <span className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">
+                              Quota Exempt
+                            </span>
+                          </span>
+                          <span className="font-mono text-[11px] tabular-nums text-slate-600 dark:text-slate-400 shrink-0">
+                            <span className="font-semibold">
+                              {ocrItem.tokens.toLocaleString()}
+                            </span>
+                            <span className="text-slate-400 dark:text-slate-500">
+                              {" "}
+                              ({ocrItem.input_tokens.toLocaleString()} in /{" "}
+                              {ocrItem.output_tokens.toLocaleString()} out) ·{" "}
+                              {ocrItem.requests_count}x
+                            </span>
+                          </span>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+              </>
+            ) : null}
+
+            <div className="flex justify-end pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setUsageModalUser(null)
+                  setUsageModalData(null)
+                  setUsageModalError(null)
+                }}
+                className="h-9 px-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
+              >
+                Close
               </button>
             </div>
           </div>

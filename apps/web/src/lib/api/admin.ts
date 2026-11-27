@@ -1,5 +1,8 @@
 import { getAuthHeaders } from "@/lib/api/documents"
-import type { UserProfileResponse } from "@/lib/api/profile"
+import type {
+  TodayTokenUsageResponse,
+  UserProfileResponse,
+} from "@/lib/api/profile"
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1"
@@ -161,6 +164,29 @@ export async function toggleMyAdminRole(): Promise<UserProfileResponse> {
     const detail = await parseErrorDetail(
       response,
       `Failed to toggle role (${response.status})`
+    )
+    throw new AdminApiError(detail, response.status)
+  }
+
+  return response.json()
+}
+
+export async function fetchAdminUserTokenUsage(
+  userId: string
+): Promise<TodayTokenUsageResponse> {
+  const response = await fetch(
+    `${API_BASE_URL}/admin/users/${encodeURIComponent(userId)}/token-usage`,
+    {
+      method: "GET",
+      headers: getAuthHeaders({ Accept: "application/json" }),
+      cache: "no-store",
+    }
+  )
+
+  if (!response.ok) {
+    const detail = await parseErrorDetail(
+      response,
+      `Failed to load token usage breakdown (${response.status})`
     )
     throw new AdminApiError(detail, response.status)
   }
