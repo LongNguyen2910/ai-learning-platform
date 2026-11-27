@@ -55,6 +55,7 @@ class TokenUsageLog(Base):
 
     __table_args__ = (
         Index("idx_token_usage_created_at", "created_at"),
+        Index("idx_token_usage_user_created", "user_id", "created_at"),
     )
 
     # Relationships

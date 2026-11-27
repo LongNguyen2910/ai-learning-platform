@@ -10,6 +10,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.config import settings
+from app.modules.analytics.service import (
+    ACTION_QUIZ_GENERATE,
+    extract_gemini_usage,
+    token_usage_service,
+)
 from app.modules.documents.models import Document
 from app.modules.documents.storage import DocumentStorage, document_storage
 from app.modules.quizzes.domain.entities import QuizAnalysisResult
@@ -148,6 +153,8 @@ class QuizService:
 
         context_text = "\n\n".join(page_blocks)
 
+        await token_usage_service.enforce_daily_quota(db, user_id)
+
         # 5. Build prompt & call Gemini structured output with model fallback on 503
         user_prompt = build_quiz_generation_prompt(
             document_title=document.title,
@@ -217,6 +224,20 @@ class QuizService:
 
         if not parsed_payload.questions:
             raise GeminiGenerationError("Mô hình AI không sinh được câu hỏi nào.")
+
+        usage = extract_gemini_usage(
+            response,
+            fallback_input_text=user_prompt,
+            fallback_output_text=getattr(response, "text", None) or "",
+        )
+        await token_usage_service.record_usage(
+            db,
+            user_id,
+            ACTION_QUIZ_GENERATE,
+            usage.input_tokens,
+            usage.output_tokens,
+            usage.total_tokens,
+        )
 
         # 6. Atomic DB Persistence
         quiz_title = request.title or parsed_payload.title or f"Quiz: {document.title}"

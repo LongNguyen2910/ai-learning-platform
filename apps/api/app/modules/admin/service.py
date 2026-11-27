@@ -13,6 +13,7 @@ from app.modules.admin.schemas import (
     AdminUsersSummary,
 )
 from app.modules.analytics.models import TokenUsageLog
+from app.modules.analytics.service import token_usage_service
 from app.modules.auth.models import User
 from app.modules.chat.models import ChatMessage, ChatSession
 from app.modules.documents.models import Document
@@ -136,13 +137,19 @@ class AdminUserService:
             row[0]: int(row[1] or 0) for row in doc_rows if row[0] is not None
         }
 
+        log_today_map = await token_usage_service.get_users_today_usage_map(db, user_ids)
+
         items: list[AdminUserItem] = []
         for user in users:
             chat_today = chat_tokens_today_map.get(user.id, 0)
             chat_total = chat_tokens_total_map.get(user.id, 0)
             log_total = log_tokens_total_map.get(user.id, 0)
 
-            used_today = max(int(user.used_token_today or 0), chat_today)
+            log_today = log_today_map.get(user.id, 0)
+            if log_today > 0 or user.id in reset_cutoff_by_user:
+                used_today = log_today
+            else:
+                used_today = chat_today
             total_used = max(chat_total, log_total, used_today)
 
             items.append(

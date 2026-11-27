@@ -2,7 +2,7 @@
 
 from collections.abc import AsyncIterator, Sequence
 from dataclasses import dataclass
-from typing import Literal, Protocol
+from typing import Any, Literal, Protocol
 
 from google import genai
 from google.genai import types
@@ -35,6 +35,7 @@ class GeminiChatClient:
         self.temperature = temperature
         self.max_output_tokens = max_output_tokens
         self._client: genai.Client | None = None
+        self.last_usage_metadata: Any = None
 
     @property
     def client(self) -> genai.Client:
@@ -49,6 +50,7 @@ class GeminiChatClient:
     async def stream(
         self, system_prompt: str, history: Sequence[ChatTurn], user_message: str
     ) -> AsyncIterator[str]:
+        self.last_usage_metadata = None
         contents = [
             types.Content(role=turn.role, parts=[types.Part.from_text(text=turn.text)])
             for turn in history
@@ -68,6 +70,9 @@ class GeminiChatClient:
             config=config,
         )
         async for chunk in response_stream:
+            usage_meta = getattr(chunk, "usage_metadata", None)
+            if usage_meta is not None:
+                self.last_usage_metadata = usage_meta
             text = chunk.text
             if text:
                 yield text

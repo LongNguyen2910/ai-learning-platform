@@ -144,6 +144,7 @@ class IngestionService:
         page_num: int,
         doc_pages_dir: Path,
         force: bool = False,
+        user_id: str | None = None,
     ) -> tuple[int, str, ParsedPageMetadata]:
         """Renders and parses a single page, saving its markdown file."""
         page_file = doc_pages_dir / f"page_{page_num}.md"
@@ -182,7 +183,14 @@ class IngestionService:
 
         # Render page to PNG in RAM and parse with Gemini Vision
         png_bytes = self.renderer.render_page_to_png_bytes(pdf_path, page_num)
-        content, meta = await self.vision_parser.parse_page_image(png_bytes, page_num)
+        if user_id is not None:
+            content, meta = await self.vision_parser.parse_page_image(
+                png_bytes, page_num, user_id=user_id
+            )
+        else:
+            content, meta = await self.vision_parser.parse_page_image(
+                png_bytes, page_num
+            )
 
         with open(page_file, "w", encoding="utf-8") as f:
             f.write(content)
@@ -195,6 +203,7 @@ class IngestionService:
         pdf_path: Path,
         batch_page_nums: list[int],
         doc_pages_dir: Path,
+        user_id: str | None = None,
     ) -> list[tuple[int, str, ParsedPageMetadata]]:
         """Renders and parses a batch of pages together using Gemini Vision batching."""
         pages_to_parse = [
@@ -208,7 +217,12 @@ class IngestionService:
             self.vision_parser.parse_page_images_batch
         ):
             try:
-                coro = self.vision_parser.parse_page_images_batch(pages_to_parse)
+                if user_id is not None:
+                    coro = self.vision_parser.parse_page_images_batch(
+                        pages_to_parse, user_id=user_id
+                    )
+                else:
+                    coro = self.vision_parser.parse_page_images_batch(pages_to_parse)
                 if asyncio.iscoroutine(coro):
                     parsed_dict = await coro
                     if isinstance(parsed_dict, dict) and all(
@@ -233,7 +247,9 @@ class IngestionService:
 
         # Fallback to single page processing
         for page_num in batch_page_nums:
-            res = await self._process_single_page(pdf_path, page_num, doc_pages_dir)
+            res = await self._process_single_page(
+                pdf_path, page_num, doc_pages_dir, user_id=user_id
+            )
             batch_results.append(res)
 
         return batch_results
@@ -406,11 +422,17 @@ class IngestionService:
             ]
 
             if batches:
+                effective_user_id = str(user_id or metadata.user_id) if (user_id or metadata.user_id) else None
                 try:
                     async with asyncio.TaskGroup() as tg:
                         batch_tasks = [
                             tg.create_task(
-                                self._process_page_batch(file_path, batch, pages_dir)
+                                self._process_page_batch(
+                                    file_path,
+                                    batch,
+                                    pages_dir,
+                                    user_id=effective_user_id,
+                                )
                             )
                             for batch in batches
                         ]

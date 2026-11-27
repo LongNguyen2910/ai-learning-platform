@@ -6,6 +6,7 @@ from google import genai
 from google.genai import types
 
 from app.core.config import settings
+from app.modules.analytics.service import TokenUsageCounts, extract_gemini_usage
 from app.modules.roadmaps.exceptions import CurriculumExtractionFailedException
 from app.modules.roadmaps.schemas import (
     RawChapterOutline,
@@ -41,6 +42,7 @@ class AICurriculumExtractor:
 
     def __init__(self, client: genai.Client | None = None) -> None:
         self._client = client
+        self.last_usage: TokenUsageCounts | None = None
 
     @property
     def client(self) -> genai.Client:
@@ -80,6 +82,7 @@ class AICurriculumExtractor:
         iteration: int = 1,
     ) -> RawCurriculumOutline:
         """Synthesizes a unified curriculum outline across multiple documents of a subject."""
+        self.last_usage = None
         if not documents:
             return self._generate_fallback_outline(
                 roadmap_title, 1, None, weak_topics=weak_topics, iteration=iteration
@@ -175,6 +178,11 @@ class AICurriculumExtractor:
 
             parsed_outline = getattr(response, "parsed", None)
             if isinstance(parsed_outline, RawCurriculumOutline):
+                self.last_usage = extract_gemini_usage(
+                    response,
+                    fallback_input_text=user_prompt,
+                    fallback_output_text=getattr(response, "text", None) or "",
+                )
                 valid_doc_ids = {d.document_id for d in documents if d.document_id}
                 default_doc_id = documents[0].document_id or None
                 for ch in parsed_outline.chapters:
