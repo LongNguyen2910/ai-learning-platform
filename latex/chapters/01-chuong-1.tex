@@ -11,7 +11,81 @@
 % Nội dung...
 
 \section{Khảo sát các nền tảng tương tự}
-% Nội dung...
+
+Nhằm đánh giá khách quan các giải pháp hỗ trợ học tập hiện có trên thị trường, đồng thời xác định khoảng trống chức năng cần giải quyết cho hệ thống đề xuất, nhóm tiến hành khảo sát hai nền tảng tiêu biểu đại diện cho hai hướng tiếp cận khác nhau: \textbf{MyStudyLife} (quản lý lịch học truyền thống) và \textbf{NotebookLM} (trợ lý nghiên cứu và học tập tích hợp trí tuệ nhân tạo dựa trên tài liệu nguồn).
+
+\subsection{MyStudyLife}
+
+\textbf{Tổng quan:} MyStudyLife là ứng dụng lập kế hoạch học tập kỹ thuật số đa nền tảng (Web, iOS, Android) được thiết kế chuyên biệt cho học sinh, sinh viên và giảng viên. Nền tảng này tập trung thay thế sổ tay ghi chép truyền thống bằng công cụ quản lý thời khóa biểu, bài tập về nhà và lịch thi trên môi trường điện tử.
+
+\textbf{Các chức năng chính:}
+\begin{itemize}
+  \item Quản lý thời khóa biểu linh hoạt: hỗ trợ cấu hình lịch học cố định, lịch luân phiên theo tuần/kỳ học và quản lý danh sách môn học.
+  \item Theo dõi bài tập và kỳ thi: cho phép tạo nhiệm vụ (\textit{Tasks}), gắn hạn nộp bài và lịch thi (\textit{Exams}) trực tiếp với từng môn học kèm tỷ lệ phần trăm hoàn thành.
+  \item Hệ thống nhắc nhở và đồng bộ đa thiết bị: tự động gửi thông báo trước giờ học hoặc hạn nộp bài, hỗ trợ đồng bộ dữ liệu đám mây và truy cập ngoại tuyến trên thiết bị di động.
+  \item Bảng điều khiển trực quan (\textit{Dashboard}): tổng hợp nhanh các tiết học, công việc cần thực hiện trong ngày và trong tuần.
+\end{itemize}
+
+\textbf{Ưu điểm:} Giao diện trực quan, tối giản và dễ làm quen; giải quyết tốt bài toán tổ chức lịch trình học tập có hệ thống; hoạt động ổn định trên nhiều nền tảng giúp người học duy trì kỷ luật thời gian.
+
+\textbf{Hạn chế:} MyStudyLife chỉ dừng lại ở vai trò quản lý lịch trình hành chính, hoàn toàn không hỗ trợ lưu trữ, đọc hiểu hay xử lý nội dung học liệu (như giáo trình PDF, bài giảng); không tích hợp AI hỗ trợ giải đáp thắc mắc, tóm tắt kiến thức, sinh câu hỏi kiểm tra hay thẻ ghi nhớ; đồng thời không đánh giá được mức độ tiếp thu thực tế của người học.
+
+\subsection{NotebookLM}
+
+\textbf{Tổng quan:} NotebookLM là công cụ ghi chú và nghiên cứu thông minh do Google phát triển, ứng dụng kiến trúc \textit{Retrieval-Augmented Generation} (RAG) dựa trên các mô hình ngôn ngữ lớn. Khác với các chatbot tổng quát dễ phát sinh thông tin sai lệch, NotebookLM cho phép người học tải lên bộ tài liệu nguồn riêng để AI phân tích và trả lời giới hạn trong phạm vi học liệu đó.
+
+\textbf{Các chức năng chính:}
+\begin{itemize}
+  \item Quản lý nguồn học liệu đa dạng: hỗ trợ tải lên và tổng hợp nhiều định dạng tài liệu trong từng sổ ghi chú (\textit{Notebook}) như tệp PDF, Google Docs, Google Slides, liên kết trang web, video YouTube và tệp âm thanh.
+  \item Hỏi đáp AI bám sát tài liệu nguồn: trả lời câu hỏi của người dùng dựa trên dữ liệu đã tải lên kèm trích dẫn vị trí đối chiếu trực tiếp (\textit{inline citations}), giúp tăng độ tin cậy và giảm thiểu ảo giác thông tin (\textit{hallucination}).
+  \item Hỗ trợ tổng hợp và ôn tập nhanh: tự động tạo bản tóm tắt nội dung, tài liệu hướng dẫn ôn tập (\textit{Study Guide}), danh sách câu hỏi thường gặp, thẻ ghi nhớ/trắc nghiệm cơ bản và bản tóm tắt hội thoại dạng âm thanh (\textit{Audio Overview}).
+\end{itemize}
+
+\textbf{Ưu điểm:} Khả năng đọc hiểu, tổng hợp và truy xuất thông tin từ khối lượng tài liệu dài rất mạnh mẽ; câu trả lời có căn cứ nguồn gốc rõ ràng; giúp người học tiết kiệm đáng kể thời gian tra cứu và tiếp cận nhanh với tài liệu mới.
+
+\textbf{Hạn chế:} Nền tảng thiên về trợ lý nghiên cứu và tra cứu thụ động hơn là một hệ thống tự học có lộ trình kỷ luật; thiếu chức năng lập thời khóa biểu, nhắc lịch và theo dõi tiến độ học tập theo khung thời gian cụ thể; cơ chế hội thoại mặc định có xu hướng giải đáp trực tiếp thay vì gợi mở tư duy theo phương pháp Socratic hay kiểm chứng khả năng diễn đạt lại kiến thức kiểu đảo vai (\textit{Feynman}); chưa tích hợp thuật toán lặp lại ngắt quãng SM-2 và lộ trình ôn tập thích ứng gắn với kiểm tra lỗ hổng kiến thức.
+
+\subsubsection{So sánh tổng hợp MyStudyLife và NotebookLM}
+
+Bảng~\ref{tab:so-sanh-nen-tang} tổng hợp và đối chiếu các nhóm chức năng chính giữa hai nền tảng khảo sát theo tiêu chí hỗ trợ (\textbf{Có} / \textbf{Không}):
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.0cm}|X|>{\centering\arraybackslash}p{2.7cm}|>{\centering\arraybackslash}p{2.7cm}|}
+    \hline
+    \textbf{STT} & \multicolumn{1}{c|}{\textbf{Chức năng / Tiêu chí}} & \textbf{MyStudyLife} & \textbf{NotebookLM} \\
+    \hline
+    1 & Quản lý thời khóa biểu, lịch học và lịch thi theo kỳ học & Có & Không \\
+    \hline
+    2 & Quản lý danh sách bài tập, nhiệm vụ và nhắc lịch hạn nộp & Có & Không \\
+    \hline
+    3 & Theo dõi tiến độ hoàn thành công việc và lịch ôn tập cá nhân & Có & Không \\
+    \hline
+    4 & Đồng bộ lịch học đa thiết bị và hỗ trợ truy cập ngoại tuyến & Có & Không \\
+    \hline
+    5 & Tải lên và tổ chức đa dạng tài liệu học tập (PDF, Docs, liên kết web) & Không & Có \\
+    \hline
+    6 & Hỏi đáp AI bám sát nội dung tài liệu nguồn (RAG) kèm trích dẫn & Không & Có \\
+    \hline
+    7 & Tự động tóm tắt tài liệu, tạo hướng dẫn ôn tập và Audio Overview & Không & Có \\
+    \hline
+    8 & Hỗ trợ sinh câu hỏi ôn tập / thẻ ghi nhớ tự động từ tài liệu & Không & Có \\
+    \hline
+    9 & Gia sư AI theo phương pháp Socratic (gợi mở từng bước, không giải hộ) & Không & Không \\
+    \hline
+    10 & Chế độ tự học đảo vai (Feynman / Reverse Tutoring) có chấm điểm theo rubric & Không & Không \\
+    \hline
+    11 & Ôn tập lặp lại ngắt quãng theo thuật toán SM-2 (Spaced Repetition) & Không & Không \\
+    \hline
+    12 & Lập lộ trình học thích ứng gắn trực tiếp với tài liệu PDF và bù đắp lỗ hổng kiến thức & Không & Không \\
+    \hline
+  \end{tabularx}
+  \caption{So sánh chức năng giữa MyStudyLife và NotebookLM}
+  \label{tab:so-sanh-nen-tang}
+\end{table}
+
+Qua khảo sát cho thấy \textbf{MyStudyLife} và \textbf{NotebookLM} đang giải quyết hai mảnh ghép tách rời của quá trình tự học: một bên mạnh về tổ chức thời gian và kỷ luật học tập nhưng thiếu trí tuệ xử lý học liệu, bên còn lại mạnh về truy xuất và tổng hợp tài liệu bằng AI nhưng thiếu cấu trúc lộ trình, cơ chế chống học thụ động và đánh giá ghi nhớ dài hạn. Khoảng trống này là cơ sở thực tiễn để nhóm xây dựng ứng dụng website hỗ trợ tự học tích hợp AI, kết hợp đồng bộ giữa quản lý lộ trình học tập thích ứng gắn trực tiếp với tài liệu PDF và các công cụ gia sư AI chủ động (Socratic, đảo vai Feynman, kiểm tra theo thang Bloom và lặp lại ngắt quãng SM-2).
 
 \section{Yêu cầu chức năng}
 % Nội dung...
