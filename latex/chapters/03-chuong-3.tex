@@ -1,23 +1,265 @@
 \chapter{PHÂN TÍCH LỰA CHỌN CÔNG NGHỆ}
 
-\section{Kiến trúc tổng thể}
-% Nội dung...
+\section{Kiến trúc tổng thể hệ thống}
 
-\section{Frontend}
-% Nội dung...
+\subsection{Lựa chọn mô hình kiến trúc}
 
-\section{Backend}
-% Nội dung...
+Ứng dụng có khá nhiều phần nghiệp vụ khác nhau, từ xử lý tệp PDF, hỏi đáp AI theo tài liệu, tạo lộ trình học cho tới làm Quiz, ôn Flashcard theo SM-2, đồng hồ Pomodoro và trang quản trị. Tuy vậy, dự án chỉ có 3 sinh viên làm trong một học phần và chủ yếu chạy ở quy mô thử nghiệm. Vì thế nhóm cần một kiểu kiến trúc dễ chia việc để mỗi người làm một phần ít đụng nhau, còn lúc chạy thử hay sửa lỗi dễ dàng.
 
-\section{Cơ sở dữ liệu}
-\subsection{Vì sao chọn cơ sở dữ liệu mã nguồn mở}
-% Nội dung...
+Khi bắt đầu dựng khung dự án, nhóm cân nhắc qua ba hướng quen thuộc là Monolith truyền thống, Modular Monolith và Microservices (tóm tắt ở Bảng~\ref{tab:so-sanh-kien-truc}).
 
-\section{Bộ nhớ đệm và di trú dữ liệu}
-% Nội dung...
+\begin{table}[H]
+  \centering
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+    \hline
+    \centering\textbf{Tiêu chí} & \centering\textbf{Monolith truyền thống} & \centering\textbf{Modular Monolith} & \centering\arraybackslash\textbf{Microservices} \\
+    \hline
+    Tổ chức mã nguồn \& phân công nhóm & Các chức năng dễ phụ thuộc nhau khi mã nguồn lớn dần. & Tách rõ từng module theo nghiệp vụ, các thành viên dễ chia việc. & Tách biệt từng dịch vụ riêng. \\
+    \hline
+    Độ phức tạp triển khai & Thấp, chạy trên một tiến trình duy nhất. & Thấp, chỉ cần triển khai một dịch vụ Backend thống nhất. & Cao, cần cấu hình giao tiếp mạng, đồng bộ dữ liệu và giám sát nhiều dịch vụ. \\
+    \hline
+    Tính nhất quán dữ liệu & Dễ dùng giao dịch ACID trên một cơ sở dữ liệu. & Giữ nguyên giao dịch ACID và gọi hàm trực tiếp trong cùng tiến trình. & Khó đảm bảo nhất quán tức thời, thường phải xử lý giao dịch phân tán. \\
+    \hline
+    Khả năng mở rộng về sau & Khó tách khi lượng người dùng tăng. & Có thể tách các module nặng thành dịch vụ riêng khi cần. & Mở rộng độc lập từng dịch vụ theo tải thực tế. \\
+    \hline
+  \end{tabularx}
+  \caption{So sánh các mô hình kiến trúc phần mềm cho hệ thống}
+  \label{tab:so-sanh-kien-truc}
+\end{table}
 
-\section{Dịch vụ bên ngoài}
-% Nội dung...
+Nhìn vào bảng trên thì Microservices hơi phức tạp so với quy mô nhóm 3 người, mất nhiều công cấu hình giao tiếp giữa các dịch vụ trong khi chưa thực sự cần thiết. Ngược lại, viết kiểu Monolith gom chung một chỗ thì sau vài tuần mã nguồn rất dễ bị rối. Do đó, nhóm chọn Modular Monolith đặt trong cùng một Monorepo gồm apps/web (Frontend) và apps/api (Backend). Bên trong Backend, mã nguồn được tách thành 9 thư mục riêng dưới app/modules/ gồm auth, admin, documents, chat, roadmaps, study\_sessions, quizzes, flashcards và analytics. Chia như vậy giúp các thành viên làm song song tiện lợi, mà vẫn dùng chung giao dịch ACID trực tiếp trên một cơ sở dữ liệu khi cập nhật tiến độ học, lưu bài kiểm tra hay xóa dữ liệu người dùng.
 
-\section{Công cụ phát triển và kiểm thử}
-% Nội dung...
+Cách này có điểm bất tiện là toàn bộ Backend chạy chung trên một tiến trình Python và dùng chung CPU, RAM của một máy. Để tránh cảnh các việc nặng như đọc PDF, chạy Vision OCR hay tạo lộ trình làm đơ các chức năng khác (NFR-SCA-02), nhóm đẩy hết các tác vụ đó sang chạy bất đồng bộ ở chế độ nền. Về sau nếu lượng người dùng tăng lên, các phần tốn tài nguyên như xử lý tài liệu hay gọi AI vẫn có thể tách riêng thành dịch vụ độc lập mà không phải đập đi xây lại từ đầu.
+
+\subsection{Kiến trúc triển khai và luồng tương tác}
+
+Tổng thể các tầng thành phần và luồng tương tác trong hệ thống được thể hiện ở Hình~\ref{fig:kien-truc-tong-the}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{kien-truc-tong-the.png}
+  \caption{Kiến trúc tổng thể hệ thống theo mô hình Modular Monolith}
+  \label{fig:kien-truc-tong-the}
+\end{figure}
+
+Quan sát tổng thể, hệ thống chia làm ba tầng chính:
+
+\begin{itemize}
+  \item Tầng giao diện người dùng (Client Layer, apps/web): Chạy trên trình duyệt bằng Next.js 16, gồm không gian học chia đôi có trình đọc PDF và khung chat AI, cùng các màn hình lộ trình, Quiz, Flashcard và quản trị. Trình duyệt gọi về Backend qua HTTPS dưới tiền tố /api/v1 kèm Bearer JWT; riêng phần chat AI dùng kết nối SSE để chữ hiện ra dần theo thời gian thực.
+  \item Tầng xử lý nghiệp vụ và bảo mật (Backend Core, apps/api): Dùng FastAPI chạy bất đồng bộ. Mọi yêu cầu gửi vào đều phải qua bước kiểm tra JWT và đối chiếu quyền sở hữu theo cả id lẫn user\_id, nếu không đúng chủ sở hữu sẽ trả về lỗi 404 để tránh dò đoán dữ liệu của người khác (NFR-SEC-02). Riêng các yêu cầu hỏi đáp AI còn đi qua tầng Guardrails để chặn Prompt Injection và tránh lộ System Prompt. Phía sau là các module xử lý tài liệu (Hybrid Ingestion, Vision OCR, cắt đoạn văn bản, xóa dữ liệu 3 tầng), RAG cùng AI Tutor (Socratic 3 tầng, Reverse Tutoring), sinh Quiz và Flashcard, lộ trình học, SM-2, Pomodoro và quản trị.
+  \item Tầng lưu trữ và dịch vụ AI ngoài: Dữ liệu được chia ra đúng chỗ thay vì dồn hết vào một nơi. PostgreSQL 15 giữ dữ liệu bảng theo chuẩn 3NF như tài khoản, môn học, tài liệu, lịch sử chat, lộ trình, Quiz, Flashcard và log Token. Qdrant Vector DB lưu các vector embedding 3072 chiều trong collection learning\_chunks (đo bằng khoảng cách Cosine) và luôn lọc trước theo user\_id, document\_id khi tìm kiếm. Redis 7 cùng ổ đĩa cục bộ (storage/uploads và storage/parsed) chứa tệp PDF gốc, phần văn bản đã tách và hỗ trợ các tác vụ trạng thái nhanh. Phần AI gọi sang Google Gemini API với mô hình gemini-3.1-flash-lite (cho Vision OCR, chat, sinh câu hỏi và phân loại an toàn) cùng gemini-embedding-001 để tạo vector embedding.
+\end{itemize}
+
+\section{Phân tích lựa chọn công nghệ Frontend}
+
+\subsection{Lựa chọn framework cốt lõi}
+
+Ở phía giao diện, điều nhóm quan tâm nhất là mở trang phải nhanh (dưới 2 giây theo NFR-PER-01), hiển thị mượt màn hình chia đôi giữa trình đọc PDF với khung chat streaming (FR-04, FR-05), và tách gọn được các khu vực như đăng nhập, bảng điều khiển, lộ trình, Quiz, Flashcard hay trang quản trị. Ngoài ra, vì Frontend phải ghép với khá nhiều API từ Backend nên dùng TypeScript sẽ đảm bảo không bị lỗi vặt do sai tên trường dữ liệu.
+
+Nhóm chọn Next.js 16 (App Router) đi cùng React 19 và TypeScript, sau khi so sánh với Vite + React thuần và Nuxt (Vue) ở Bảng~\ref{tab:so-sanh-frontend}.
+
+\begin{table}[H]
+  \centering
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+    \hline
+    \centering\textbf{Tiêu chí} & \centering\textbf{Next.js (React)} & \centering\textbf{Vite + React} & \centering\arraybackslash\textbf{Nuxt (Vue)} \\
+    \hline
+    Định tuyến \& bố cục màn hình & Hỗ trợ sẵn định tuyến theo thư mục và bố cục lồng nhau qua App Router. & Cần cài đặt và tự cấu hình thêm thư viện định tuyến (như React Router). & Hỗ trợ sẵn định tuyến theo thư mục và bố cục dùng chung. \\
+    \hline
+    Hệ sinh thái thư viện học liệu & Rất phong phú (react-pdf, KaTeX, shadcn/ui) và nhiều tài liệu thực tế. & Dùng chung hệ sinh thái rộng của React. & Phong phú nhưng ít lựa chọn hơn React ở nhóm thư viện trình đọc PDF và giao diện học thuật. \\
+    \hline
+    Hỗ trợ TypeScript & Tích hợp mặc định, kiểm tra kiểu dữ liệu chặt chẽ khi biên dịch. & Hỗ trợ tốt ngay từ mẫu khởi tạo. & Hỗ trợ tốt nhưng một số cú pháp template vẫn ít chặt chẽ hơn TSX. \\
+    \hline
+    Độ phức tạp thiết lập & Trung bình, cần phân biệt rõ Server Component và Client Component. & Nhẹ và đơn giản nhất cho ứng dụng chạy hoàn toàn ở trình duyệt. & Trung bình, tương đương Next.js. \\
+    \hline
+  \end{tabularx}
+  \caption{So sánh các framework Frontend cho hệ thống}
+  \label{tab:so-sanh-frontend}
+\end{table}
+
+Thực tế khi làm với App Router của Next.js thấy tiện lợi hơn: nhóm chỉ cần chia hai thư mục nhóm là auth và dashboard, phần thanh bên và tiêu đề dùng chung tự áp vào mọi trang học tập mà không phải lặp lại. Cộng đồng React cũng rất đông, lúc tìm cách xử lý hiển thị PDF hay chỉnh giao diện đều dễ kiếm tài liệu hơn so với Vue. Điểm bất lợi ở Next.js so với Vite + React thuần là phải để ý kỹ chỗ nào chạy ở Server, chỗ nào chạy ở Client; những thành phần tương tác liên tục như trình đọc PDF trên canvas, khung chat SSE hay đồng hồ Pomodoro bắt buộc phải gắn rõ chạy phía trình duyệt, nếu không rất dễ bị lỗi lúc dựng trang.
+
+\subsection{Các thư viện giao diện và học liệu chuyên biệt}
+
+Đi kèm với Next.js, nhóm chọn thêm một số thư viện vừa tay để giải quyết từng phần giao diện cụ thể. Với phần thiết kế, nhóm dùng Tailwind CSS v4 cùng shadcn/ui (dựa trên @base-ui/react và bộ biểu tượng lucide-react). Dùng Tailwind giúp chỉnh nhanh bố cục chia đôi mà vẫn giữ màu sắc, khoảng cách đồng đều giữa các trang (NFR-USA-02); còn shadcn/ui chép thẳng mã nguồn component vào dự án nên muốn sửa lại cho phù hợp đơn giản hơn nhiều so với mấy bộ UI đóng gói cứng.
+
+Với phần học liệu, nhóm không dùng trình xem PDF mặc định của trình duyệt vì mỗi trình duyệt hiển thị một kiểu và khó can thiệp bằng mã nguồn. Thay vào đó, nhóm dùng react-pdf (nền PDF.js) để vẽ trang PDF lên canvas, nhờ vậy khi người dùng bấm vào thẻ trích dẫn trong câu trả lời của AI thì trang tự cuộn tới đúng số trang và làm nổi bật lên được (FR-04, FR-08). Các công thức toán học LaTeX trong khung chat được hiển thị bằng KaTeX (FR-05, NFR-USA-04) vì nó nhẹ và chạy nhanh hơn MathJax, hợp với kiểu tin nhắn cập nhật liên tục khi AI đang stream. Cuối cùng, nhóm dùng Zod để kiểm tra dữ liệu đầu vào ở mấy biểu mẫu như đăng ký, đăng nhập, đổi mật khẩu ngay trên trình duyệt để báo lỗi gọn gàng trước khi gửi lên máy chủ.
+
+\section{Phân tích lựa chọn công nghệ Backend}
+
+\subsection{Lựa chọn ngôn ngữ và framework}
+
+Lúc chọn công nghệ cho Backend, yếu tố quyết định lớn nhất với nhóm là gần như toàn bộ phần lõi AI và xử lý tài liệu như PyMuPDF, LlamaIndex, bộ SDK của Gemini hay thư viện đánh giá RAGAS đều nằm trên Python. Nếu viết Backend bằng Node.js hay Java thì gần như chắc chắn phải dựng thêm một dịch vụ Python nữa chỉ để chạy AI, làm bài toán triển khai rối thêm không cần thiết. Trong hệ sinh thái Python, nhóm so sánh giữa FastAPI với Django và đặt thêm Node.js (NestJS) để đối chiếu ở Bảng~\ref{tab:so-sanh-backend}.
+
+\begin{table}[H]
+  \centering
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+    \hline
+    \centering\textbf{Tiêu chí} & \centering\textbf{FastAPI (Python)} & \centering\textbf{Django (Python)} & \centering\arraybackslash\textbf{Node.js (NestJS)} \\
+    \hline
+    Hệ sinh thái AI \& xử lý PDF & Trực tiếp dùng được PyMuPDF, LlamaIndex, Google GenAI và RAGAS. & Dùng chung hệ sinh thái Python nhưng cấu trúc nặng về web truyền thống. & Hạn chế thư viện chuyên sâu cho OCR, RAG và đánh giá AI; thường phải tách thêm dịch vụ Python. \\
+    \hline
+    Bất đồng bộ \& SSE Streaming & Hỗ trợ gốc async/await và trả dữ liệu streaming tự nhiên. & Hỗ trợ bất đồng bộ nhưng nhiều thành phần ORM và tiện ích vẫn thiên về đồng bộ. & Hỗ trợ bất đồng bộ và streaming rất tốt. \\
+    \hline
+    Kiểm tra dữ liệu \& tài liệu API & Tích hợp Pydantic và tự động sinh trang Swagger/OpenAPI. & Cần cài thêm Django REST Framework và thư viện tạo tài liệu. & Hỗ trợ tốt với DTO và Swagger nhưng cần cấu hình nhiều hơn. \\
+    \hline
+    Tốc độ phát triển & Nhanh, gọn nhẹ, dễ tổ chức theo từng module API. & Nhanh cho web quản trị truyền thống nhưng dư thừa nhiều thành phần không dùng tới. & Phù hợp đội ngũ thuần TypeScript nhưng tăng độ phức tạp khi gọi mô hình AI. \\
+    \hline
+  \end{tabularx}
+  \caption{So sánh các công nghệ Backend cho hệ thống}
+  \label{tab:so-sanh-backend}
+\end{table}
+
+Giữa Django và FastAPI, nhóm thấy Django hơi nặng với kiểu hệ thống thuần API như này vì mang theo khá nhiều thành phần web truyền thống không dùng tới, trong khi phần ORM bất đồng bộ cũng không thoáng bằng. FastAPI chạy trên Uvicorn (Python 3.11+) gọn hơn nhiều, hỗ trợ sẵn async/await cho luồng SSE streaming (FR-05, NFR-PER-03) và các tác vụ nền đọc PDF (NFR-SCA-02). Một điểm nhóm rất thích là FastAPI tự sinh trang Swagger, nên bên Frontend cứ mở trang đó lên xem cấu trúc API rồi ghép vào, không cần trao đổi quá nhiều.
+
+Python thực ra có điểm yếu là dính cơ chế GIL nên không mạnh nếu chạy tính toán CPU đa luồng nặng. Tuy vậy, trong ứng dụng này phần lớn thời gian chạy là ngồi chờ mạng trả về từ Gemini API, PostgreSQL và Qdrant, nên chạy bất đồng bộ với FastAPI vẫn chấp nhận được.
+
+\subsection{Tầng truy cập dữ liệu và bảo mật}
+
+Vì FastAPI chạy bất đồng bộ nên tầng kết nối cơ sở dữ liệu cũng phải đồng bộ theo hướng đó, nhóm dùng SQLAlchemy 2.0 Async kết hợp với driver asyncpg để truy vấn PostgreSQL không làm nghẽn các yêu cầu khác. Đi kèm với đó là Pydantic v2 dùng để kiểm tra dữ liệu đầu vào, đầu ra cho từng endpoint và đọc cấu hình từ tệp môi trường.
+
+Về phần bảo mật, người dùng đăng nhập bằng mã Bearer JWT tạo từ thư viện python-jose có gắn thời hạn sử dụng (NFR-SEC-01), còn mật khẩu trước khi lưu xuống cơ sở dữ liệu đều được mã hóa bằng bcrypt kèm muối ngẫu nhiên (NFR-SEC-03). Ngoài ra, mọi API đụng tới tài liệu hay dữ liệu học tập cá nhân đều kiểm tra kép theo cả mã đối tượng và mã người dùng hiện tại để tránh trường hợp người này xem hoặc xóa nhầm dữ liệu của người khác (NFR-SEC-02).
+
+\section{Hệ thống lưu trữ dữ liệu, bộ nhớ đệm và Alembic}
+
+\subsection{Cơ sở dữ liệu quan hệ (PostgreSQL)}
+
+Ngay từ đầu nhóm đã hướng tới cơ sở dữ liệu mã nguồn mở cho đỡ tốn phí bản quyền, không bị lệ thuộc vào nhà cung cấp thương mại và quan trọng là kéo ảnh Docker về máy nào chạy cũng giống nhau. Dữ liệu nghiệp vụ ở Chương 2 có tới 15 bảng móc nối khá chặt qua khóa ngoại, nên nhóm đem PostgreSQL 15 ra so với MySQL và MongoDB (Bảng~\ref{tab:so-sanh-csdl}).
+
+\begin{table}[H]
+  \centering
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+    \hline
+    \centering\textbf{Tiêu chí} & \centering\textbf{PostgreSQL 15} & \centering\textbf{MySQL} & \centering\arraybackslash\textbf{MongoDB} \\
+    \hline
+    Quan hệ dữ liệu \& chuẩn hóa & Hỗ trợ chặt chẽ khóa ngoại, ràng buộc toàn vẹn và truy vấn phức tạp. & Hỗ trợ tốt quan hệ bảng và phổ biến trong web truyền thống. & Thiên về tài liệu độc lập, kém thuận tiện khi nối nhiều bảng quan hệ. \\
+    \hline
+    Giao dịch ACID & Tuân thủ ACID đầy đủ, rất ổn định khi cập nhật đồng thời nhiều bảng. & Tuân thủ ACID (với InnoDB) nhưng ít tính năng nâng cao hơn. & Hỗ trợ giao dịch đa tài liệu nhưng tốn tài nguyên hơn CSDL quan hệ. \\
+    \hline
+    Kiểu dữ liệu linh hoạt & Hỗ trợ mạnh UUID, JSONB (có đánh chỉ mục) và mảng. & Có kiểu JSON nhưng khả năng truy vấn và đánh chỉ mục hạn chế hơn JSONB. & Lưu trực tiếp dạng JSON/BSON rất linh hoạt. \\
+    \hline
+    Phù hợp với đề tài & Đáp ứng đồng thời dữ liệu quan hệ chặt và dữ liệu cấu trúc linh hoạt. & Đủ cho phần cơ bản nhưng kém tiện hơn với cấu trúc cây lộ trình và siêu dữ liệu chat. & Khó đảm bảo ràng buộc chặt cho tiến độ học, SM-2 và nhật ký Token. \\
+    \hline
+  \end{tabularx}
+  \caption{So sánh các hệ quản trị cơ sở dữ liệu cho hệ thống}
+  \label{tab:so-sanh-csdl}
+\end{table}
+
+Cuối cùng nhóm chọn PostgreSQL 15. Hệ thống có nhiều chỗ cần cập nhật đồng bộ nhiều bảng một lúc như tính lịch ôn SM-2, lưu giờ học Pomodoro, cập nhật chặng lộ trình hay ghi log Token (NFR-REL-06), nên giao dịch ACID của PostgreSQL cho cảm giác yên tâm hơn MongoDB. So với MySQL thì PostgreSQL lại có thêm kiểu UUID và JSONB khá tiện, giúp lưu luôn thông tin trích dẫn trong tin nhắn chat hoặc cấu trúc nhánh của lộ trình mà không phải tách thêm nhiều bảng phụ. Dùng CSDL quan hệ thì mỗi lần muốn thêm bớt cột lại phải làm migration khá cẩn thận để không lệch giữa các máy trong nhóm, nhưng đổi lại dữ liệu sạch và đỡ bị lộn xộn về sau.
+
+\subsection{Cơ sở dữ liệu vector (Qdrant)}
+
+Để AI Tutor trả lời đúng theo giáo trình PDF người học tải lên (FR-07) mà tốc độ tìm kiếm vẫn giữ được dưới 3 giây (NFR-PER-04), các đoạn văn bản sau khi tách được chuyển thành vector embedding 3072 chiều. Một điểm nhóm rất để ý là khi tìm kiếm phải lọc chặt theo tài khoản và tài liệu, tuyệt đối không để câu hỏi của người này kéo nhầm nội dung giáo trình của người khác (NFR-SEC-02). Bảng~\ref{tab:so-sanh-vector-db} đối chiếu ba lựa chọn cơ sở dữ liệu vector mã nguồn mở mà nhóm từng cân nhắc là Qdrant, pgvector và ChromaDB.
+
+\begin{table}[H]
+  \centering
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+    \hline
+    \centering\textbf{Tiêu chí} & \centering\textbf{Qdrant} & \centering\textbf{pgvector (PostgreSQL)} & \centering\arraybackslash\textbf{ChromaDB} \\
+    \hline
+    Lọc theo siêu dữ liệu (Pre-filtering) & Hỗ trợ lọc trước theo user\_id và document\_id nhanh ngay trên chỉ mục vector. & Kết hợp lọc SQL dễ nhưng hiệu năng giảm khi kết hợp điều kiện lọc phức tạp với vector chiều cao. & Hỗ trợ lọc metadata cơ bản, kém mạnh hơn Qdrant khi dữ liệu và điều kiện lọc tăng lên. \\
+    \hline
+    Hiệu năng \& nền tảng & Viết bằng Rust, tốc độ truy vấn ổn định và tốn ít tài nguyên khi chạy dịch vụ riêng. & Chạy chung tiến trình với PostgreSQL, tiện cài đặt nhưng chia sẻ chung CPU, RAM. & Viết chủ yếu bằng Python, rất nhanh gọn để làm thử nghiệm nhỏ nhưng kém ổn định hơn khi vận hành nhiều người dùng. \\
+    \hline
+    Triển khai \& mở rộng & Chạy độc lập bằng Docker, có giao diện quản trị và tách biệt tải tìm kiếm AI khỏi CSDL nghiệp vụ. & Không cần thêm container mới, sao lưu chung với dữ liệu quan hệ. & Dễ nhúng trực tiếp khi dựng prototype, chạy chế độ server cần cấu hình thêm để ổn định lâu dài. \\
+    \hline
+  \end{tabularx}
+  \caption{So sánh các giải pháp cơ sở dữ liệu vector}
+  \label{tab:so-sanh-vector-db}
+\end{table}
+
+ChromaDB rất tiện nếu chỉ dựng nhanh bản thử nghiệm trên một máy, nhưng kém hiệu quả khi phải xử lý dữ liệu đa người dùng có lọc chặt theo tài khoản và tài liệu. Giữa pgvector và Qdrant, tuy pgvector đỡ phải chạy thêm container nhưng nhóm muốn tách riêng tải tìm kiếm vector 3072 chiều ra khỏi PostgreSQL, nên đã chọn Qdrant v1.19 chạy bằng Docker. Qdrant viết bằng Rust nên tìm theo khoảng cách Cosine rất nhanh và lọc trước theo user\_id, document\_id ngay trong chỉ mục. Chấp nhận chạy thêm Qdrant thì lúc người dùng xóa tài liệu hay xóa tài khoản (FR-27, NFR-SEC-07), nhóm phải viết kỹ đoạn dọn sạch đồng bộ ở cả ba chỗ là PostgreSQL, Qdrant và tệp trên ổ đĩa để không bị rác dữ liệu.
+
+\subsection{Bộ nhớ đệm (Redis) và Alembic}
+
+Ngoài hai cơ sở dữ liệu chính, hệ thống có thêm Redis 7 và Alembic để hỗ trợ phần vận hành và làm việc nhóm. Redis 7 được dựng sẵn trong Docker Compose nhằm chuẩn bị cho việc lưu đệm dữ liệu hay dùng, quản lý phiên và giới hạn tần suất gọi API khi mở rộng quy mô người dùng sau này; còn ở bản thử nghiệm hiện tại thì nhóm vẫn lưu log và hạn mức Token theo ngày thẳng trong PostgreSQL cho dễ thống kê trên trang quản trị. Còn với Alembic, mỗi khi có thành viên sửa bảng hay thêm cột trên SQLAlchemy thì chỉ cần tạo một tệp migration lưu trong thư mục alembic/\allowbreak versions, các bạn khác kéo code về chạy một lệnh là đồng bộ được cấu trúc bảng mà không lo mất dữ liệu đang thử nghiệm.
+
+\section{Kiến trúc và công nghệ tầng AI / RAG}
+
+\subsection{Lựa chọn mô hình ngôn ngữ lớn và mô hình embedding}
+
+Tầng AI trong dự án phải gánh khá nhiều đầu việc: đọc ảnh từ PDF scan (Vision OCR), trò chuyện theo kiểu gợi mở Socratic hay đảo vai bằng tiếng Việt, tạo Quiz và Flashcard trả về đúng cấu trúc JSON, rồi còn kiêm luôn việc phân loại mấy câu hỏi có dấu hiệu Prompt Injection. Ba hướng nhóm đặt ra để so sánh là gọi Google Gemini API, OpenAI API và tự chạy mô hình mã nguồn mở ở máy cục bộ qua Ollama/vLLM (Bảng~\ref{tab:so-sanh-llm}).
+
+\begin{table}[H]
+  \centering
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+    \hline
+    \centering\textbf{Tiêu chí} & \centering\textbf{Google Gemini API} & \centering\textbf{OpenAI API} & \centering\arraybackslash\textbf{Mô hình mã nguồn mở tự chạy} \\
+    \hline
+    Chi phí phần cứng \& API & Không cần GPU cục bộ; có gói miễn phí và chi phí mỗi Token thấp. & Không cần GPU cục bộ nhưng chi phí theo Token thường cao hơn. & Miễn phí tiền API nhưng đòi hỏi máy chủ có GPU VRAM lớn để chạy mượt. \\
+    \hline
+    Đa phương thức \& ngữ cảnh & Hỗ trợ đọc ảnh tài liệu (Vision) trực tiếp và cửa sổ ngữ cảnh lớn. & Hỗ trợ đa phương thức tốt và đầu ra có cấu trúc ổn định. & Khả năng OCR công thức toán và tiếng Việt trên các mô hình nhỏ còn hạn chế. \\
+    \hline
+    Chất lượng tiếng Việt & Tốt, phản hồi nhanh và hỗ trợ xuất JSON theo lược đồ. & Rất tốt nhưng chi phí cao hơn khi dùng liên tục cho OCR và tạo Quiz. & Phụ thuộc kích thước mô hình; mô hình đủ tốt lại yêu cầu phần cứng cao. \\
+    \hline
+    Độ phụ thuộc ngoài & Phụ thuộc Internet và hạn mức gọi API của nhà cung cấp. & Phụ thuộc Internet và hạn mức gọi API của nhà cung cấp. & Chủ động hoàn toàn dữ liệu nội bộ, không phụ thuộc mạng ngoài. \\
+    \hline
+  \end{tabularx}
+  \caption{So sánh các phương án mô hình ngôn ngữ lớn cho tầng AI}
+  \label{tab:so-sanh-llm}
+\end{table}
+
+Thực tế sinh viên không có máy chủ GPU mạnh để tự chạy các mô hình lớn, mà mấy mô hình nhỏ chạy trên máy cá nhân thì đọc công thức toán hay trả lời tiếng Việt chưa đủ ổn. So giữa OpenAI và Google Gemini, nhóm chọn Google Gemini API vì có gói miễn phí rộng rãi cho giai đoạn phát triển, giá Token thấp hơn khá nhiều khi phải chạy OCR hàng chục trang giáo trình, lại hỗ trợ tốt tiếng Việt và cửa sổ ngữ cảnh dài. Cụ thể, nhóm dùng gemini-3.1-flash-lite cho các tác vụ sinh chữ, Vision OCR, tạo Quiz/Flashcard và phân loại an toàn, đi cùng gemini-embedding-001 để tạo vector embedding 3072 chiều. Nhược điểm dễ thấy nhất khi gọi API ngoài là hệ thống lệ thuộc vào mạng Internet và giới hạn quota của Google; vì vậy nhóm phải làm thêm phần báo lỗi rõ ràng khi API gặp sự cố (NFR-REL-03) và đặt hạn mức Token theo ngày cho từng tài khoản (FR-28).
+
+\subsection{Công nghệ xử lý tài liệu PDF và framework RAG}
+
+Với tài liệu học tập thực tế, các tệp PDF thường lẫn cả trang văn bản số, trang ảnh scan và trang chứa nhiều công thức toán học. Nếu chỉ dùng thư viện đọc chữ thuần (như PyPDF hay PyMuPDF đơn lẻ) thì các trang scan gần như không lấy được nội dung và công thức dễ bị lỗi; còn nếu gửi toàn bộ trang qua mô hình Vision OCR thì lại rất chậm và tốn nhiều Token. Vì vậy, nhóm chọn kết hợp PyMuPDF (ưu tiên đọc nhanh các trang văn bản số ngay trên CPU, không tốn Token) với Gemini Vision OCR (chỉ dùng cho các trang scan, hình vẽ hoặc nhiều kí hiệu toán học) để cân bằng giữa chi phí và độ chính xác.
+
+Ở lớp điều phối RAG, nhóm cân nhắc giữa hai thư viện Python phổ biến nhất là LlamaIndex và LangChain. LangChain rất đa năng nếu dự án cần xây nhiều chuỗi Agent phức tạp, nhưng cũng vì bao phủ quá rộng nên cấu trúc lớp trừu tượng hơi rườm rà và thay đổi phiên bản khá nhanh. Trong khi đó, nhu cầu chính của hệ thống xoay quanh việc đọc, đánh chỉ mục tài liệu học tập, gắn siêu dữ liệu theo số trang và truy xuất Qdrant, nên nhóm chọn LlamaIndex vì gọn và sát bài toán hơn. Gói tích hợp của LangChain chỉ được giữ lại ở môi trường phát triển để chạy bộ đánh giá RAGAS. Chi tiết cách cài đặt luồng xử lý kết hợp và truy xuất RAG sẽ được trình bày ở Chương 4.
+
+\subsection{Giải pháp Guardrails cho tầng AI}
+
+Để hạn chế tình trạng người học dán đề bài tập nhờ giải hộ, tấn công Prompt Injection hoặc làm lộ System Prompt (FR-10, NFR-SEC-04, NFR-SEC-05), nhóm xem xét ba hướng tiếp cận chính. Hướng chỉ lọc bằng từ khóa và biểu thức chính quy (Regex) chạy rất nhanh nhưng dễ bị lách nếu người dùng đổi cách diễn đạt. Hướng dùng framework bảo vệ chuyên biệt bên ngoài (như NeMo Guardrails) hoặc gọi LLM kiểm duyệt cho mọi tin nhắn lại làm tăng độ trễ, tốn thêm Token và khó tùy chỉnh theo đặc thù tiếng Việt cùng chế độ sư phạm Socratic.
+
+Do đó, nhóm chọn hướng tự xây dựng bộ lọc lai ngay trong Backend Python, kết hợp kiểm tra nhanh theo luật với gọi mô hình phân loại ngữ nghĩa ở những trường hợp nghi ngờ, đi kèm kiểm tra đầu ra. Cách làm này giữ cho các câu hỏi học tập thông thường phản hồi nhanh mà vẫn chủ động tinh chỉnh được quy tắc bảo vệ; phần thiết kế và cài đặt cụ thể của bộ lọc được trình bày chi tiết ở Chương 4.
+
+\section{Môi trường đóng gói, công cụ phát triển và kiểm thử}
+
+\subsection{Đóng gói hạ tầng và quản lý gói}
+
+Để tránh cảnh mã nguồn chạy được trên máy bạn này nhưng sang máy bạn khác lại lỗi cài đặt, nhóm đóng gói sẵn cả ba dịch vụ nền là PostgreSQL 15, Qdrant v1.19 và Redis 7 trong một tệp docker/docker-compose.yml có gắn kiểm tra trạng thái hoạt động (healthcheck) và lưu dữ liệu qua volume. Cả nhóm quản lý mã nguồn chung trên GitHub, tách nhánh theo từng tính năng trước khi gộp vào nhánh chính. Về cài đặt thư viện, nhóm chọn uv cho Python và pnpm cho Node.js thay vì pip và npm cũ; thực tế dùng thấy cài gói nhanh hơn hẳn, nhẹ ổ đĩa hơn và giữ phiên bản thư viện đồng bộ giữa các máy qua tệp uv.lock và pnpm-lock.yaml.
+
+\subsection{Công cụ kiểm tra chất lượng mã nguồn và kiểm thử}
+
+Trong quá trình viết mã, nhóm chọn Ruff để kiểm tra lỗi và định dạng lại mã Python thay vì ghép nhiều công cụ rời (như Flake8 và Black) vì Ruff chạy rất nhanh và cấu hình gọn trong một tệp. Ở phía Frontend, nhóm dùng ESLint đi cùng trình kiểm tra kiểu của TypeScript (tsc) để bắt lỗi ngay lúc phát triển.
+
+Với kiểm thử tự động Backend, nhóm chọn Pytest kết hợp pytest-asyncio vì cú pháp viết test gọn và hỗ trợ tốt cho các hàm bất đồng bộ của FastAPI. Riêng chất lượng phần AI và RAG thì khó đánh giá bằng mắt thường, nên nhóm dùng thêm thư viện RAGAS để đo độ chính xác truy xuất ngữ cảnh và trích dẫn số trang một cách khách quan (các kịch bản và kết quả kiểm thử cụ thể được trình bày ở Chương 4).
+
+\subsection{Tổng hợp các công nghệ được lựa chọn}
+
+Bảng~\ref{tab:tong-hop-cong-nghe} tóm tắt lại toàn bộ công nghệ và công cụ chính mà nhóm sử dụng trong hệ thống.
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{4.8cm}|>{\raggedright\arraybackslash}p{6.3cm}|}
+  \caption{Tổng hợp các công nghệ và công cụ được lựa chọn trong hệ thống}
+  \label{tab:tong-hop-cong-nghe} \\
+  \hline
+  \multicolumn{1}{|c|}{\textbf{Thành phần}} & \multicolumn{1}{c|}{\textbf{Công nghệ \& Phiên bản}} & \multicolumn{1}{c|}{\textbf{Vai trò chính}} \\
+  \hline
+  \endfirsthead
+  \caption[]{Tổng hợp các công nghệ và công cụ được lựa chọn trong hệ thống (tiếp theo)} \\
+  \hline
+  \multicolumn{1}{|c|}{\textbf{Thành phần}} & \multicolumn{1}{c|}{\textbf{Công nghệ \& Phiên bản}} & \multicolumn{1}{c|}{\textbf{Vai trò chính}} \\
+  \hline
+  \endhead
+  \hline
+  \endfoot
+  Frontend & Next.js 16 (App Router), React 19, TypeScript 5 & Xây dựng giao diện web, định tuyến màn hình và kiểm soát kiểu dữ liệu. \\
+  \hline
+  Giao diện \& Học liệu & Tailwind CSS 4, shadcn/ui, react-pdf, KaTeX, Zod & Thiết kế giao diện Split-View, đọc PDF trên canvas, hiển thị công thức toán và kiểm tra biểu mẫu. \\
+  \hline
+  Backend API & Python 3.11+, FastAPI, Uvicorn, Pydantic v2 & Xử lý nghiệp vụ theo mô hình Modular Monolith bất đồng bộ và trả dữ liệu SSE streaming. \\
+  \hline
+  Truy cập dữ liệu \& Bảo mật & SQLAlchemy 2.0 Async, asyncpg, Alembic, python-jose, bcrypt & Kết nối PostgreSQL bất đồng bộ, quản lý Database Migration, xác thực JWT và mã hóa mật khẩu. \\
+  \hline
+  Cơ sở dữ liệu quan hệ & PostgreSQL 15 & Lưu trữ dữ liệu nghiệp vụ chuẩn 3NF, tiến độ học, SM-2 và nhật ký sử dụng Token. \\
+  \hline
+  Cơ sở dữ liệu vector & Qdrant v1.19 & Lưu vector embedding 3072 chiều và tìm kiếm ngữ nghĩa có lọc trước theo người dùng và tài liệu. \\
+  \hline
+  Bộ nhớ đệm & Redis 7 & Hạ tầng lưu đệm nhanh và hỗ trợ kiểm soát trạng thái, giới hạn tần suất khi mở rộng. \\
+  \hline
+  Tầng AI \& RAG & Google Gemini API, LlamaIndex, PyMuPDF & Hybrid Ingestion (PDF văn bản và Vision OCR), hỏi đáp RAG, Socratic, sinh Quiz và Flashcard. \\
+  \hline
+  Hạ tầng \& Quản lý gói & Docker, Docker Compose, Git/GitHub, uv, pnpm & Đóng gói dịch vụ nền đồng nhất môi trường và quản lý phụ thuộc hai hệ sinh thái. \\
+  \hline
+  Kiểm thử \& Đánh giá & Pytest, pytest-asyncio, RAGAS, Ruff, ESLint & Kiểm thử đơn vị, kiểm thử tích hợp, kiểm tra mã nguồn và đo độ chính xác truy xuất, trích dẫn RAG. \\
+\end{longtable}

@@ -1,94 +1,419 @@
 \chapter{KHẢO SÁT YÊU CẦU}
 
 \section{Bối cảnh và hiện trạng}
-% Nội dung...
 
-\section{Khảo sát người dùng}
-\subsection{Kế hoạch phỏng vấn}
-% Nội dung...
+Hiện nay, việc tự học của học sinh phổ thông, sinh viên và người đi làm thường phải sử dụng cùng lúc nhiều công cụ khác nhau: đọc giáo trình PDF trên một phần mềm riêng, hỏi đáp bằng các công cụ AI ở một cửa sổ khác, tự ghi lịch học trên lịch cá nhân rồi lại dùng ứng dụng khác để tạo thẻ ôn tập. Cách học rời rạc này khiến người học mất thời gian chuyển qua lại giữa nhiều nơi, đồng thời rất khó đối chiếu lại câu trả lời của AI với nội dung gốc trong tài liệu.
 
-\subsection{Tổng hợp nhu cầu}
-% Nội dung...
+Ngoài chuyện công cụ, nhiều người tự học vẫn chưa có phương pháp học phù hợp. Khi gặp bài khó, việc hỏi thẳng AI để lấy đáp án khiến người học dễ ỷ lại và ít tự suy nghĩ. Sau khi học xong, nếu không có bài kiểm tra để phát hiện chỗ còn yếu và không ôn lại đều đặn thì kiến thức cũng rất nhanh bị quên.
 
-\section{Khảo sát các nền tảng tương tự}
+\subsection{Các bên liên quan của hệ thống}
 
-Nhằm đánh giá khách quan các giải pháp hỗ trợ học tập hiện có trên thị trường, đồng thời xác định khoảng trống chức năng cần giải quyết cho hệ thống đề xuất, nhóm tiến hành khảo sát hai nền tảng tiêu biểu đại diện cho hai hướng tiếp cận khác nhau: \textbf{MyStudyLife} (quản lý lịch học truyền thống) và \textbf{NotebookLM} (trợ lý nghiên cứu và học tập tích hợp trí tuệ nhân tạo dựa trên tài liệu nguồn).
-
-\subsection{MyStudyLife}
-
-\textbf{Tổng quan:} MyStudyLife là ứng dụng lập kế hoạch học tập kỹ thuật số đa nền tảng (Web, iOS, Android) được thiết kế chuyên biệt cho học sinh, sinh viên và giảng viên. Nền tảng này tập trung thay thế sổ tay ghi chép truyền thống bằng công cụ quản lý thời khóa biểu, bài tập về nhà và lịch thi trên môi trường điện tử.
-
-\textbf{Các chức năng chính:}
+Hệ thống phục vụ hai nhóm người dùng chính:
 \begin{itemize}
-  \item Quản lý thời khóa biểu linh hoạt: hỗ trợ cấu hình lịch học cố định, lịch luân phiên theo tuần/kỳ học và quản lý danh sách môn học.
-  \item Theo dõi bài tập và kỳ thi: cho phép tạo nhiệm vụ (\textit{Tasks}), gắn hạn nộp bài và lịch thi (\textit{Exams}) trực tiếp với từng môn học kèm tỷ lệ phần trăm hoàn thành.
-  \item Hệ thống nhắc nhở và đồng bộ đa thiết bị: tự động gửi thông báo trước giờ học hoặc hạn nộp bài, hỗ trợ đồng bộ dữ liệu đám mây và truy cập ngoại tuyến trên thiết bị di động.
-  \item Bảng điều khiển trực quan (\textit{Dashboard}): tổng hợp nhanh các tiết học, công việc cần thực hiện trong ngày và trong tuần.
+  \item Người học (User): Học sinh phổ thông, sinh viên và người đi làm có nhu cầu tự học các môn kiến thức hoặc kĩ năng chuyên môn dựa trên tài liệu đọc và lý thuyết (không bao gồm các môn năng khiếu và các môn thuần thực hành).
+  \item Quản trị viên (Admin): Người vận hành hệ thống, quản lý danh sách tài khoản, theo dõi lượng Token AI tiêu thụ, điều chỉnh hạn mức dùng theo ngày và khóa hoặc xóa các tài khoản vi phạm để hệ thống chạy ổn định và kiểm soát chi phí API.
 \end{itemize}
 
-\textbf{Ưu điểm:} Giao diện trực quan, tối giản và dễ làm quen; giải quyết tốt bài toán tổ chức lịch trình học tập có hệ thống; hoạt động ổn định trên nhiều nền tảng giúp người học duy trì kỷ luật thời gian.
+\subsection{Nghiên cứu tài liệu}
 
-\textbf{Hạn chế:} MyStudyLife chỉ dừng lại ở vai trò quản lý lịch trình hành chính, hoàn toàn không hỗ trợ lưu trữ, đọc hiểu hay xử lý nội dung học liệu (như giáo trình PDF, bài giảng); không tích hợp AI hỗ trợ giải đáp thắc mắc, tóm tắt kiến thức, sinh câu hỏi kiểm tra hay thẻ ghi nhớ; đồng thời không đánh giá được mức độ tiếp thu thực tế của người học.
-
-\subsection{NotebookLM}
-
-\textbf{Tổng quan:} NotebookLM là công cụ ghi chú và nghiên cứu thông minh do Google phát triển, ứng dụng kiến trúc \textit{Retrieval-Augmented Generation} (RAG) dựa trên các mô hình ngôn ngữ lớn. Khác với các chatbot tổng quát dễ phát sinh thông tin sai lệch, NotebookLM cho phép người học tải lên bộ tài liệu nguồn riêng để AI phân tích và trả lời giới hạn trong phạm vi học liệu đó.
-
-\textbf{Các chức năng chính:}
-\begin{itemize}
-  \item Quản lý nguồn học liệu đa dạng: hỗ trợ tải lên và tổng hợp nhiều định dạng tài liệu trong từng sổ ghi chú (\textit{Notebook}) như tệp PDF, Google Docs, Google Slides, liên kết trang web, video YouTube và tệp âm thanh.
-  \item Hỏi đáp AI bám sát tài liệu nguồn: trả lời câu hỏi của người dùng dựa trên dữ liệu đã tải lên kèm trích dẫn vị trí đối chiếu trực tiếp (\textit{inline citations}), giúp tăng độ tin cậy và giảm thiểu ảo giác thông tin (\textit{hallucination}).
-  \item Hỗ trợ tổng hợp và ôn tập nhanh: tự động tạo bản tóm tắt nội dung, tài liệu hướng dẫn ôn tập (\textit{Study Guide}), danh sách câu hỏi thường gặp, thẻ ghi nhớ/trắc nghiệm cơ bản và bản tóm tắt hội thoại dạng âm thanh (\textit{Audio Overview}).
-\end{itemize}
-
-\textbf{Ưu điểm:} Khả năng đọc hiểu, tổng hợp và truy xuất thông tin từ khối lượng tài liệu dài rất mạnh mẽ; câu trả lời có căn cứ nguồn gốc rõ ràng; giúp người học tiết kiệm đáng kể thời gian tra cứu và tiếp cận nhanh với tài liệu mới.
-
-\textbf{Hạn chế:} Nền tảng thiên về trợ lý nghiên cứu và tra cứu thụ động hơn là một hệ thống tự học có lộ trình kỷ luật; thiếu chức năng lập thời khóa biểu, nhắc lịch và theo dõi tiến độ học tập theo khung thời gian cụ thể; cơ chế hội thoại mặc định có xu hướng giải đáp trực tiếp thay vì gợi mở tư duy theo phương pháp Socratic hay kiểm chứng khả năng diễn đạt lại kiến thức kiểu đảo vai (\textit{Feynman}); chưa tích hợp thuật toán lặp lại ngắt quãng SM-2 và lộ trình ôn tập thích ứng gắn với kiểm tra lỗ hổng kiến thức.
-
-\subsubsection{So sánh tổng hợp MyStudyLife và NotebookLM}
-
-Bảng~\ref{tab:so-sanh-nen-tang} tổng hợp và đối chiếu các nhóm chức năng chính giữa hai nền tảng khảo sát theo tiêu chí hỗ trợ (\textbf{Có} / \textbf{Không}):
+Nhóm đã tìm hiểu các tài liệu về phương pháp học tập và tiêu chuẩn an toàn cho ứng dụng AI để làm cơ sở thiết kế các chức năng chính của hệ thống. Các lý thuyết và tiêu chuẩn áp dụng được tổng hợp ở Bảng~\ref{tab:co-so-ly-thuyet}.
 
 \begin{table}[H]
   \centering
-  \renewcommand{\arraystretch}{1.2}
-  \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.0cm}|X|>{\centering\arraybackslash}p{2.7cm}|>{\centering\arraybackslash}p{2.7cm}|}
+  \begin{tabular}{|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{9.6cm}|}
     \hline
-    \textbf{STT} & \multicolumn{1}{c|}{\textbf{Chức năng / Tiêu chí}} & \textbf{MyStudyLife} & \textbf{NotebookLM} \\
+    \multicolumn{1}{|c|}{\textbf{Cơ sở lý thuyết / Tiêu chuẩn}} & \multicolumn{1}{c|}{\textbf{Ứng dụng trong hệ thống}} \\
     \hline
-    1 & Quản lý thời khóa biểu, lịch học và lịch thi theo kỳ học & Có & Không \\
+    Bloom's Revised Taxonomy (Anderson \& Krathwohl) [4], [5] & Phân loại 6 mức độ nhận thức (Ghi nhớ, Hiểu, Vận dụng, Phân tích, Đánh giá, Sáng tạo) để làm khung sinh câu hỏi kiểm tra (Quiz). \\
     \hline
-    2 & Quản lý danh sách bài tập, nhiệm vụ và nhắc lịch hạn nộp & Có & Không \\
+    Đường cong lãng quên Ebbinghaus \& thuật toán SM-2 [6], [7] & Xây dựng chức năng ôn tập ngắt quãng (Spaced Repetition), tự động tính ngày ôn tập tiếp theo cho từng thẻ Flashcard. \\
     \hline
-    3 & Theo dõi tiến độ hoàn thành công việc và lịch ôn tập cá nhân & Có & Không \\
+    Vygotsky's ZPD \& Scaffolding [8] & Thiết kế thang gợi ý 3 tầng (3-Tier Hints) cho AI Tutor ở chế độ Socratic để người học tự suy luận từng bước. \\
     \hline
-    4 & Đồng bộ lịch học đa thiết bị và hỗ trợ truy cập ngoại tuyến & Có & Không \\
+    Kĩ thuật Feynman \& Active Recall [9], [10] & Định hướng chế độ AI Đảo vai (Reverse Tutoring), cho phép người học giảng lại khái niệm để AI chỉ ra các chỗ còn thiếu hoặc hiểu sai. \\
     \hline
-    5 & Tải lên và tổ chức đa dạng tài liệu học tập (PDF, Docs, liên kết web) & Không & Có \\
+    Interleaved Practice [11] & Trộn câu hỏi giữa bài mới và các bài đã học trước đó trong cùng một bài kiểm tra để giúp người học nhớ và vận dụng lâu hơn. \\
     \hline
-    6 & Hỏi đáp AI bám sát nội dung tài liệu nguồn (RAG) kèm trích dẫn & Không & Có \\
+    OWASP Top 10 for LLM Applications [12] & Làm cơ sở xây dựng bộ lọc đầu vào/đầu ra nhằm chặn các câu lệnh Prompt Injection, hạn chế ép AI giải hộ bài tập và tránh lộ System Prompt. \\
     \hline
-    7 & Tự động tóm tắt tài liệu, tạo hướng dẫn ôn tập và Audio Overview & Không & Có \\
+    Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân \& Luật Trí tuệ nhân tạo 134/2025/QH15 [13], [14] & Tuân thủ quy định pháp lý khi ứng dụng AI và cho phép người dùng tự xóa toàn bộ tài khoản, lịch sử học tập cùng tài liệu đã tải lên khỏi hệ thống. \\
     \hline
-    8 & Hỗ trợ sinh câu hỏi ôn tập / thẻ ghi nhớ tự động từ tài liệu & Không & Có \\
+  \end{tabular}
+  \caption{Cơ sở lý thuyết giáo dục và tiêu chuẩn áp dụng trong hệ thống}
+  \label{tab:co-so-ly-thuyet}
+\end{table}
+
+\section{Khảo sát người dùng}
+
+\subsection{Kế hoạch phỏng vấn}
+
+Để nắm rõ thói quen học tập, các công cụ đang dùng và khó khăn thực tế khi tự học, nhóm đã lập kế hoạch phỏng vấn ba nhóm đối tượng mục tiêu gồm học sinh phổ thông, sinh viên và người đi làm. Các câu hỏi xoay quanh 4 nội dung: cách bắt đầu một môn học mới, công cụ hỗ trợ hiện tại, cách xử lý khi gặp bài khó hoặc mất tập trung, và mong muốn đối với một ứng dụng hỗ trợ tự học có tích hợp AI.
+
+Thông tin triển khai kế hoạch phỏng vấn:
+\begin{itemize}
+  \item Thời gian thực hiện: từ 30/9/2026 đến 02/10/2026.
+  \item Hình thức: trực tiếp và trực tuyến (Facebook, Messenger)
+  \item Quy mô mẫu: Tổng số 8 người, gồm 3 học sinh THPT, 3 sinh viên, 2 người đi làm
+\end{itemize}
+
+Danh sách các đối tượng tham gia phỏng vấn được ẩn danh và tổng hợp theo mẫu tại Bảng~\ref{tab:doi-tuong-phong-van}.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|c|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{5.8cm}|c|}
     \hline
-    9 & Gia sư AI theo phương pháp Socratic (gợi mở từng bước, không giải hộ) & Không & Không \\
+    \multicolumn{1}{|c|}{\textbf{Mã}} & \multicolumn{1}{c|}{\textbf{Nhóm đối tượng}} & \multicolumn{1}{c|}{\textbf{Nhu cầu tự học chính}} & \textbf{Ngày thực hiện} \\
     \hline
-    10 & Chế độ tự học đảo vai (Feynman / Reverse Tutoring) có chấm điểm theo rubric & Không & Không \\
+    P01 & Sinh viên năm 1 & Môn đại cương & 30/09/2026 \\
     \hline
-    11 & Ôn tập lặp lại ngắt quãng theo thuật toán SM-2 (Spaced Repetition) & Không & Không \\
+    P02 & Sinh viên năm 4 & Backend (Spring Boot, PostgreSQL) & 30/09/2026 \\
     \hline
-    12 & Lập lộ trình học thích ứng gắn trực tiếp với tài liệu PDF và bù đắp lỗ hổng kiến thức & Không & Không \\
+    P03 & Sinh viên năm 2 & Mạng máy tính và Nguyên lý hệ điều hành & 01/10/2026 \\
     \hline
-  \end{tabularx}
-  \caption{So sánh chức năng giữa MyStudyLife và NotebookLM}
+    P04 & Fresher Back-end Developer & Chứng chỉ AWS Certified Developer & 01/10/2026 \\
+    \hline
+    P05 & Sales Logistics & Tiếng Trung & 30/09/2026 \\
+    \hline
+    P06 & Học sinh lớp 10 & Toán & 02/10/2026 \\
+    \hline
+    P07 & Học sinh lớp 12 & Toán, Văn, Tiếng Anh & 02/10/2026 \\
+    \hline
+    P08 & Học sinh lớp 12 & Toán (thi học sinh giỏi) & 02/10/2026 \\
+    \hline
+  \end{tabular}
+  \caption{Danh sách mẫu đối tượng tham gia phỏng vấn}
+  \label{tab:doi-tuong-phong-van}
+\end{table}
+
+Bộ câu hỏi phỏng vấn gồm 8 câu hỏi trọng tâm:
+\begin{enumerate}
+  \item Bạn thường tự học như thế nào và vào thời gian nào?
+  \item Khi bắt đầu tự học một môn học hoặc chủ đề mới, bạn thường làm gì?
+  \item Bạn đang sử dụng những công cụ nào để hỗ trợ việc tự học?
+  \item Điều gì ở những công cụ đó khiến bạn thấy hữu ích nhất?
+  \item Khó khăn lớn nhất bạn thường gặp khi tự học là gì?
+  \item Khi không hiểu bài hoặc không biết mình đang học yếu ở đâu, bạn thường giải quyết như thế nào?
+  \item Điều gì khiến bạn mất tập trung hoặc khó duy trì việc tự học?
+  \item Nếu có một ứng dụng chuyên hỗ trợ tự học, bạn mong muốn nó làm được những gì?
+\end{enumerate}
+
+\subsection{Tổng hợp nhu cầu}
+
+Kết quả phỏng vấn thực tế được tổng hợp theo 5 nhóm vấn đề chính ở Bảng~\ref{tab:ket-qua-phong-van}.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|>{\raggedright\arraybackslash}p{3.1cm}|c|>{\raggedright\arraybackslash}p{7.1cm}|>{\centering\arraybackslash}p{2.3cm}|}
+    \hline
+    \multicolumn{1}{|c|}{\textbf{Nhóm vấn đề}} & \textbf{Câu hỏi} & \multicolumn{1}{c|}{\textbf{Ghi nhận chính từ phỏng vấn}} & \textbf{User Story} \\
+    \hline
+    Thói quen \& công cụ đang dùng & 1, 3, 4 & Chủ yếu học dựa vào tài liệu được cấp sẵn. Các tài liệu học tập (PDF, slide, đề cương) thường lưu rải rác; người học phải chuyển qua lại nhiều tab giữa trình đọc tài liệu và công cụ AI nên dễ gián đoạn mạch học. & US-01, US-02 \\
+    \hline
+    Lập lộ trình \& sắp xếp thời gian & 2, 5 & Gặp khó khăn khi bắt đầu môn học hoặc chứng chỉ mới do không biết bắt đầu từ đâu, không biết chia kiến thức, nội dung bài học thế nào và khó điều chỉnh lại kế hoạch khi chậm tiến độ. & US-05, US-09 \\
+    \hline
+    Hiểu bài \& kiểm chứng thông tin AI & 5, 6 & Thường hỏi AI khi gặp phần khó nhưng không biết kiến thức đó có nằm trong tài liệu của mình hay không; dễ phụ thuộc vào đáp án sẵn và khó tự phát hiện lỗ hổng kiến thức, mặc dù hiểu nhưng không áp dụng làm được. & US-03, US-04, US-07 \\
+    \hline
+    Tập trung \& ghi nhớ dài hạn & 7 & Dễ mất tập trung khi tự học trên máy tính và nhanh quên kiến thức cũ do thiếu công cụ đo thời gian học tập trung và thiếu lịch ôn tập ngắt quãng. & US-06, US-08 \\
+    \hline
+    Kỳ vọng về ứng dụng hỗ trợ & 8 & Mong muốn một nền tảng web gom gọn đọc tài liệu, AI có trích dẫn và gợi mở tư duy, lộ trình học, Pomodoro, kiểm tra và ôn tập, thống kê tiến độ và bảo vệ dữ liệu cá nhân. & US-01 $\rightarrow$ US-10 \\
+    \hline
+  \end{tabular}
+  \caption{Tổng hợp kết quả phỏng vấn theo nhóm vấn đề}
+  \label{tab:ket-qua-phong-van}
+\end{table}
+
+Từ kết quả khảo sát nhu cầu người học và yêu cầu vận hành của quản trị viên, các bài toán cần giải quyết được tổng hợp thành 11 câu chuyện người dùng (User Story) như trình bày ở Bảng~\ref{tab:user-stories}.
+
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{9.6cm}|}
+  \caption{Tổng hợp nhu cầu người dùng dưới dạng User Story}
+  \label{tab:user-stories} \\
+  \hline
+  \multicolumn{1}{|c|}{\textbf{Mã}} & \multicolumn{1}{c|}{\textbf{Tên nhóm nhu cầu}} & \multicolumn{1}{c|}{\textbf{Mô tả nhu cầu (User Story)}} \\
+  \hline
+  \endfirsthead
+  \caption[]{Tổng hợp nhu cầu người dùng dưới dạng User Story (tiếp theo)} \\
+  \hline
+  \multicolumn{1}{|c|}{\textbf{Mã}} & \multicolumn{1}{c|}{\textbf{Tên nhóm nhu cầu}} & \multicolumn{1}{c|}{\textbf{Mô tả nhu cầu (User Story)}} \\
+  \hline
+  \endhead
+  \hline
+  \endfoot
+  US-01 & Tải lên và phân loại tài liệu & Là người tự học, tôi muốn tải lên tài liệu PDF (bao gồm cả tài liệu scan), gán vào từng môn học và tìm kiếm nhanh nội dung bên trong để không phải lục tìm ở nhiều nơi. \\
+  \hline
+  US-02 & Không gian làm việc chia đôi (Split-View) & Là người dùng, tôi muốn vừa đọc tài liệu PDF vừa trao đổi với AI Tutor trên cùng một màn hình web, hiển thị rõ công thức toán học, bảng biểu và mã nguồn mà không phải chuyển tab liên tục. \\
+  \hline
+  US-03 & Tóm tắt và giải thích có trích dẫn & Là người học, tôi muốn AI tóm tắt ngắn gọn các ý chính và giải thích nội dung kèm thẻ trích dẫn số trang để có thể nhấn vào kiểm chứng ngay trên đoạn tài liệu gốc. \\
+  \hline
+  US-04 & Chế độ Sư phạm \& Chống gian lận & Là người học, khi gặp bài tập khó, tôi muốn AI gợi mở từng bước tư duy thay vì đưa ngay đáp án, đồng thời có thể giảng lại kiến thức cho AI kiểm tra lỗ hổng hiểu bài của mình. \\
+  \hline
+  US-05 & Khởi tạo lộ trình học thích ứng & Là người có lịch trình không cố định, tôi muốn hệ thống chia nhỏ mục tiêu học thành lộ trình phân cấp kèm các khối thời gian học phù hợp giờ rảnh và tự điều chỉnh khi tôi học chậm tiến độ. \\
+  \hline
+  US-06 & Bộ đếm giờ tập trung (Pomodoro) & Là người dễ mất tập trung, tôi muốn có đồng hồ bấm giờ học trực tiếp trên web để theo dõi và tự động ghi nhận thời lượng tập trung thực tế cho từng môn. \\
+  \hline
+  US-07 & Kiểm tra kiến thức và phát hiện lỗ hổng & Sau khi học xong, tôi muốn làm bài kiểm tra kết hợp kiến thức mới và cũ để đánh giá mức độ hiểu bài và nhận chỉ dẫn quay lại đúng đoạn tài liệu thuộc phần kiến thức bị hổng. \\
+  \hline
+  US-08 & Flashcard \& Ôn tập ngắt quãng & Là người dễ quên kiến thức cũ, tôi muốn hệ thống tự động trích xuất Flashcard từ tài liệu và nhắc lịch ôn tập đúng thời điểm bằng thuật toán SM-2. \\
+  \hline
+  US-09 & Bảng điều khiển cá nhân (Dashboard) & Là người dùng, tôi muốn xem tổng quan số giờ học, phần trăm hoàn thành lộ trình, chuỗi ngày học liên tục (Streak) và biểu đồ học tập theo môn để duy trì động lực. \\
+  \hline
+  US-10 & Quyền riêng tư và quản trị tài nguyên & Là người dùng, tôi muốn theo dõi hạn mức sử dụng AI của mình và có quyền xóa toàn bộ tài khoản cùng tài liệu, lịch sử học tập khi không còn nhu cầu sử dụng. \\
+  \hline
+  US-11 & Quản trị hệ thống (Admin) & Là quản trị viên, tôi muốn quản lý danh sách tài khoản, theo dõi mức tiêu thụ Token AI, thiết lập hoặc đặt lại hạn mức Token theo ngày và khóa/xóa tài khoản khi cần thiết. \\
+\end{longtable}
+
+\section{Khảo sát các nền tảng tương tự}
+
+Hiện nay, người tự học thường dùng các ứng dụng quen thuộc như MyStudyLife, Notion, Anki, NotebookLM hay các công cụ AI hội thoại như ChatGPT, Google Gemini, Claude. Mỗi công cụ có thế mạnh riêng nhưng vẫn còn một số hạn chế khi dùng cho việc tự học lâu dài:
+
+\begin{itemize}
+  \item MyStudyLife: Hỗ trợ quản lý thời khóa biểu, môn học, bài tập, lịch thi, đồng bộ nhiều thiết bị và có Focus Timer. Tuy nhiên, ứng dụng chỉ dừng ở việc sắp xếp lịch nhiệm vụ do người dùng tự nhập lên, không hỗ trợ lưu trữ hay đọc tài liệu PDF, không có AI hỏi đáp, không gợi ý lộ trình học cụ thể và không đánh giá được mức độ hiểu bài của người học.
+  \item Notion: Rất linh hoạt trong việc lưu trữ tài liệu và sắp xếp không gian làm việc, nhưng cũng vì quá nhiều tùy chỉnh nên người mới mất nhiều thời gian để thiết lập trước khi bắt đầu học. Các tính năng như ôn tập ngắt quãng SM-2, tạo bài kiểm tra hay AI gợi mở Socratic đều không có sẵn.
+  \item Anki: Có thuật toán ôn tập ngắt quãng rất mạnh giúp nhớ kiến thức lâu, nhưng giao diện khó làm quen với người mới. Người học phải tự soạn thẻ thủ công khá tốn thời gian và ứng dụng cũng không có các phần bổ trợ như đọc tài liệu song song, hỏi đáp AI hay lập lộ trình học.
+  \item NotebookLM: Là công cụ hỗ trợ học tập và nghiên cứu của Google xây dựng trên kiến trúc RAG. Người dùng có thể tải lên nhiều loại tài liệu (PDF, Google Docs, trang web, video YouTube, âm thanh) để hỏi đáp AI bám sát tài liệu kèm trích dẫn trực tiếp giúp giảm sai lệch thông tin; công cụ cũng tạo được bản tóm tắt, hướng dẫn ôn tập, câu hỏi/thẻ ghi nhớ cơ bản và bản tóm tắt âm thanh. Tuy vậy, NotebookLM chủ yếu phục vụ việc tra cứu và đọc tài liệu: ứng dụng không có lộ trình học theo quỹ thời gian rảnh, không có đồng hồ tập trung hay thống kê tiến độ. Ngoài ra, AI mặc định thường trả lời thẳng vào đáp án thay vì gợi mở theo cách Socratic hay đảo vai, và cũng chưa có thuật toán ôn tập ngắt quãng SM-2 gắn với việc tìm lỗ hổng kiến thức.
+  \item Công cụ AI hội thoại phổ thông (ChatGPT, Gemini, Claude): Trả lời nhanh và dùng được cho nhiều môn học, nhưng thường đưa ra lời giải ngay khiến người học dễ phụ thuộc. Câu trả lời cũng không gắn cố định với đúng trang trong tài liệu học tập nên khó kiểm chứng, đồng thời không tích hợp quản lý lộ trình, Pomodoro hay lịch ôn tập.
+\end{itemize}
+
+Bảng~\ref{tab:so-sanh-nen-tang} so sánh hệ thống đề xuất với các nền tảng trên theo các tiêu chí chính.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{|>{\raggedright\arraybackslash}p{3.8cm}|c|c|c|c|c|c|}
+    \hline
+    \multicolumn{1}{|c|}{\textbf{Tiêu chí}} & \textbf{MyStudyLife} & \textbf{Notion} & \textbf{Anki} & \textbf{NotebookLM} & \textbf{ChatGPT} & \textbf{Đề xuất} \\
+    \hline
+    Quản lý tài liệu PDF & Không & Cơ bản & Không & Có (đa nguồn) & Tải tạm & Có (OCR) \\
+    \hline
+    AI hỏi đáp có trích dẫn & Không & Không & Không & Có & Hạn chế & Có (trang) \\
+    \hline
+    Socratic / Chống giải hộ & Không & Không & Không & Không & Tự cấu hình & Tích hợp \\
+    \hline
+    AI Đảo vai (Feynman) & Không & Không & Không & Không & Tự cấu hình & Có (API) \\
+    \hline
+    Lộ trình học thích ứng & Chỉ xếp lịch & Tự tạo & Không & Không & Dạng chữ & Cây tự động \\
+    \hline
+    Bộ đếm Pomodoro & Có & Plugin ngoài & Không & Không & Không & Có \\
+    \hline
+    Quiz \& lỗ hổng kiến thức & Không & Không & Không & Cơ bản & Cơ bản & Có (Bloom) \\
+    \hline
+    Flashcard tự động \& SM-2 & Không & Không & Thủ công & Cơ bản & Không & Có (SM-2) \\
+    \hline
+    Thống kê tiến độ học & Cơ bản & Tự thiết lập & Theo thẻ & Không & Không & Dashboard \\
+    \hline
+  \end{tabular}
+  \caption{So sánh hệ thống đề xuất với các nền tảng hỗ trợ học tập phổ biến}
   \label{tab:so-sanh-nen-tang}
 \end{table}
 
-Qua khảo sát cho thấy \textbf{MyStudyLife} và \textbf{NotebookLM} đang giải quyết hai mảnh ghép tách rời của quá trình tự học: một bên mạnh về tổ chức thời gian và kỷ luật học tập nhưng thiếu trí tuệ xử lý học liệu, bên còn lại mạnh về truy xuất và tổng hợp tài liệu bằng AI nhưng thiếu cấu trúc lộ trình, cơ chế chống học thụ động và đánh giá ghi nhớ dài hạn. Khoảng trống này là cơ sở thực tiễn để nhóm xây dựng ứng dụng website hỗ trợ tự học tích hợp AI, kết hợp đồng bộ giữa quản lý lộ trình học tập thích ứng gắn trực tiếp với tài liệu PDF và các công cụ gia sư AI chủ động (Socratic, đảo vai Feynman, kiểm tra theo thang Bloom và lặp lại ngắt quãng SM-2).
+Qua khảo sát các công cụ trên, mỗi ứng dụng hiện nay chỉ giải quyết tốt một phần của quá trình tự học: MyStudyLife và Notion thiên về quản lý lịch trình hoặc không gian làm việc, Anki mạnh về ôn tập ngắt quãng nhưng khó tiếp cận, còn NotebookLM và ChatGPT hỗ trợ tốt việc tra cứu nhưng thiếu lộ trình học cụ thể và cơ chế hạn chế giải hộ bài tập. Do đó, nhóm hướng tới xây dựng một ứng dụng web gom các chức năng đọc tài liệu, hỏi đáp AI có trích dẫn theo hướng gợi mở (Socratic, đảo vai Feynman), kiểm tra theo thang Bloom, ôn tập SM-2 và quản lý lộ trình, thời gian học vào cùng một nơi để người học dễ sử dụng hơn.
 
 \section{Yêu cầu chức năng}
-% Nội dung...
+
+Từ 11 User Story đã tổng hợp và phạm vi triển khai thực tế, hệ thống được chia thành 29 yêu cầu chức năng (Functional Requirements, viết tắt là FR) thuộc 9 nhóm nghiệp vụ.
+
+\subsection{Danh sách yêu cầu chức năng chi tiết}
+
+\subsubsection{Nhóm 1: Quản lý tài liệu học tập}
+\begin{itemize}
+  \item FR-01 (Tải lên và xử lý tài liệu PDF): Cho phép người dùng tải lên tài liệu định dạng pdf (gồm cả PDF văn bản và PDF ảnh scan thông qua Vision OCR); hiển thị tiến trình xử lý theo các trạng thái Uploading $\rightarrow$ Parsing $\rightarrow$ Indexing $\rightarrow$ Ready và cho phép thử lại khi gặp lỗi.
+  \item FR-02 (Phân loại tài liệu theo môn học): Cho phép người dùng tạo, quản lý danh sách môn học và gán tài liệu đã tải lên vào đúng môn học tương ứng để dễ tìm lại.
+  \item FR-03 (Tìm kiếm nội dung trong tài liệu): Cung cấp chức năng tìm kiếm ngữ nghĩa trên nội dung tài liệu đã được đánh chỉ mục (lọc theo trang hiện tại hoặc toàn bộ tài liệu) và trả về các đoạn liên quan kèm số trang.
+\end{itemize}
+
+\subsubsection{Nhóm 2: Không gian học tập và AI Tutor}
+\begin{itemize}
+  \item FR-04 (Không gian làm việc chia đôi, Split-View Workspace): Hiển thị song song trình đọc tài liệu PDF và khung chat với AI Tutor trên cùng một màn hình web để người học không phải chuyển tab liên tục.
+  \item FR-05 (Trò chuyện với AI theo thời gian thực): Cung cấp phiên chat gắn với tài liệu, trả nội dung theo cơ chế streaming thời gian thực (SSE) và hiển thị đúng định dạng Markdown, công thức toán học (LaTeX/KaTeX), bảng biểu và khối mã nguồn.
+  \item FR-06 (Tóm tắt nội dung tài liệu): Cho phép người dùng yêu cầu AI tóm tắt các ý chính của tài liệu dưới dạng gạch đầu dòng ngắn gọn (tối đa $\le 300$ từ mỗi lượt) để dễ nắm nội dung mà không bị dài dòng.
+  \item FR-07 (Giải thích nội dung có trích dẫn nguồn): AI giải thích dựa trên tài liệu người dùng tải lên và đính kèm thẻ trích dẫn nguồn gồm tối thiểu tên tài liệu và số trang.
+  \item FR-08 (Điều hướng từ trích dẫn tới trang gốc): Khi người dùng nhấn vào thẻ trích dẫn trong câu trả lời của AI, trình đọc PDF tự động cuộn đến đúng số trang và đánh dấu (highlight) để người học đối chiếu ngay.
+\end{itemize}
+
+\subsubsection{Nhóm 3: Chế độ sư phạm và chống gian lận}
+\begin{itemize}
+  \item FR-09 (Chế độ Socratic): Hướng dẫn người học tự suy luận từng bước thay vì đưa ngay đáp án bằng thang gợi ý 3 tầng: nhắc lại lý thuyết $\rightarrow$ đưa ví dụ tương tự $\rightarrow$ hướng dẫn từng bước.
+  \item FR-10 (Bộ lọc đầu vào và đầu ra, Guardrails): Kiểm tra dữ liệu trước khi gửi tới AI và trước khi trả về cho người dùng để phát hiện, chặn yêu cầu giải trực tiếp bài tập/đề thi, tấn công Prompt Injection và tránh lộ System Prompt.
+  \item FR-11 (Chế độ AI Đảo vai, Reverse Tutoring): Ở tầng dịch vụ AI, hỗ trợ kịch bản AI đóng vai học sinh đặt câu hỏi để người dùng tự giảng lại khái niệm, sau đó AI phân tích câu trả lời và chỉ ra các lỗ hổng kiến thức.
+\end{itemize}
+
+\subsubsection{Nhóm 4: Quản lý lộ trình học tập}
+\begin{itemize}
+  \item FR-12 (Khởi tạo lộ trình học phân cấp): Cho phép người dùng nhập mục tiêu học tập, tài liệu liên quan và quỹ thời gian rảnh để hệ thống tự sinh lộ trình dạng cây từ cơ bản đến nâng cao.
+  \item FR-13 (Tự động chia nhỏ Study Blocks): Chia nội dung trong lộ trình thành các khối thời gian học (Study Blocks) kéo dài 15--30 phút hoặc 45--90 phút cho phù hợp với khung giờ rảnh của người dùng.
+  \item FR-14 (Cập nhật trạng thái và mở khóa nội dung): Cập nhật trạng thái hoàn thành từng chặng học, mở khóa giai đoạn tiếp theo khi đạt điều kiện, đồng thời hỗ trợ kiểm tra tổng kết cuối lộ trình và tạo nội dung học bù nếu chưa đạt.
+  \item FR-15 (Tự động điều chỉnh tiến độ lộ trình): Theo dõi tiến độ thực tế so với kế hoạch; nếu người dùng học chậm tiến độ, hệ thống tự tính toán và sắp xếp lại thời gian dự kiến cho các chặng còn lại.
+\end{itemize}
+
+\subsubsection{Nhóm 5: Bộ đếm thời gian tập trung}
+\begin{itemize}
+  \item FR-16 (Khởi động phiên học Pomodoro): Cung cấp bộ đếm giờ học ngay trên giao diện với nút bắt đầu phiên học, hỗ trợ đếm ngược hoặc đếm tăng dần.
+  \item FR-17 (Điều khiển phiên học): Hỗ trợ các nút Tạm dừng, Tiếp tục và Kết thúc phiên học.
+  \item FR-18 (Ghi nhận thời gian học tích lũy): Khi kết thúc phiên học, hệ thống tự tính tổng thời lượng thực tế và cộng dồn vào dữ liệu học tập của môn học tương ứng.
+\end{itemize}
+
+\subsubsection{Nhóm 6: Kiểm tra kiến thức và phát hiện lỗ hổng}
+\begin{itemize}
+  \item FR-19 (Tự động sinh bài kiểm tra): Cho phép AI tạo câu hỏi trắc nghiệm và tự luận ngắn dựa trên tài liệu học tập theo các mức độ nhận thức của thang Bloom.
+  \item FR-20 (Trộn kiến thức cũ và mới, Interleaving Practice): Kết hợp câu hỏi ở bài đang học với kiến thức đã học ở các giai đoạn trước trong cùng một bài kiểm tra tổng hợp.
+  \item FR-21 (Phân tích lỗ hổng kiến thức): Chấm bài và thống kê các chủ đề người học trả lời sai, đồng thời gắn đường dẫn quay lại đúng trang tài liệu chứa kiến thức cần xem lại.
+\end{itemize}
+
+\subsubsection{Nhóm 7: Flashcard và ôn tập ngắt quãng}
+\begin{itemize}
+  \item FR-22 (Tự động tạo và quản lý Flashcard): Tự động trích xuất thuật ngữ và định nghĩa từ tài liệu (hoặc gợi ý tạo ngay trong khung chat) thành bộ thẻ 2 mặt; cho phép người dùng tự tạo thêm, sửa và xóa thẻ.
+  \item FR-23 (Tính lịch ôn tập bằng thuật toán SM-2): Dựa trên mức độ nhớ của người học sau mỗi lần ôn để áp dụng thuật toán SM-2, cập nhật khoảng cách và ngày ôn tập tiếp theo cho từng thẻ.
+  \item FR-24 (Hiển thị và nhắc lịch ôn tập): Hiển thị các bộ thẻ và số lượng thẻ đến hạn ôn trên giao diện để người học ôn lại trước khi quên.
+\end{itemize}
+
+\subsubsection{Nhóm 8: Bảng điều khiển cá nhân và thống kê}
+\begin{itemize}
+  \item FR-25 (Hiển thị tổng quan tiến độ học tập): Cung cấp bảng điều khiển cá nhân cho thấy tổng số giờ đã học, tỉ lệ hoàn thành lộ trình và chuỗi ngày học liên tục (Streak) gắn với điểm danh hằng ngày.
+  \item FR-26 (Thống kê thời gian học theo môn): Tổng hợp thời lượng học theo từng môn và theo các mốc thời gian để người học biết mình đã dành bao nhiêu thời gian cho từng môn.
+\end{itemize}
+
+\subsubsection{Nhóm 9: Quyền riêng tư, kiểm soát tài nguyên và quản trị}
+\begin{itemize}
+  \item FR-27 (Quản lý tài khoản và xóa dữ liệu cá nhân): Cho phép người dùng đăng ký, đăng nhập, cập nhật hồ sơ, đổi mật khẩu và tự xóa vĩnh viễn toàn bộ tài khoản cùng tài liệu, lịch sử học tập đã lưu.
+  \item FR-28 (Ghi nhận và giới hạn hạn mức sử dụng AI): Ghi lại số lượng Token đầu vào/đầu ra, ước tính chi phí sử dụng và áp dụng hạn mức Token theo ngày cho từng tài khoản để tránh lạm dụng API và kiểm soát chi phí.
+  \item FR-29 (Quản trị người dùng và hạn mức, Admin): Cung cấp trang quản trị cho phép Quản trị viên tìm kiếm, lọc danh sách tài khoản, xem lượng Token đã dùng theo ngày và tổng cộng, điều chỉnh hoặc đặt lại hạn mức Token ngày, cũng như khóa, mở khóa hoặc xóa tài khoản.
+\end{itemize}
+
+\subsection{Ánh xạ User Story và phân loại ưu tiên MoSCoW}
+
+Bảng~\ref{tab:anh-xa-us-fr} thể hiện mối liên hệ giữa 11 User Story với 29 yêu cầu chức năng, còn Bảng~\ref{tab:moscow} phân loại mức ưu tiên thực hiện theo mô hình MoSCoW.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|>{\raggedright\arraybackslash}p{8.4cm}|>{\raggedright\arraybackslash}p{6.4cm}|}
+    \hline
+    \multicolumn{1}{|c|}{\textbf{User Story}} & \multicolumn{1}{c|}{\textbf{Yêu cầu chức năng tương ứng}} \\
+    \hline
+    US-01: Tải lên và phân loại tài liệu & FR-01 $\rightarrow$ FR-03 \\
+    \hline
+    US-02: Không gian làm việc chia đôi (Split-View) & FR-04 $\rightarrow$ FR-05 \\
+    \hline
+    US-03: Tóm tắt và giải thích có trích dẫn & FR-06 $\rightarrow$ FR-08 \\
+    \hline
+    US-04: Chế độ Sư phạm \& Chống gian lận & FR-09 $\rightarrow$ FR-11 \\
+    \hline
+    US-05: Khởi tạo lộ trình học thích ứng & FR-12 $\rightarrow$ FR-15 \\
+    \hline
+    US-06: Bộ đếm giờ tập trung (Pomodoro) & FR-16 $\rightarrow$ FR-18 \\
+    \hline
+    US-07: Kiểm tra kiến thức và phát hiện lỗ hổng & FR-19 $\rightarrow$ FR-21 \\
+    \hline
+    US-08: Flashcard \& Ôn tập ngắt quãng & FR-22 $\rightarrow$ FR-24 \\
+    \hline
+    US-09: Bảng điều khiển cá nhân (Dashboard) & FR-25 $\rightarrow$ FR-26 \\
+    \hline
+    US-10: Quyền riêng tư và quản trị tài nguyên & FR-27 $\rightarrow$ FR-28 \\
+    \hline
+    US-11: Quản trị hệ thống (Admin) & FR-29 \\
+    \hline
+  \end{tabular}
+  \caption{Ánh xạ giữa User Story và Yêu cầu chức năng}
+  \label{tab:anh-xa-us-fr}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{11.8cm}|}
+    \hline
+    \multicolumn{1}{|c|}{\textbf{Mức ưu tiên}} & \multicolumn{1}{c|}{\textbf{Các yêu cầu / chức năng}} \\
+    \hline
+    \textbf{Must Have} & FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, FR-07, FR-08, FR-09, FR-12, FR-14, FR-16, FR-17, FR-18, FR-19, FR-21, FR-22, FR-23, FR-25. \\
+    \hline
+    \textbf{Should Have} & FR-10, FR-11, FR-13, FR-15, FR-20, FR-24, FR-26, FR-29. \\
+    \hline
+    \textbf{Could Have} & FR-27, FR-28. \\
+    \hline
+    \textbf{Won't Have} & Mô hình gói cước thương mại (Freemium) và cổng thanh toán trực tuyến; ứng dụng di động độc lập; hỗ trợ định dạng tệp \texttt{.docx}/\texttt{.txt}; hiển thị biểu đồ Mermaid.js trong khung chat; AI hội thoại giọng nói; hệ thống thông báo đa kênh; kho tài liệu chung do quản trị viên tải lên. \\
+    \hline
+  \end{tabular}
+  \caption{Phân loại mức độ ưu tiên chức năng theo mô hình MoSCoW}
+  \label{tab:moscow}
+\end{table}
 
 \section{Yêu cầu phi chức năng}
-% Nội dung...
+
+Ngoài các yêu cầu chức năng, hệ thống cần đáp ứng các yêu cầu phi chức năng (Non-Functional Requirements, viết tắt là NFR) thuộc 5 nhóm: hiệu năng, bảo mật, khả năng mở rộng, độ tin cậy và tính dễ sử dụng. Các tiêu chí cụ thể được liệt kê ở Bảng~\ref{tab:nfr}.
+
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{8.7cm}|}
+  \caption{Tổng hợp các yêu cầu phi chức năng của hệ thống}
+  \label{tab:nfr} \\
+  \hline
+  \multicolumn{1}{|c|}{\textbf{Mã}} & \multicolumn{1}{c|}{\textbf{Yêu cầu}} & \multicolumn{1}{c|}{\textbf{Tiêu chí chấp nhận}} \\
+  \hline
+  \endfirsthead
+  \caption[]{Tổng hợp các yêu cầu phi chức năng của hệ thống (tiếp theo)} \\
+  \hline
+  \multicolumn{1}{|c|}{\textbf{Mã}} & \multicolumn{1}{c|}{\textbf{Yêu cầu}} & \multicolumn{1}{c|}{\textbf{Tiêu chí chấp nhận}} \\
+  \hline
+  \endhead
+  \hline
+  \endfoot
+  \multicolumn{3}{|l|}{\textbf{1. Hiệu năng}} \\
+  \hline
+  NFR-PER-01 & Thời gian phản hồi giao diện & Các thao tác thông thường (mở Dashboard, danh sách tài liệu, chuyển trang) phản hồi trong $\le 2$ giây ở điều kiện tải bình thường. \\
+  \hline
+  NFR-PER-02 & Thời gian xử lý tài liệu & Sau khi tải lên, tài liệu chuyển tuần tự qua các trạng thái Uploading $\rightarrow$ Parsing $\rightarrow$ Indexing $\rightarrow$ Ready; tài liệu thông thường hoàn tất trong $\le 2$ phút. \\
+  \hline
+  NFR-PER-03 & Streaming AI & Phản hồi từ AI Tutor hiển thị liên tục theo cơ chế streaming, không yêu cầu người dùng tải lại trang. \\
+  \hline
+  NFR-PER-04 & Tốc độ tìm kiếm & Thao tác tìm kiếm trong kho tài liệu trả về kết quả trong $\le 3$ giây đối với quy mô thử nghiệm của hệ thống. \\
+  \hline
+  NFR-PER-05 & Sử dụng tài nguyên & Không gây tăng bất thường mức sử dụng CPU/RAM trên trình duyệt hoặc máy chủ khi đọc PDF, chat AI hoặc chạy Pomodoro. \\
+  \hline
+  \multicolumn{3}{|l|}{\textbf{2. Bảo mật}} \\
+  \hline
+  NFR-SEC-01 & Xác thực người dùng & Bắt buộc xác thực (JWT) trước khi cho phép truy cập dữ liệu học tập cá nhân và các chức năng quản trị. \\
+  \hline
+  NFR-SEC-02 & Phân quyền dữ liệu & Người dùng chỉ được xem, chỉnh sửa hoặc xóa tài liệu và dữ liệu thuộc tài khoản của mình (ngăn chặn lỗ hổng IDOR); chức năng quản trị chỉ cấp cho vai trò Admin. \\
+  \hline
+  NFR-SEC-03 & Bảo vệ mật khẩu & Mật khẩu người dùng không được lưu dưới dạng văn bản thuần (plaintext) mà phải mã hóa (hash) an toàn. \\
+  \hline
+  NFR-SEC-04 & Phòng chống Prompt Injection & Có cơ chế phát hiện và ngăn chặn các câu lệnh Prompt Injection nhằm phá vỡ quy tắc sư phạm hoặc làm lộ System Prompt. \\
+  \hline
+  NFR-SEC-05 & Lọc dữ liệu Input/Output & Kiểm soát dữ liệu đầu vào trước khi gửi tới AI và đầu ra trước khi hiển thị cho người dùng, đặc biệt ở chế độ Socratic. \\
+  \hline
+  NFR-SEC-06 & Kiểm soát hạn mức AI & Áp dụng giới hạn mức tiêu thụ Token AI theo ngày cho từng tài khoản nhằm tránh lạm dụng API và kiểm soát chi phí. \\
+  \hline
+  NFR-SEC-07 & Xóa dữ liệu cá nhân & Hỗ trợ người dùng xóa toàn bộ tài khoản, lịch sử học tập và tài liệu đã tải lên khỏi cơ sở dữ liệu, bộ lưu trữ tệp và kho vector. \\
+  \hline
+  \multicolumn{3}{|l|}{\textbf{3. Khả năng mở rộng}} \\
+  \hline
+  NFR-SCA-01 & Mở rộng dữ liệu & Hỗ trợ gia tăng số lượng tài liệu, lịch sử học tập, Flashcard và dữ liệu Quiz mà không làm thay đổi cấu trúc chức năng hiện có. \\
+  \hline
+  NFR-SCA-02 & Xử lý tác vụ nặng bất đồng bộ & Các tác vụ tốn thời gian (parsing PDF, đánh chỉ mục vector, sinh lộ trình học) được xử lý bất đồng bộ để không khóa giao diện người dùng. \\
+  \hline
+  NFR-SCA-03 & Cô lập tài nguyên theo tài khoản & Hạn mức tài nguyên AI được quản lý độc lập theo từng tài khoản để tránh một người dùng chiếm dụng toàn bộ tài nguyên chung. \\
+  \hline
+  \multicolumn{3}{|l|}{\textbf{4. Độ tin cậy}} \\
+  \hline
+  NFR-REL-01 & Tính ổn định & Hệ thống duy trì hoạt động ổn định trong quá trình vận hành, không phát sinh lỗi nghiêm trọng ở các luồng chức năng chính. \\
+  \hline
+  NFR-REL-02 & Lưu trữ phiên học chính xác & Khi phiên Pomodoro kết thúc và yêu cầu được xử lý thành công, thời lượng học phải được lưu chính xác và không thất thoát. \\
+  \hline
+  NFR-REL-03 & Xử lý lỗi AI API & Khi dịch vụ AI API gián đoạn hoặc trả lỗi, hệ thống hiển thị thông báo rõ ràng thay vì làm sập ứng dụng. \\
+  \hline
+  NFR-REL-04 & Xử lý lỗi tải tài liệu & Khi upload hoặc parsing thất bại, hệ thống hiển thị trạng thái lỗi cụ thể và cho phép người dùng thực hiện thử lại. \\
+  \hline
+  NFR-REL-05 & An toàn dữ liệu đã lưu & Không làm mất dữ liệu học tập đã ghi nhận khi người dùng tải lại trang hoặc mất kết nối tạm thời. \\
+  \hline
+  NFR-REL-06 & Tính nhất quán dữ liệu & Dữ liệu tiến độ lộ trình, thời gian học, kết quả Quiz và lịch ôn Flashcard được cập nhật đồng bộ, tránh trùng lặp hoặc sai lệch. \\
+  \hline
+  \multicolumn{3}{|l|}{\textbf{5. Tính dễ sử dụng}} \\
+  \hline
+  NFR-USA-01 & Dễ làm quen & Người dùng mới có thể thực hiện luồng cơ bản \texttt{Tải tài liệu $\rightarrow$ Mở tài liệu $\rightarrow$ Chat AI} mà không cần hướng dẫn trực tiếp. \\
+  \hline
+  NFR-USA-02 & Nhất quán giao diện & Bố cục, màu sắc, biểu tượng, thông báo và cách điều hướng được thiết kế thống nhất trên toàn bộ ứng dụng. \\
+  \hline
+  NFR-USA-03 & Hỗ trợ Split-View & Cho phép quan sát tài liệu PDF và trao đổi với AI Tutor song song trên cùng một màn hình làm việc. \\
+  \hline
+  NFR-USA-04 & Hiển thị nội dung học thuật & Công thức toán học (LaTeX), bảng biểu và khối mã nguồn hiển thị chuẩn xác, không bị vỡ bố cục giao diện. \\
+  \hline
+  NFR-USA-05 & Thông báo lỗi rõ ràng & Thông báo lỗi viết bằng ngôn ngữ dễ hiểu, nêu rõ nguyên nhân hoặc hướng xử lý tiếp theo khi có thể. \\
+  \hline
+  NFR-USA-06 & Thao tác nhanh gọn & Các thao tác thường dùng (chạy Pomodoro, làm Quiz, ôn Flashcard) có nhãn rõ ràng và thực hiện với số bước tối thiểu. \\
+\end{longtable}

@@ -98,3 +98,21 @@ apps/api/storage/
 postgres_data/
 qdrant_data/
 redis_data/
+
+# LaTeX Build Artifacts
+*.aux
+*.bbl
+*.blg
+*.bcf
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv

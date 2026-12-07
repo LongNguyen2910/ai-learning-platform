@@ -1,13 +1,58 @@
-\chapter{THIẾT KẾ YÊU CẦU}
+\chapter{PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG}
 
 \section{Tác nhân của hệ thống}
-% Nội dung...
+
+Dựa trên kết quả khảo sát yêu cầu nghiệp vụ ở Chương 1 và phạm vi triển khai thực tế của hệ thống hỗ trợ tự học tích hợp trí tuệ nhân tạo, các đối tượng tương tác trực tiếp với hệ thống được phân chia thành hai tác nhân chính: \textbf{Người dùng} (người học) và \textbf{Quản trị viên}. Hai tác nhân này được phân tách rõ ràng về vai trò, phạm vi dữ liệu và quyền hạn thao tác nhằm đảm bảo tính bảo mật, sự riêng tư của học liệu cá nhân cũng như khả năng kiểm soát tài nguyên AI toàn hệ thống.
+
+\subsection{Tác nhân Người dùng}
+\textbf{Người dùng} (ký hiệu vai trò trong hệ thống là \texttt{user}, đối tượng mục tiêu là sinh viên hoặc người tự học) là tác nhân trung tâm sử dụng trực tiếp các chức năng học tập, quản lý tài liệu và tương tác với gia sư AI. Quyền hạn và trách nhiệm của tác nhân Người dùng bao gồm:
+\begin{itemize}
+  \item \textbf{Quản lý tài khoản và tài nguyên cá nhân:} Đăng ký, đăng nhập, theo dõi hạn mức sử dụng token AI hằng ngày (\textit{daily token limit}), xem bảng thống kê tiến độ học tập cá nhân (\textit{Dashboard}), chuỗi ngày học liên tiếp (\textit{streak}) và thực hiện xóa toàn bộ dữ liệu hoặc lịch sử học tập thuộc quyền sở hữu của mình.
+  \item \textbf{Quản lý học liệu:} Tạo các môn học cá nhân (\textit{Subjects}), tải lên tài liệu PDF, phân loại tài liệu theo môn học và tìm kiếm nội dung trong kho tài liệu cá nhân.
+  \item \textbf{Học tập trong không gian Split-View và tương tác AI:} Đọc tài liệu PDF song song với khung hội thoại AI; lựa chọn chế độ học tập phù hợp bao gồm tóm tắt/giải thích có trích dẫn nguồn (\textit{inline citations}), chế độ gia sư gợi mở theo phương pháp Socratic 3 tầng không giải hộ và chế độ tự học đảo vai (\textit{Reverse Tutoring / Feynman}).
+  \item \textbf{Lập lộ trình và quản lý thời gian:} Khởi tạo lộ trình học tập dạng cây phân cấp (\textit{Roadmap}) gắn với mục tiêu, ngày thi dự kiến và quỹ thời gian rảnh mỗi ngày; chia nhỏ bài học thành các khối học tập (\textit{Study Blocks}); sử dụng đồng hồ tập trung Pomodoro để ghi nhận thời lượng học thực tế theo từng môn học.
+  \item \textbf{Kiểm tra và ôn tập dài hạn:} Thực hiện bài kiểm tra tổng hợp xen kẽ theo các mức độ nhận thức của thang Bloom, xem thống kê chủ đề kiến thức còn yếu kèm liên kết quay lại đúng trang tài liệu gốc để ôn tập, và ôn luyện thẻ ghi nhớ (\textit{Flashcards}) theo thuật toán lặp lại ngắt quãng SM-2.
+\end{itemize}
+
+\subsection{Tác nhân Quản trị viên}
+\textbf{Quản trị viên} (ký hiệu vai trò trong hệ thống là \texttt{admin}) là tác nhân chịu trách nhiệm vận hành, giám sát an toàn, kiểm soát chi phí vận hành AI API và duy trì tính ổn định của toàn bộ hệ thống. Quyền hạn và trách nhiệm của tác nhân Quản trị viên bao gồm:
+\begin{itemize}
+  \item \textbf{Quản lý danh sách tài khoản người dùng:} Theo dõi danh sách tài khoản, trạng thái hoạt động, số lượt cảnh báo vi phạm và thực hiện khóa hoặc mở khóa tài khoản khi phát hiện hành vi lạm dụng hoặc tấn công \textit{Prompt Injection}.
+  \item \textbf{Cấu hình hạn mức và bảo vệ hệ thống:} Thiết lập và điều chỉnh ngưỡng giới hạn tần suất gọi API (\textit{Rate Limiting}) cũng như hạn mức token mặc định hằng ngày nhằm phòng chống spam, quá tải dịch vụ và kiểm soát ngân sách AI.
+  \item \textbf{Giám sát lưu lượng token và chi phí AI API:} Theo dõi nhật ký sử dụng token theo từng loại tác vụ (\textit{chat}, \textit{embedding}, \textit{quiz}, \textit{flashcard}, \textit{roadmap}, \textit{OCR}), ước tính chi phí USD phát sinh và phát hiện các bất thường về bảo mật hoặc hiệu năng.
+\end{itemize}
+
+Bảng~\ref{tab:tac-nhan-he-thong} tổng hợp danh sách các tác nhân, vai trò định danh và các phân hệ chức năng tương ứng mà từng tác nhân tham gia tương tác.
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{|p{3.2cm}|p{2.2cm}|X|}
+    \hline
+    \multicolumn{1}{|c|}{\textbf{Tác nhân}} & \multicolumn{1}{c|}{\textbf{Vai trò (\texttt{role})}} & \multicolumn{1}{c|}{\textbf{Phạm vi tương tác chính}} \\
+    \hline
+    Người dùng & \texttt{user} & Quyền riêng tư \& Quản lý tài nguyên; Kiểm tra \& Ôn tập; Lộ trình \& Thời gian; Không gian học \& Tương tác AI; Quản lý tài liệu. \\
+    \hline
+    Quản trị viên & \texttt{admin} & Quản trị hệ thống (Quản lý tài khoản, Khóa tài khoản vi phạm, Cấu hình Rate Limiting, Theo dõi token \& chi phí AI API). \\
+    \hline
+  \end{tabularx}
+  \caption{Tổng hợp các tác nhân của hệ thống}
+  \label{tab:tac-nhan-he-thong}
+\end{table}
 
 \section{Sơ đồ use case và đặc tả}
 
 \subsection{Sơ đồ use case tổng quát}
 
-Sơ đồ ca sử dụng tổng quát của hệ thống được minh họa trong Hình~\ref{fig:uc-tong-quat}, khái quát các nhóm chức năng chính tương ứng với hai tác nhân là Quản trị viên và Người dùng.
+Sơ đồ ca sử dụng tổng quát của hệ thống được minh họa trong Hình~\ref{fig:uc-tong-quat}, khái quát các nhóm chức năng chính tương ứng với hai tác nhân là Quản trị viên và Người dùng. Nhằm đảm bảo tính mô-đun hóa và dễ dàng mở rộng, toàn bộ nghiệp vụ của hệ thống được tổ chức thành 6 phân hệ chức năng độc lập nhưng liên kết chặt chẽ về mặt dữ liệu:
+\begin{enumerate}
+  \item \textbf{Phân hệ Quản trị hệ thống:} Phục vụ riêng cho Quản trị viên trong việc giám sát tài khoản, xử lý vi phạm bảo mật (\textit{Prompt Injection}), cấu hình \textit{Rate Limiting} và theo dõi chi phí token AI API.
+  \item \textbf{Phân hệ Quyền riêng tư và quản lý tài nguyên:} Cho phép Người dùng kiểm soát hạn mức token cá nhân, theo dõi bảng thống kê học tập và chủ động xóa dữ liệu riêng tư.
+  \item \textbf{Phân hệ Quản lý tài liệu:} Đóng vai trò là đầu vào tri thức của hệ thống, hỗ trợ Người dùng tải lên, phân loại giáo trình PDF theo môn học và tìm kiếm nội dung ngữ nghĩa.
+  \item \textbf{Phân hệ Không gian học và tương tác AI:} Cung cấp môi trường đọc hiểu song song (\textit{Split-View}) kết hợp các chế độ gia sư AI chủ động (tóm tắt có trích dẫn, Socratic 3 tầng, Reverse Tutoring).
+  \item \textbf{Phân hệ Lộ trình và thời gian:} Hỗ trợ lập kế hoạch học tập dạng cây thích ứng theo thời gian rảnh, chia khối học tập (\textit{Study Blocks}) và bấm giờ tập trung Pomodoro.
+  \item \textbf{Phân hệ Kiểm tra và ôn tập:} Khép kín vòng lặp học tập bằng bài kiểm tra tổng hợp theo thang Bloom, phát hiện lỗ hổng kiến thức gắn liên kết trang nguồn và ôn tập Flashcard theo thuật toán SM-2.
+\end{enumerate}
 
 \begin{figure}[H]
   \centering
@@ -29,6 +74,143 @@ Sơ đồ ca sử dụng của tác nhân Quản trị viên đối với nhóm 
 \end{figure}
 
 % Đặc tả use case...
+Trong phạm vi triển khai thực tế của đồ án, phân hệ Quản trị hệ thống tập trung vào các nghiệp vụ cốt lõi gồm: quản lý danh sách tài khoản, khóa tài khoản khi phát hiện vi phạm (\textit{Prompt Injection}), cấu hình hạn mức \textit{Rate Limiting} và theo dõi lượng token cùng chi phí AI API (hai ca sử dụng ``Quản lý gói cước \& Doanh thu'' và ``Tải \& Quản lý tài liệu chung'' trên sơ đồ thuộc hướng mở rộng thương mại hóa và không nằm trong phạm vi cài đặt hiện tại). Chi tiết đặc tả các ca sử dụng chính được trình bày từ Bảng~\ref{tab:uc-ad-01} đến Bảng~\ref{tab:uc-ad-04}.
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-AD-01} \\
+    \hline
+    \textbf{Tên Use Case} & Quản lý danh sách tài khoản \\
+    \hline
+    \textbf{Tác nhân} & Quản trị viên \\
+    \hline
+    \textbf{Mô tả} & Cho phép Quản trị viên xem danh sách toàn bộ tài khoản người dùng trong hệ thống, lọc theo trạng thái hoạt động, xem thông tin hạn mức token và lịch sử cảnh báo vi phạm. \\
+    \hline
+    \textbf{Tiền điều kiện} & Quản trị viên đã đăng nhập thành công bằng tài khoản có vai trò \texttt{admin}. \\
+    \hline
+    \textbf{Hậu điều kiện} & Danh sách tài khoản và thông tin chi tiết được hiển thị chính xác; mọi thay đổi trạng thái hoặc hạn mức (nếu có) được lưu xuống CSDL. \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Quản trị viên truy cập trang Quản trị hệ thống và chọn mục \textit{Quản lý tài khoản}.
+      \item Hệ thống truy vấn bảng \texttt{users} kèm thống kê từ \texttt{token\_usage\_logs}, trả về danh sách tài khoản theo trang.
+      \item Quản trị viên tìm kiếm theo tên/email hoặc lọc theo trạng thái (\texttt{is\_active}) và số lần bị gắn cờ \textit{Prompt Injection}.
+      \item Hệ thống cập nhật kết quả hiển thị và cho phép xem chi tiết từng tài khoản.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{1a. Không đủ quyền truy cập:} Nếu người dùng không có vai trò \texttt{admin}, hệ thống trả về mã lỗi HTTP \texttt{403 Forbidden} và từ chối truy cập.
+      \item \textit{3a. Điểm mở rộng (Lock account):} Khi phát hiện tài khoản có dấu hiệu vi phạm \textit{Prompt Injection}, Quản trị viên kích hoạt ca sử dụng mở rộng \textbf{UC-AD-02 (Khóa tài khoản)}.
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-AD-01 -- Quản lý danh sách tài khoản}
+  \label{tab:uc-ad-01}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-AD-02} \\
+    \hline
+    \textbf{Tên Use Case} & Khóa tài khoản \\
+    \hline
+    \textbf{Tác nhân} & Quản trị viên \\
+    \hline
+    \textbf{Quan hệ} & \texttt{<<extend>>} từ UC-AD-01 (Điểm mở rộng: \textit{Lock account}) \\
+    \hline
+    \textbf{Mô tả} & Cho phép Quản trị viên vô hiệu hóa tạm thời hoặc vĩnh viễn tài khoản người dùng khi hệ thống phát hiện hành vi tấn công \textit{Prompt Injection} hoặc lạm dụng tài nguyên AI. \\
+    \hline
+    \textbf{Tiền điều kiện} & Quản trị viên đang ở màn hình UC-AD-01; hệ thống đã ghi nhận cảnh báo vi phạm (\texttt{is\_prompt\_injection\_flagged = true}) hoặc Quản trị viên chọn trực tiếp tài khoản cần khóa. \\
+    \hline
+    \textbf{Hậu điều kiện} & Trường \texttt{is\_active} của tài khoản mục tiêu được cập nhật thành \texttt{false}; các phiên đăng nhập và yêu cầu API tiếp theo của tài khoản này bị từ chối. \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Hệ thống hiển thị cảnh báo tài khoản phát sinh nhiều lượt \textit{Prompt Injection} trong nhật ký \texttt{token\_usage\_logs}.
+      \item Quản trị viên kiểm tra bằng chứng log và nhấn nút \textit{Khóa tài khoản} trên dòng tài khoản tương ứng.
+      \item Hệ thống yêu cầu xác nhận thao tác khóa.
+      \item Quản trị viên xác nhận; hệ thống cập nhật \texttt{users.is\_active = false} và thu hồi quyền truy cập API của tài khoản đó.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{2a. Tự khóa tài khoản admin:} Hệ thống ngăn không cho Quản trị viên tự khóa chính tài khoản đang đăng nhập của mình.
+      \item \textit{3a. Hủy thao tác:} Quản trị viên chọn hủy ở bước xác nhận, trạng thái tài khoản được giữ nguyên.
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-AD-02 -- Khóa tài khoản}
+  \label{tab:uc-ad-02}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-AD-03} \\
+    \hline
+    \textbf{Tên Use Case} & Cấu hình hạn mức Rate Limiting \\
+    \hline
+    \textbf{Tác nhân} & Quản trị viên \\
+    \hline
+    \textbf{Mô tả} & Cho phép Quản trị viên thiết lập ngưỡng giới hạn số lượng yêu cầu theo thời gian (\textit{requests per minute}) và hạn mức token hằng ngày nhằm bảo vệ hệ thống trước tình trạng quá tải hoặc spam API. \\
+    \hline
+    \textbf{Tiền điều kiện} & Quản trị viên đã đăng nhập với vai trò \texttt{admin}; dịch vụ bộ nhớ đệm Redis đang hoạt động để lưu bộ đếm giới hạn. \\
+    \hline
+    \textbf{Hậu điều kiện} & Cấu hình hạn mức mới được áp dụng tức thì cho các yêu cầu API tiếp theo hoặc cập nhật \texttt{daily\_token\_limit} cho người dùng. \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Quản trị viên mở mục \textit{Cấu hình hạn mức Rate Limiting} trên bảng điều khiển quản trị.
+      \item Hệ thống hiển thị các thông số cấu hình hiện tại (giới hạn request/phút cho các endpoint AI, hạn mức token/ngày mặc định).
+      \item Quản trị viên điều chỉnh các giá trị ngưỡng và nhấn \textit{Lưu cấu hình}.
+      \item Hệ thống kiểm tra tính hợp lệ của giá trị nhập (số nguyên dương), cập nhật cấu hình vào bộ nhớ đệm/CSDL và thông báo thành công.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{4a. Giá trị không hợp lệ:} Nếu giá trị nhập âm hoặc vượt ngưỡng cho phép, hệ thống báo lỗi xác thực dữ liệu và không lưu thay đổi.
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-AD-03 -- Cấu hình hạn mức Rate Limiting}
+  \label{tab:uc-ad-03}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-AD-04} \\
+    \hline
+    \textbf{Tên Use Case} & Theo dõi token \& Chi phí AI API \\
+    \hline
+    \textbf{Tác nhân} & Quản trị viên \\
+    \hline
+    \textbf{Mô tả} & Cho phép Quản trị viên theo dõi tổng lượng token đầu vào (\textit{input tokens}), token đầu ra (\textit{output tokens}) và chi phí ước tính (USD) phát sinh từ các dịch vụ AI API trên toàn hệ thống. \\
+    \hline
+    \textbf{Tiền điều kiện} & Quản trị viên đã đăng nhập với vai trò \texttt{admin}; hệ thống đã ghi nhận dữ liệu trong bảng \texttt{token\_usage\_logs}. \\
+    \hline
+    \textbf{Hậu điều kiện} & Báo cáo thống kê lưu lượng token và chi phí theo thời gian, theo loại tác vụ (\texttt{action\_type}) được hiển thị trực quan. \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Quản trị viên truy cập mục \textit{Theo dõi token \& Chi phí AI API}.
+      \item Quản trị viên chọn khoảng thời gian thống kê hoặc lọc theo loại tác vụ AI (hỏi đáp, sinh quiz, trích xuất flashcard, tạo lộ trình, OCR).
+      \item Hệ thống tổng hợp dữ liệu từ \texttt{token\_usage\_logs}, tính tổng \texttt{input\_tokens}, \texttt{output\_tokens}, \texttt{total\_tokens} và \texttt{estimated\_cost\_usd}.
+      \item Hệ thống hiển thị biểu đồ xu hướng tiêu thụ và bảng xếp hạng người dùng/tác vụ tiêu tốn nhiều chi phí nhất.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{3a. Không có dữ liệu trong khoảng thời gian chọn:} Hệ thống hiển thị trạng thái rỗng với giá trị tổng bằng 0 thay vì báo lỗi.
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-AD-04 -- Theo dõi token và Chi phí AI API}
+  \label{tab:uc-ad-04}
+\end{table}
 
 \subsection{Phân hệ Quyền riêng tư và quản lý tài nguyên}
 
@@ -42,6 +224,107 @@ Sơ đồ ca sử dụng cho nhóm chức năng quyền riêng tư, theo dõi h�
 \end{figure}
 
 % Đặc tả use case...
+Phân hệ Quyền riêng tư và quản lý tài nguyên giúp Người dùng minh bạch hóa lượng tài nguyên AI tiêu thụ hằng ngày, theo dõi tiến độ tự học qua bảng điều khiển cá nhân và thực thi quyền kiểm soát dữ liệu riêng tư. Chi tiết đặc tả các ca sử dụng được trình bày từ Bảng~\ref{tab:uc-pr-01} đến Bảng~\ref{tab:uc-pr-03}.
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-PR-01} \\
+    \hline
+    \textbf{Tên Use Case} & Theo dõi token \\
+    \hline
+    \textbf{Tác nhân} & Người dùng \\
+    \hline
+    \textbf{Mô tả} & Cho phép Người dùng kiểm tra số lượng token AI đã sử dụng trong ngày (\texttt{used\_token\_today}) so với hạn mức cho phép (\texttt{daily\_token\_limit}) và lịch sử tiêu thụ theo từng tác vụ. \\
+    \hline
+    \textbf{Tiền điều kiện} & Người dùng đã đăng nhập vào hệ thống và có trạng thái tài khoản hoạt động (\texttt{is\_active = true}). \\
+    \hline
+    \textbf{Hậu điều kiện} & Thông tin hạn mức token còn lại và tỷ lệ phần trăm sử dụng trong ngày được hiển thị chính xác trên giao diện. \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Người dùng mở mục \textit{Tài nguyên \& Hạn mức} trên thanh điều hướng hoặc trang hồ sơ cá nhân.
+      \item Hệ thống truy vấn \texttt{daily\_token\_limit}, \texttt{used\_token\_today} từ bảng \texttt{users} và nhật ký chi tiết từ \texttt{token\_usage\_logs}.
+      \item Hệ thống tính toán phần trăm tiêu thụ và phân rã mức dùng theo từng tính năng (Chat Socratic, Reverse Tutoring, sinh Quiz, tạo Flashcard, tạo Roadmap).
+      \item Giao diện hiển thị thanh tiến trình hạn mức và thời điểm làm mới hạn mức ngày kế tiếp.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{2a. Chạm ngưỡng 100\% hạn mức:} Hệ thống hiển thị cảnh báo đã hết hạn mức trong ngày và tạm vô hiệu hóa các nút gọi AI mới cho đến chu kỳ đặt lại tiếp theo.
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-PR-01 -- Theo dõi token}
+  \label{tab:uc-pr-01}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-PR-02} \\
+    \hline
+    \textbf{Tên Use Case} & Xóa dữ liệu cá nhân \& lịch sử \\
+    \hline
+    \textbf{Tác nhân} & Người dùng \\
+    \hline
+    \textbf{Mô tả} & Cho phép Người dùng chủ động xóa các tài liệu đã tải lên, lịch sử hội thoại AI, phiên học tập hoặc toàn bộ dữ liệu học tập cá nhân để đảm bảo quyền riêng tư. \\
+    \hline
+    \textbf{Tiền điều kiện} & Người dùng đã đăng nhập thành công và sở hữu dữ liệu cần xóa (\texttt{user\_id} khớp với tài khoản hiện tại). \\
+    \hline
+    \textbf{Hậu điều kiện} & Dữ liệu được xóa khỏi CSDL quan hệ (PostgreSQL), các vector tương ứng được xóa khỏi Qdrant và tệp vật lý được dọn dẹp khỏi hệ thống lưu trữ. \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Người dùng truy cập mục \textit{Quyền riêng tư} và chọn loại dữ liệu cần xóa (lịch sử chat, tài liệu cụ thể hoặc toàn bộ dữ liệu học tập).
+      \item Hệ thống hiển thị hộp thoại cảnh báo không thể hoàn tác và yêu cầu xác nhận.
+      \item Người dùng xác nhận xóa.
+      \item Hệ thống thực thi xóa dữ liệu theo ràng buộc khóa ngoại (tài liệu, vector Qdrant, phiên chat, flashcard, kết quả quiz liên quan) và thông báo hoàn tất.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{3a. Người dùng hủy xác nhận:} Hệ thống đóng hộp thoại, toàn bộ dữ liệu được giữ nguyên.
+      \item \textit{4a. Lỗi kết nối kho vector Qdrant:} Hệ thống ghi nhận lỗi đồng bộ, hoàn tác giao dịch CSDL (nếu xóa toàn bộ) hoặc đưa tác vụ xóa vector vào hàng đợi dọn dẹp để tránh dữ liệu mồ côi.
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-PR-02 -- Xóa dữ liệu cá nhân và lịch sử}
+  \label{tab:uc-pr-02}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-PR-03} \\
+    \hline
+    \textbf{Tên Use Case} & Xem dashboard thống kê học tập \\
+    \hline
+    \textbf{Tác nhân} & Người dùng \\
+    \hline
+    \textbf{Mô tả} & Cung cấp cái nhìn tổng hợp về quá trình tự học của Người dùng: chuỗi ngày học liên tiếp (\textit{streak}), tổng thời gian tập trung Pomodoro, tỷ lệ hoàn thành lộ trình, điểm kiểm tra và số thẻ Flashcard đến hạn ôn tập. \\
+    \hline
+    \textbf{Tiền điều kiện} & Người dùng đã đăng nhập vào hệ thống. \\
+    \hline
+    \textbf{Hậu điều kiện} & Các chỉ số và biểu đồ thống kê học tập cá nhân được tổng hợp và hiển thị theo thời gian thực. \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Người dùng truy cập trang chủ Dashboard sau khi đăng nhập.
+      \item Hệ thống truy vấn dữ liệu tổng hợp từ các bảng \texttt{users} (\texttt{current\_streak}, \texttt{longest\_streak}), \texttt{study\_sessions}, \texttt{roadmaps}, \texttt{quiz\_attempts} và \texttt{flashcards}.
+      \item Hệ thống tính toán tổng thời lượng học theo môn học, biểu đồ tiến độ theo tuần và số lượng thẻ ghi nhớ cần ôn trong ngày (\texttt{due\_date <= today}).
+      \item Giao diện hiển thị các thẻ KPI, biểu đồ phân bổ thời gian và danh sách việc cần làm tiếp theo.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{2a. Tài khoản mới chưa có dữ liệu học tập:} Hệ thống hiển thị trạng thái khởi đầu kèm gợi ý tạo môn học và tải tài liệu PDF đầu tiên.
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-PR-03 -- Xem dashboard thống kê học tập}
+  \label{tab:uc-pr-03}
+\end{table}
 
 \subsection{Phân hệ Kiểm tra và ôn tập}
 
@@ -56,6 +339,111 @@ Sơ đồ ca sử dụng của nhóm chức năng kiểm tra kiến thức và �
 \end{figure}
 
 % Đặc tả use case...
+Phân hệ Kiểm tra và ôn tập đóng vai trò đánh giá mức độ tiếp thu thực chất của người học thông qua các bài kiểm tra xen kẽ phân tầng theo thang nhận thức Bloom, tự động định vị lỗ hổng kiến thức về đúng trang tài liệu gốc và duy trì trí nhớ dài hạn bằng thẻ ghi nhớ ngắt quãng SM-2. Chi tiết đặc tả các ca sử dụng được trình bày từ Bảng~\ref{tab:uc-qz-01} đến Bảng~\ref{tab:uc-qz-03}.
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-QZ-01} \\
+    \hline
+    \textbf{Tên Use Case} & Làm bài kiểm tra tổng hợp \\
+    \hline
+    \textbf{Tác nhân} & Người dùng \\
+    \hline
+    \textbf{Mô tả} & Cho phép Người dùng làm bài kiểm tra trắc nghiệm tổng hợp được AI sinh tự động từ nội dung tài liệu (có hỗ trợ chế độ xen kẽ kiến thức cũ và mới -- \textit{interleaved practice}) theo các mức độ của thang Bloom. \\
+    \hline
+    \textbf{Tiền điều kiện} & Người dùng đã đăng nhập; môn học hoặc lộ trình đã có ít nhất một tài liệu ở trạng thái \texttt{ready}. \\
+    \hline
+    \textbf{Hậu điều kiện} & Kết quả bài làm được lưu vào \texttt{quiz\_attempts} và \texttt{quiz\_attempt\_answers}; điểm số, số câu đúng/sai và trạng thái hoàn thành được cập nhật. \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Người dùng chọn chức năng \textit{Làm bài kiểm tra} từ môn học hoặc nút lộ trình (\textit{roadmap node}).
+      \item Hệ thống tổng hợp ngữ cảnh kiến thức mới và kiến thức đã học trước đó, sinh bộ câu hỏi kèm đáp án, giải thích, mức Bloom (\texttt{bloom\_level}) và trang nguồn (\texttt{target\_page}).
+      \item Người dùng thực hiện trả lời từng câu hỏi trong giới hạn thời gian (\texttt{time\_limit\_minutes}) và nhấn \textit{Nộp bài}.
+      \item Hệ thống chấm điểm tự động, lưu lượt làm bài vào \texttt{quiz\_attempts} và hiển thị điểm số kèm giải thích chi tiết.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{3a. Hết thời gian làm bài:} Hệ thống tự động thu bài và chấm điểm các câu đã chọn.
+      \item \textit{4a. Điểm mở rộng (Answer false):} Khi phát hiện có câu trả lời sai, hệ thống kích hoạt ca sử dụng mở rộng \textbf{UC-QZ-02 (Thống kê kiến thức \& gắn link ôn tập)}.
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-QZ-01 -- Làm bài kiểm tra tổng hợp}
+  \label{tab:uc-qz-01}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-QZ-02} \\
+    \hline
+    \textbf{Tên Use Case} & Thống kê kiến thức \& gắn link ôn tập \\
+    \hline
+    \textbf{Tác nhân} & Người dùng \\
+    \hline
+    \textbf{Quan hệ} & \texttt{<<extend>>} từ UC-QZ-01 (Điểm mở rộng: \textit{Answer false}) \\
+    \hline
+    \textbf{Mô tả} & Tự động tổng hợp các chủ đề kiến thức bị hổng (\texttt{weak\_topics}) từ các câu trả lời sai trong bài kiểm tra và gắn liên kết trỏ thẳng về tài liệu, số trang nguồn để người học ôn tập lại nhanh chóng. \\
+    \hline
+    \textbf{Tiền điều kiện} & Người dùng vừa nộp bài kiểm tra tại UC-QZ-01 và có ít nhất một câu trả lời sai (\texttt{is\_correct = false}). \\
+    \hline
+    \textbf{Hậu điều kiện} & Danh sách chủ đề yếu được thống kê, lưu vào trường \texttt{weak\_topics} của lộ trình (nếu gắn lộ trình) và hiển thị kèm liên kết mở đúng trang PDF nguồn. \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Hệ thống lọc các bản ghi có \texttt{is\_correct = false} trong \texttt{quiz\_attempt\_answers}.
+      \item Hệ thống nhóm các câu sai theo nhãn chủ đề (\texttt{topic\_tag}) và trích xuất \texttt{source\_document\_id}, \texttt{target\_page} từ \texttt{quiz\_questions}.
+      \item Hệ thống hiển thị danh sách lỗ hổng kiến thức cùng nút liên kết nhanh mở trực tiếp giao diện Split-View tại đúng trang tài liệu liên quan.
+      \item Người dùng nhấn vào liên kết để ôn lại đoạn kiến thức gốc hoặc yêu cầu AI giải thích lại.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{2a. Câu hỏi không gắn số trang cụ thể:} Hệ thống trỏ liên kết về đầu tài liệu nguồn tương ứng (\texttt{source\_document\_id}).
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-QZ-02 -- Thống kê kiến thức và gắn link ôn tập}
+  \label{tab:uc-qz-02}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-QZ-03} \\
+    \hline
+    \textbf{Tên Use Case} & Ôn tập Flashcard ngắt quãng \\
+    \hline
+    \textbf{Tác nhân} & Người dùng \\
+    \hline
+    \textbf{Mô tả} & Cho phép Người dùng trích xuất hoặc tạo bộ thẻ ghi nhớ (\textit{Flashcard Decks}) và ôn tập các thẻ đến hạn hằng ngày dựa trên thuật toán lặp lại ngắt quãng SM-2 (\textit{SuperMemo-2}). \\
+    \hline
+    \textbf{Tiền điều kiện} & Người dùng đã đăng nhập và có ít nhất một bộ thẻ trong \texttt{flashcard\_decks} chứa thẻ đến hạn ôn tập (\texttt{due\_date <= today}). \\
+    \hline
+    \textbf{Hậu điều kiện} & Các thông số SM-2 của thẻ gồm \texttt{repetition\_number}, \texttt{easiness\_factor}, \texttt{interval\_days} và ngày ôn tiếp theo (\texttt{due\_date}) được cập nhật xuống CSDL. \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Người dùng mở phân hệ \textit{Flashcards} và chọn bộ thẻ có thẻ đến hạn ôn tập.
+      \item Hệ thống hiển thị mặt trước (\texttt{front\_text}) của thẻ cần ôn.
+      \item Người dùng tự nhớ lại câu trả lời, lật thẻ để đối chiếu mặt sau (\texttt{back\_text}) và tham chiếu số trang nguồn (\texttt{page\_number}) nếu cần.
+      \item Người dùng đánh giá mức độ ghi nhớ của bản thân (theo thang chất lượng từ 0 đến 5).
+      \item Hệ thống chạy công thức SM-2 để tính hệ số dễ nhớ (\texttt{easiness\_factor}) và khoảng nghỉ mới (\texttt{interval\_days}), cập nhật \texttt{due\_date} và chuyển sang thẻ tiếp theo.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{4a. Đánh giá dưới ngưỡng đạt (quên kiến thức):} Thuật toán SM-2 đặt lại \texttt{repetition\_number = 0} và \texttt{interval\_days = 1} để nhắc ôn lại vào ngày hôm sau.
+      \item \textit{1a. Không có thẻ đến hạn:} Hệ thống thông báo đã hoàn thành mục tiêu ôn tập trong ngày và cho phép tùy chọn ôn tập tự do.
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-QZ-03 -- Ôn tập Flashcard ngắt quãng}
+  \label{tab:uc-qz-03}
+\end{table}
 
 \subsection{Phân hệ Lộ trình và thời gian}
 
@@ -69,6 +457,111 @@ Sơ đồ ca sử dụng mô tả hoạt động khởi tạo, điều chỉnh l
 \end{figure}
 
 % Đặc tả use case...
+Phân hệ Lộ trình và thời gian giúp người học biến tài liệu rời rạc thành kế hoạch học tập có cấu trúc cây phân cấp, phân bổ khối lượng học theo quỹ thời gian thực tế và duy trì sự tập trung bằng kỹ thuật Pomodoro. Chi tiết đặc tả các ca sử dụng được trình bày từ Bảng~\ref{tab:uc-rm-01} đến Bảng~\ref{tab:uc-rm-03}.
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-RM-01} \\
+    \hline
+    \textbf{Tên Use Case} & Khởi tạo \& Điều chỉnh lộ trình học \\
+    \hline
+    \textbf{Tác nhân} & Người dùng \\
+    \hline
+    \textbf{Mô tả} & Cho phép Người dùng tạo lộ trình học tập dạng cây phân cấp (\texttt{roadmaps} và \texttt{roadmap\_nodes}) từ tài liệu/mục tiêu cá nhân, theo dõi tiến độ và tự động điều chỉnh nhịp độ khi chậm tiến độ hoặc cần ôn bù lỗ hổng kiến thức. \\
+    \hline
+    \textbf{Tiền điều kiện} & Người dùng đã đăng nhập; đã tạo môn học và tải lên ít nhất một tài liệu PDF ở trạng thái \texttt{ready}. \\
+    \hline
+    \textbf{Hậu điều kiện} & Lộ trình và các nút bài học (\textit{Study Blocks}) được lưu vào bảng \texttt{roadmaps} và \texttt{roadmap\_nodes}; nút đầu tiên được mở khóa (\texttt{is\_unlocked = true}). \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Người dùng chọn \textit{Tạo lộ trình học}, nhập tiêu đề, chọn môn học/tài liệu, ngày mục tiêu (\texttt{target\_date}) và số giờ rảnh mỗi ngày (\texttt{available\_hours\_per\_day}).
+      \item Hệ thống gửi cấu trúc mục lục/ngữ cảnh tài liệu tới mô-đun AI để sinh cây lộ trình và chia thành các \textit{Study Blocks} gắn với khoảng trang (\texttt{target\_page\_start}, \texttt{target\_page\_end}) và thời lượng dự kiến (\texttt{estimated\_minutes}).
+      \item Người dùng xem trước, chỉnh sửa (nếu cần) và lưu lộ trình.
+      \item Trong quá trình học, khi Người dùng hoàn thành từng \textit{Study Block} hoặc thay đổi quỹ thời gian, hệ thống cập nhật \texttt{progress\_percentage}, tự động tính lại thời gian dự kiến hoặc sinh lộ trình nhánh bù đắp (\textit{remediation roadmap}) nếu phát hiện chủ đề yếu.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{1a. Ngày mục tiêu nằm trong quá khứ:} Hệ thống báo lỗi ràng buộc thời gian và yêu cầu chọn lại ngày hợp lệ.
+      \item \textit{2a. Vượt hạn mức token:} Hệ thống thông báo không thể sinh lộ trình bằng AI và gợi ý tạo lộ trình thủ công hoặc thử lại sau khi làm mới hạn mức.
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-RM-01 -- Khởi tạo và Điều chỉnh lộ trình học}
+  \label{tab:uc-rm-01}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-RM-02} \\
+    \hline
+    \textbf{Tên Use Case} & Bấm giờ Pomodoro \\
+    \hline
+    \textbf{Tác nhân} & Người dùng \\
+    \hline
+    \textbf{Quan hệ} & \texttt{<<include>>} UC-RM-03 (Tính toán \& Lưu thời gian học) \\
+    \hline
+    \textbf{Mô tả} & Cung cấp bộ đếm giờ tập trung theo phương pháp Pomodoro (phiên học và phiên nghỉ) ngay trong không gian học tập, hỗ trợ bắt đầu, tạm dừng, tiếp tục và kết thúc phiên học. \\
+    \hline
+    \textbf{Tiền điều kiện} & Người dùng đã đăng nhập và đang ở trong không gian học tập hoặc trang quản lý lộ trình. \\
+    \hline
+    \textbf{Hậu điều kiện} & Phiên học tập được hoàn tất và kích hoạt \textbf{UC-RM-03} để ghi nhận tổng thời gian học thực tế. \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Người dùng chọn môn học/tài liệu/nút lộ trình đang học và nhấn nút \textit{Bắt đầu học}.
+      \item Hệ thống khởi động bộ đếm thời gian đếm ngược theo cấu hình phiên Pomodoro.
+      \item Trong khi học, Người dùng có thể nhấn \textit{Tạm dừng} khi có việc đột xuất và nhấn \textit{Tiếp tục} để đếm tiếp.
+      \item Khi hết giờ hoặc khi Người dùng chủ động nhấn \textit{Kết thúc}, hệ thống dừng bộ đếm và gọi \textbf{UC-RM-03} để lưu phiên học.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{4a. Thời lượng học dưới ngưỡng tối thiểu (ví dụ dưới 1 phút):} Hệ thống thông báo phiên học quá ngắn và hỏi người dùng có muốn hủy thay vì lưu vào thống kê.
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-RM-02 -- Bấm giờ Pomodoro}
+  \label{tab:uc-rm-02}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-RM-03} \\
+    \hline
+    \textbf{Tên Use Case} & Tính toán \& Lưu thời gian học \\
+    \hline
+    \textbf{Tác nhân} & Người dùng (gián tiếp thông qua UC-RM-02) \\
+    \hline
+    \textbf{Quan hệ} & Được bao gồm (\texttt{<<include>>}) bởi UC-RM-02 \\
+    \hline
+    \textbf{Mô tả} & Hệ thống tự động tính tổng thời gian tập trung thực tế (đã loại trừ khoảng thời gian tạm dừng), lưu bản ghi phiên học vào bảng \texttt{study\_sessions} và cộng dồn vào thống kê môn học cùng chuỗi ngày học liên tiếp (\textit{streak}). \\
+    \hline
+    \textbf{Tiền điều kiện} & Phiên bấm giờ từ UC-RM-02 đã kết thúc hợp lệ. \\
+    \hline
+    \textbf{Hậu điều kiện} & Một bản ghi mới được thêm vào \texttt{study\_sessions}; trường \texttt{current\_streak}, \texttt{longest\_streak}, \texttt{total\_checkin\_days} của \texttt{users} được cập nhật nếu là phiên hợp lệ đầu tiên trong ngày. \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Hệ thống nhận sự kiện kết thúc phiên từ bộ đếm Pomodoro.
+      \item Hệ thống tính \texttt{duration\_minutes} dựa trên mốc bắt đầu, các khoảng tạm dừng và mốc kết thúc.
+      \item Hệ thống lưu bản ghi mới vào \texttt{study\_sessions} gắn với \texttt{user\_id}, \texttt{subject\_id}, \texttt{document\_id}, \texttt{roadmap\_node\_id} và \texttt{session\_type}.
+      \item Hệ thống cập nhật dữ liệu điểm danh ngày học và đồng bộ số liệu lên Dashboard thống kê.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{3a. Mất kết nối mạng tạm thời:} Giao diện lưu trạng thái phiên cục bộ và tự động gửi lại yêu cầu đồng bộ khi có kết nối.
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-RM-03 -- Tính toán và Lưu thời gian học}
+  \label{tab:uc-rm-03}
+\end{table}
 
 \subsection{Phân hệ Không gian học và tương tác AI}
 
@@ -82,6 +575,143 @@ Sơ đồ ca sử dụng cho không gian đọc tài liệu chia đôi màn hìn
 \end{figure}
 
 % Đặc tả use case...
+Phân hệ Không gian học và tương tác AI là trung tâm trải nghiệm của ứng dụng, kết hợp trình đọc PDF trực tiếp với gia sư AI đa chế độ nhằm chống học thụ động và đảm bảo tính xác thực của tri thức thông qua trích dẫn nguồn. Chi tiết đặc tả các ca sử dụng được trình bày từ Bảng~\ref{tab:uc-ai-01} đến Bảng~\ref{tab:uc-ai-04}.
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-AI-01} \\
+    \hline
+    \textbf{Tên Use Case} & Học với Socratic Mode \\
+    \hline
+    \textbf{Tác nhân} & Người dùng \\
+    \hline
+    \textbf{Mô tả} & Cho phép Người dùng trao đổi với gia sư AI theo phương pháp đặt câu hỏi gợi mở Socratic 3 tầng: AI không đưa ra đáp án trực tiếp mà dẫn dắt người học tự suy luận dựa trên ngữ cảnh tài liệu nguồn. \\
+    \hline
+    \textbf{Tiền điều kiện} & Người dùng đã mở tài liệu PDF ở trạng thái \texttt{ready} trong không gian Split-View và còn hạn mức token hằng ngày. \\
+    \hline
+    \textbf{Hậu điều kiện} & Tin nhắn của người dùng và phản hồi gợi mở kèm tầng Socratic (\texttt{socratic\_tier}), trích dẫn (\texttt{citations}) được lưu vào \texttt{chat\_messages}. \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Người dùng chọn chế độ \textit{Socratic Mode} và nhập câu hỏi hoặc bài tập cần giải đáp.
+      \item Hệ thống kiểm tra \textit{Input Filter} để phát hiện và ngăn chặn \textit{Prompt Injection}.
+      \item Hệ thống truy xuất các đoạn văn bản liên quan nhất từ Qdrant (RAG) thuộc tài liệu hiện tại.
+      \item Gia sư AI áp dụng quy tắc chặn đáp án trực tiếp và sinh câu hỏi gợi mở theo 3 tầng (tầng 1: khơi gợi khái niệm nền; tầng 2: thu hẹp phạm vi/công thức; tầng 3: gợi ý từng bước cụ thể nhưng vẫn để người học tự chốt kết quả).
+      \item Hệ thống kiểm tra \textit{Output Filter}, lưu lịch sử và hiển thị phản hồi trên khung chat.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{2a. Phát hiện Prompt Injection:} Hệ thống từ chối xử lý, trả cảnh báo an toàn và ghi cờ vi phạm vào \texttt{token\_usage\_logs}.
+      \item \textit{4a. Điểm mở rộng (Check knowledge):} Khi người dùng muốn kiểm tra xem mình đã thực sự hiểu bài sau phiên gợi mở hay chưa, hệ thống kích hoạt \textbf{UC-AI-02 (Reverse Tutoring)}.
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-AI-01 -- Học với Socratic Mode}
+  \label{tab:uc-ai-01}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-AI-02} \\
+    \hline
+    \textbf{Tên Use Case} & Reverse Tutoring \\
+    \hline
+    \textbf{Tác nhân} & Người dùng \\
+    \hline
+    \textbf{Quan hệ} & \texttt{<<extend>>} từ UC-AI-01 (Điểm mở rộng: \textit{Check knowledge}) \\
+    \hline
+    \textbf{Mô tả} & Cho phép Người dùng thực hành phương pháp học đảo vai (Feynman): người học đóng vai người giảng giải lại khái niệm bằng ngôn từ của mình, còn AI đóng vai người nghe phản biện và chấm điểm mức độ hiểu bài theo rubric. \\
+    \hline
+    \textbf{Tiền điều kiện} & Người dùng đang ở trong không gian học tập với tài liệu nguồn và kích hoạt chế độ \textit{Reverse Tutoring}. \\
+    \hline
+    \textbf{Hậu điều kiện} & Phản hồi đánh giá theo rubric (độ chính xác, độ đầy đủ, tính mạch lạc, lỗ hổng còn sót) được lưu vào \texttt{chat\_messages} kèm trường \texttt{mode\_metadata}. \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Người dùng chọn khái niệm/phần kiến thức cần kiểm tra và chuyển sang chế độ \textit{Reverse Tutoring}.
+      \item AI đặt câu hỏi mở đóng vai người mới học, yêu cầu Người dùng giải thích lại khái niệm đó.
+      \item Người dùng nhập phần trình bày/giải thích của bản thân.
+      \item Hệ thống đối chiếu phần giải thích với tài liệu gốc qua RAG, chấm điểm theo các tiêu chí rubric, chỉ ra điểm đúng, điểm hiểu nhầm (nếu có) và đặt câu hỏi đào sâu nếu giải thích còn mơ hồ.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{3a. Người dùng giải thích quá ngắn hoặc lạc đề:} AI nhắc lại phạm vi khái niệm cần trình bày và gợi ý cấu trúc giải thích theo định nghĩa -- ví dụ minh họa.
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-AI-02 -- Reverse Tutoring}
+  \label{tab:uc-ai-02}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-AI-03} \\
+    \hline
+    \textbf{Tên Use Case} & Tóm tắt \& Giải thích có trích dẫn \\
+    \hline
+    \textbf{Tác nhân} & Người dùng \\
+    \hline
+    \textbf{Mô tả} & Cho phép Người dùng yêu cầu AI tóm tắt nhanh một chương, một trang hoặc giải thích thuật ngữ/đoạn văn khó trong tài liệu PDF kèm theo thẻ trích dẫn nguồn (\textit{inline citations}) trỏ chính xác đến số trang và đoạn gốc. \\
+    \hline
+    \textbf{Tiền điều kiện} & Người dùng đã mở tài liệu ở trạng thái \texttt{ready} trong không gian học tập. \\
+    \hline
+    \textbf{Hậu điều kiện} & Bản tóm tắt/giải thích cùng danh sách trích dẫn (\texttt{citations} dạng JSONB) được hiển thị trên khung chat và lưu vào \texttt{chat\_messages}. \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Người dùng bôi đen đoạn văn hoặc nhập yêu cầu tóm tắt/giải thích nội dung trong khung chat.
+      \item Hệ thống phân loại yêu cầu (tóm tắt luận điểm cô đọng hoặc hỏi đáp giải thích chi tiết) và truy xuất các đoạn ngữ cảnh (\textit{chunks}) liên quan từ Qdrant.
+      \item Mô hình AI tổng hợp câu trả lời bám sát 100\% tài liệu nguồn, gắn thẻ trích dẫn tương ứng với số trang và đoạn văn bản gốc.
+      \item Hệ thống kiểm tra \textit{Output Filter} và trả kết quả về giao diện.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{2a. Không tìm thấy thông tin liên quan trong tài liệu:} Hệ thống thông báo rõ nội dung được hỏi không có trong tài liệu hiện tại để tránh hiện tượng AI suy diễn sai lệch (\textit{hallucination}).
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-AI-03 -- Tóm tắt và Giải thích có trích dẫn}
+  \label{tab:uc-ai-03}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-AI-04} \\
+    \hline
+    \textbf{Tên Use Case} & Chat, đọc tài liệu trên Split-View \\
+    \hline
+    \textbf{Tác nhân} & Người dùng \\
+    \hline
+    \textbf{Mô tả} & Cung cấp giao diện chia đôi màn hình (\textit{Split-View}): một bên hiển thị trình đọc PDF tương tác, bên còn lại là khung hội thoại AI; khi người dùng nhấp vào thẻ trích dẫn trong câu trả lời của AI, trình đọc PDF tự động cuộn tới đúng trang và làm nổi bật (\textit{highlight}) đoạn văn bản gốc. \\
+    \hline
+    \textbf{Tiền điều kiện} & Người dùng đã mở một phiên học (\texttt{chat\_sessions}) gắn với một tài liệu PDF hợp lệ. \\
+    \hline
+    \textbf{Hậu điều kiện} & Người dùng đọc tài liệu, chuyển trang, tra cứu đối chiếu trích dẫn và quản lý lịch sử phiên chat mượt mà trên cùng một màn hình. \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Người dùng mở một tài liệu học tập; hệ thống nạp tệp PDF vào khung hiển thị bên trái và lịch sử \texttt{chat\_sessions} vào khung bên phải.
+      \item Người dùng cuộn đọc tài liệu, điều chỉnh tỷ lệ thu phóng hoặc kéo thanh phân chia kích thước hai khung.
+      \item Khi AI trả về phản hồi có gắn thẻ trích dẫn (\texttt{[Trang X]}), Người dùng nhấp vào thẻ trích dẫn đó.
+      \item Trình đọc PDF tự động nhảy đến trang \texttt{X} và tô sáng (\textit{highlight}) đoạn văn bản nguồn để Người dùng đối chiếu trực tiếp.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{1a. Tệp PDF bị lỗi hoặc chưa xử lý xong:} Khung đọc hiển thị trạng thái xử lý (\texttt{uploading/parsing/indexing}) hoặc thông báo lỗi kèm hướng dẫn tải lại.
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-AI-04 -- Chat, đọc tài liệu trên Split-View}
+  \label{tab:uc-ai-04}
+\end{table}
 
 \subsection{Phân hệ Quản lý tài liệu}
 
@@ -95,6 +725,74 @@ Sơ đồ ca sử dụng của nhóm chức năng tải lên, phân loại và t
 \end{figure}
 
 % Đặc tả use case...
+Phân hệ Quản lý tài liệu cung cấp các thao tác quản trị kho học liệu cá nhân của Người dùng, đóng vai trò là nền tảng dữ liệu đầu vào cho toàn bộ các tính năng AI phía sau. Chi tiết đặc tả các ca sử dụng được trình bày tại Bảng~\ref{tab:uc-doc-01} và Bảng~\ref{tab:uc-doc-02}.
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-DOC-01} \\
+    \hline
+    \textbf{Tên Use Case} & Tải lên \& Phân loại tài liệu \\
+    \hline
+    \textbf{Tác nhân} & Người dùng \\
+    \hline
+    \textbf{Mô tả} & Cho phép Người dùng tải tệp giáo trình/bài giảng định dạng PDF lên hệ thống, gán tài liệu vào môn học (\texttt{subjects}) tương ứng và theo dõi tiến trình xử lý bóc tách nội dung, lập chỉ mục vector. \\
+    \hline
+    \textbf{Tiền điều kiện} & Người dùng đã đăng nhập; tệp tải lên có định dạng \texttt{.pdf} và dung lượng nằm trong giới hạn cho phép. \\
+    \hline
+    \textbf{Hậu điều kiện} & Tệp PDF được lưu trữ an toàn; bản ghi trong bảng \texttt{documents} chuyển sang trạng thái \texttt{ready} với số trang (\texttt{total\_pages}) chính xác và các vector ngữ nghĩa được lưu vào Qdrant. \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Người dùng chọn môn học (hoặc tạo môn học mới với tên, mã môn, màu sắc) và nhấn \textit{Tải lên tài liệu}.
+      \item Người dùng chọn tệp \texttt{.pdf} từ thiết bị và nhập tiêu đề tài liệu.
+      \item Hệ thống kiểm tra định dạng, dung lượng tệp và khởi tạo bản ghi \texttt{documents} với trạng thái \texttt{uploading}.
+      \item Hệ thống lần lượt chuyển qua các trạng thái \texttt{parsing} (trích xuất văn bản hoặc Vision OCR với PDF dạng ảnh), \texttt{indexing} (phân đoạn và nhúng vector vào Qdrant) và hoàn tất ở trạng thái \texttt{ready}.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{3a. Định dạng không hợp lệ hoặc vượt quá dung lượng:} Hệ thống từ chối tải lên và hiển thị thông báo lỗi cụ thể.
+      \item \textit{4a. Lỗi bóc tách/OCR hoặc lỗi lập chỉ mục:} Hệ thống cập nhật \texttt{status = failed}, lưu chi tiết vào \texttt{error\_message} và cho phép Người dùng thử lại.
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-DOC-01 -- Tải lên và Phân loại tài liệu}
+  \label{tab:uc-doc-01}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|X|}
+    \hline
+    \textbf{Mã Use Case} & \textbf{UC-DOC-02} \\
+    \hline
+    \textbf{Tên Use Case} & Tìm kiếm nội dung tài liệu \\
+    \hline
+    \textbf{Tác nhân} & Người dùng \\
+    \hline
+    \textbf{Mô tả} & Cho phép Người dùng tìm kiếm nhanh tài liệu theo tiêu đề/môn học hoặc truy vấn ngữ nghĩa (\textit{semantic search}) các đoạn nội dung nằm bên trong kho tài liệu PDF đã lập chỉ mục. \\
+    \hline
+    \textbf{Tiền điều kiện} & Người dùng đã đăng nhập và có ít nhất một tài liệu ở trạng thái \texttt{ready}. \\
+    \hline
+    \textbf{Hậu điều kiện} & Danh sách tài liệu hoặc các đoạn trích khớp ngữ nghĩa kèm số trang và điểm tương đồng được trả về chính xác. \\
+    \hline
+    \textbf{Luồng sự kiện chính} & \begin{enumerate}[leftmargin=1.4em,nosep]
+      \item Người dùng nhập từ khóa hoặc câu truy vấn vào thanh tìm kiếm trong kho tài liệu hoặc trình đọc PDF.
+      \item Hệ thống thực hiện lọc siêu dữ liệu trên PostgreSQL (theo môn học, tiêu đề) kết hợp truy vấn vector trên Qdrant (lọc theo \texttt{user\_id} và \texttt{document\_id}).
+      \item Hệ thống sắp xếp các đoạn văn bản tìm được theo độ liên quan và hiển thị kèm tên tài liệu, số trang.
+      \item Người dùng nhấp vào kết quả để mở ngay trang tài liệu tương ứng.
+    \end{enumerate} \\
+    \hline
+    \textbf{Luồng rẽ nhánh / Ngoại lệ} & \begin{itemize}[leftmargin=1.2em,nosep]
+      \item \textit{2a. Không tìm thấy kết quả phù hợp:} Hệ thống hiển thị thông báo không có đoạn trích khớp và gợi ý mở rộng từ khóa hoặc bỏ bộ lọc môn học.
+    \end{itemize} \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả Use Case UC-DOC-02 -- Tìm kiếm nội dung tài liệu}
+  \label{tab:uc-doc-02}
+\end{table}
 
 \section{Sơ đồ hoạt động}
 
@@ -110,6 +808,18 @@ Sơ đồ hoạt động mô tả quy trình tiếp nhận yêu cầu, lọc an 
   \label{fig:act-tuong-tac-ai}
 \end{figure}
 
+Luồng hoạt động tương tác AI được tổ chức theo ba làn xử lý (\textit{swimlanes}) gồm \textbf{Người dùng}, \textbf{Hệ thống AI Tutor} và \textbf{Quản trị viên}, nhằm bảo đảm cả tính sư phạm lẫn an toàn hệ thống:
+\begin{enumerate}
+  \item \textbf{Khởi tạo và kiểm tra đầu vào (\textit{Input Filter}):} Người dùng nhập nội dung câu hỏi hoặc chọn tài liệu/đoạn văn cần trao đổi trong không gian học tập. Yêu cầu lập tức đi qua lớp lọc \textit{Input Filter} của Hệ thống AI Tutor để kiểm tra tính hợp lệ và phát hiện các mẫu tấn công \textit{Prompt Injection}.
+  \item \textbf{Xử lý nhánh vi phạm bảo mật:} Nếu phát hiện dấu hiệu \textit{Prompt Injection}, hệ thống chặn yêu cầu, phát tín hiệu cảnh báo vi phạm sang làn của \textbf{Quản trị viên} (ghi nhận cờ vi phạm trong nhật ký) để Quản trị viên xem xét và thực hiện khóa tài khoản người dùng nếu cần thiết.
+  \item \textbf{Phân nhánh theo chế độ học tập (khi đầu vào hợp lệ):}
+  \begin{itemize}
+    \item \textit{Nhánh Socratic Mode:} Hệ thống kích hoạt cơ chế \textit{chặn đáp án trực tiếp} và dẫn dắt người học qua \textit{cơ chế gợi ý 3 tầng}. Sau khi hoàn thành chuỗi gợi ý, nếu người dùng muốn kiểm tra mức độ hiểu bài thì chuyển sang thực hiện \textit{Reverse Tutoring} (đảo vai giảng giải); ngược lại, phiên tương tác kết thúc.
+    \item \textit{Nhánh yêu cầu hợp lệ thông thường / tóm tắt:} Hệ thống phân loại yêu cầu thành hai hướng: (i) \textit{Yêu cầu tóm tắt} -- thực hiện tóm tắt các luận điểm cốt lõi với độ dài cô đọng ($\le 300$ từ); hoặc (ii) \textit{Hỏi đáp thông thường} -- thực hiện truy xuất ngữ cảnh (\textit{RAG}) từ kho vector tài liệu nguồn. Sau đó, hệ thống đồng thời \textit{sinh văn bản} trả lời và \textit{tạo thẻ trích dẫn} nguồn tương ứng trước khi hội tụ về bước kiểm tra đầu ra.
+  \end{itemize}
+  \item \textbf{Kiểm tra đầu ra (\textit{Output Filter}) và đối chiếu Split-View:} Phản hồi hoàn chỉnh đi qua \textit{Output Filter} để rà soát an toàn và kiểm chứng tính nhất quán. Nếu vi phạm an toàn, hệ thống chặn hiển thị và báo lỗi. Nếu đạt chuẩn, Người dùng đọc phản hồi trên giao diện \textit{Split-View}; khi nhấp vào thẻ trích dẫn (nếu không bỏ qua), hệ thống tự động cuộn trình đọc PDF đến đúng vị trí và \textit{highlight} đoạn văn bản gốc để người học kiểm chứng trực tiếp.
+\end{enumerate}
+
 \subsection{Luồng xử lý tài liệu}
 
 Sơ đồ hoạt động của quy trình tải lên, kiểm tra định dạng, phân tích và lập chỉ mục tài liệu được minh họa tại Hình~\ref{fig:act-xu-ly-tai-lieu}.
@@ -122,6 +832,19 @@ Sơ đồ hoạt động của quy trình tải lên, kiểm tra định dạng,
   \label{fig:act-xu-ly-tai-lieu}
 \end{figure}
 
+Luồng xử lý tài liệu mô tả vòng đời chuyển đổi một tệp tài liệu thô thành tri thức có thể truy xuất ngữ nghĩa, gồm hai làn xử lý là \textbf{Người dùng} và \textbf{Hệ thống xử lý}:
+\begin{enumerate}
+  \item \textbf{Chọn tệp và kiểm tra định dạng:} Người dùng chọn tệp tài liệu \texttt{.pdf} từ thiết bị để tải lên. Hệ thống tiếp nhận và kiểm tra định dạng cũng như dung lượng hợp lệ. Nếu tệp không hợp lệ, hệ thống hiển thị thông báo lỗi để Người dùng thực hiện lại thao tác.
+  \item \textbf{Chuỗi trạng thái xử lý bất đồng bộ:} Khi tệp hợp lệ, hệ thống khởi tạo bản ghi tài liệu và chuyển tuần tự qua các trạng thái:
+  \begin{itemize}
+    \item \texttt{Uploading}: Lưu tệp vật lý vào vùng lưu trữ an toàn và ghi nhận siêu dữ liệu ban đầu.
+    \item \texttt{Parsing}: Trích xuất văn bản theo từng trang; đối với các trang PDF dạng ảnh hoặc công thức phức tạp, hệ thống tự động kích hoạt quy trình nhận dạng \textit{Vision OCR}. Nếu bước bóc tách thất bại, hệ thống chuyển sang trạng thái lỗi và hiển thị thông báo để Người dùng tải lại.
+    \item \texttt{Indexing}: Phân đoạn văn bản (\textit{chunking}) kèm siêu dữ liệu số trang, tạo vector nhúng (\textit{embedding}) và lưu chỉ mục vào cơ sở dữ liệu vector Qdrant.
+    \item \texttt{Ready}: Đánh dấu tài liệu đã sẵn sàng phục vụ hỏi đáp RAG, sinh bài kiểm tra, tạo thẻ ghi nhớ và lập lộ trình.
+  \end{itemize}
+  \item \textbf{Gán tài liệu vào môn học:} Sau khi tài liệu đạt trạng thái \texttt{Ready}, Người dùng gán tài liệu vào môn học hoặc nội dung học tập cá nhân tương ứng và kết thúc quy trình.
+\end{enumerate}
+
 \subsection{Luồng khởi tạo lộ trình học}
 
 Sơ đồ hoạt động cho chức năng khởi tạo cây lộ trình, chia Study Blocks và tự động điều chỉnh nhịp độ học tập được thể hiện trong Hình~\ref{fig:act-khoi-tao-lo-trinh}.
@@ -132,6 +855,14 @@ Sơ đồ hoạt động cho chức năng khởi tạo cây lộ trình, chia St
   \caption{Sơ đồ hoạt động -- Khởi tạo lộ trình học}
   \label{fig:act-khoi-tao-lo-trinh}
 \end{figure}
+
+Luồng khởi tạo và thực thi lộ trình học tập thể hiện sự phối hợp giữa \textbf{Người dùng} và \textbf{Hệ thống AI Tutor} theo cơ chế thích ứng liên tục:
+\begin{enumerate}
+  \item \textbf{Thu thập mục tiêu và sinh cây lộ trình:} Người dùng nhập mục tiêu học tập, chọn tài liệu/môn học, ngày đích và khoảng thời gian rảnh hằng ngày. Hệ thống AI Tutor phân tích cấu trúc kiến thức để khởi tạo lộ trình dạng cây phân cấp (\textit{Roadmap Tree}), đồng thời chia nhỏ các bài học thành từng khối học tập vừa sức (\textit{Study Blocks}) kèm thời lượng ước tính.
+  \item \textbf{Kiểm tra và bắt đầu thực hiện lộ trình:} Người dùng rà soát cấu trúc lộ trình được đề xuất và lần lượt thực hiện bài học theo từng \textit{Study Block} đã được mở khóa.
+  \item \textbf{Theo dõi tiến độ và điều chỉnh thích ứng:} Sau mỗi khối học tập, hệ thống đối chiếu tốc độ hoàn thành thực tế với kế hoạch ban đầu. Nếu phát hiện \textit{chậm tiến độ}, hệ thống tự động tính toán và điều chỉnh lại phân bổ thời gian dự kiến cho các chặng còn lại; nếu \textit{đúng tiến độ}, luồng đi thẳng sang bước cập nhật kết quả.
+  \item \textbf{Mở khóa tuần tự và hoàn tất:} Hệ thống cập nhật trạng thái \textit{``Đã xong''} cho khối học hiện tại, đồng thời mở khóa giai đoạn kế tiếp. Vòng lặp tiếp tục cho đến khi toàn bộ các nút trên lộ trình đều đạt trạng thái hoàn thành.
+\end{enumerate}
 
 \subsection{Luồng đồng hồ Pomodoro}
 
@@ -145,6 +876,17 @@ Sơ đồ hoạt động của bộ đếm giờ tập trung Pomodoro và lưu t
   \label{fig:act-dong-ho-pomodoro}
 \end{figure}
 
+Luồng hoạt động của đồng hồ tập trung Pomodoro mô tả tương tác thời gian thực giữa \textbf{Người dùng} và \textbf{Hệ thống} nhằm đo lường chính xác thời lượng tự học:
+\begin{enumerate}
+  \item \textbf{Khởi động phiên tập trung:} Người dùng nhấn nút \textit{``Bắt đầu học''} trên giao diện học tập. Hệ thống khởi động bộ đếm giờ Pomodoro và hiển thị đồng hồ đếm ngược theo thời gian thực.
+  \item \textbf{Điều khiển tạm dừng và tiếp tục:} Trong suốt phiên học, Người dùng có thể chọn một trong hai hướng:
+  \begin{itemize}
+    \item Nếu nhấn nút \textit{``Tạm dừng''}, Hệ thống tạm ngừng đếm thời gian (không tính khoảng nghỉ gián đoạn vào thời lượng học thực tế). Từ trạng thái tạm dừng, Người dùng có thể nhấn \textit{``Tiếp tục''} để quay lại vòng lặp đếm giờ hoặc chọn \textit{``Kết thúc''} để dừng hẳn phiên học.
+    \item Nếu không tạm dừng và hoàn thành phiên (hoặc chủ động kết thúc), Người dùng nhấn nút \textit{``Kết thúc''}.
+  \end{itemize}
+  \item \textbf{Tổng hợp và lưu trữ thời lượng:} Khi nhận tín hiệu kết thúc, Hệ thống tính tổng thời gian tập trung thực tế của phiên học và lưu vào dữ liệu tích lũy theo môn học (\texttt{study\_sessions}), đồng thời cập nhật chuỗi ngày học liên tiếp của người dùng.
+\end{enumerate}
+
 \subsection{Luồng kiểm tra và ôn tập}
 
 Sơ đồ hoạt động mô tả quy trình sinh bài kiểm tra xen kẽ, chấm điểm, thống kê chủ đề yếu và gắn liên kết tài liệu ôn tập được minh họa ở Hình~\ref{fig:act-kiem-tra-on-tap}.
@@ -155,6 +897,17 @@ Sơ đồ hoạt động mô tả quy trình sinh bài kiểm tra xen kẽ, ch�
   \caption{Sơ đồ hoạt động -- Kiểm tra và Ôn tập}
   \label{fig:act-kiem-tra-on-tap}
 \end{figure}
+
+Luồng hoạt động kiểm tra và ôn tập khép kín quy trình đánh giá năng lực và củng cố lỗ hổng kiến thức giữa \textbf{Người dùng} và \textbf{Hệ thống AI Tutor}:
+\begin{enumerate}
+  \item \textbf{Sinh đề kiểm tra xen kẽ:} Người dùng gửi yêu cầu làm bài kiểm tra. Hệ thống AI Tutor thực hiện \textit{kết hợp nội dung mới và cũ} (chiến lược thực hành xen kẽ -- \textit{interleaved practice}) để tự động sinh bộ câu hỏi trắc nghiệm phân tầng theo thang Bloom.
+  \item \textbf{Làm bài và chấm điểm:} Người dùng thực hiện trả lời các câu hỏi và nộp bài. Hệ thống chấm điểm tự động và phân tích kết quả từng câu.
+  \item \textbf{Rẽ nhánh theo kết quả bài làm:}
+  \begin{itemize}
+    \item \textit{Không có câu trả lời sai:} Hệ thống cập nhật trạng thái \textit{``Đã xong''} cho chặng học tương ứng, mở khóa giai đoạn kế tiếp trên lộ trình và kết thúc quy trình.
+    \item \textit{Có câu trả lời sai:} Hệ thống thống kê danh sách các chủ đề kiến thức bị hổng và gắn liên kết (\textit{link}) trỏ trực tiếp về trang tài liệu nguồn tương ứng. Người dùng xem lại các kiến thức bị hổng đó; nếu \textit{muốn kiểm tra lại}, luồng quay vòng về bước yêu cầu làm bài kiểm tra mới để xác nhận đã khắc phục lỗ hổng; ngược lại quy trình kết thúc.
+  \end{itemize}
+\end{enumerate}
 
 \section{Thiết kế cơ sở dữ liệu}
 \subsection{Mô hình tổng quan}
@@ -167,3 +920,496 @@ Mô hình thực thể liên kết (ERD) tổng quan của hệ thống gồm 15
   \caption{Sơ đồ thực thể liên kết tổng quan của hệ thống}
   \label{fig:erd-tong-quan}
 \end{figure}
+
+Mô hình dữ liệu quan hệ trên PostgreSQL được chuẩn hóa đến dạng chuẩn thứ ba (3NF) nhằm loại bỏ dư thừa dữ liệu và đảm bảo tính toàn vẹn tham chiếu xuyên suốt 15 bảng nghiệp vụ. Kiến trúc dữ liệu được tổ chức thành 5 nhóm thực thể liên kết chặt chẽ:
+\begin{itemize}
+  \item \textbf{Nhóm định danh và giám sát tài nguyên:} Gồm bảng \texttt{users} và \texttt{token\_usage\_logs}, quản lý thông tin tài khoản, phân quyền, chuỗi ngày học (\textit{streak}), hạn mức token và nhật ký chi phí/bảo mật AI.
+  \item \textbf{Nhóm học liệu và không gian hội thoại AI:} Gồm \texttt{subjects}, \texttt{documents}, \texttt{chat\_sessions} và \texttt{chat\_messages}, tổ chức giáo trình PDF theo môn học và lưu trữ lịch sử tương tác Socratic/Reverse Tutoring kèm trích dẫn JSONB.
+  \item \textbf{Nhóm ghi nhớ ngắt quãng:} Gồm \texttt{flashcard\_decks} và \texttt{flashcards}, lưu trữ bộ thẻ ghi nhớ và các tham số thuật toán SM-2 (\textit{easiness\_factor}, \textit{interval\_days}, \textit{due\_date}).
+  \item \textbf{Nhóm lộ trình và phiên tập trung:} Gồm \texttt{roadmaps}, \texttt{roadmap\_nodes} và \texttt{study\_sessions}, hỗ trợ cấu trúc lộ trình tự tham chiếu dạng cây, lộ trình nhánh bù đắp lỗ hổng và nhật ký Pomodoro.
+  \item \textbf{Nhóm kiểm tra và đánh giá:} Gồm \texttt{quizzes}, \texttt{quiz\_questions}, \texttt{quiz\_attempts} và \texttt{quiz\_attempt\_answers}, phục vụ sinh đề xen kẽ theo thang Bloom, chấm điểm tự động và truy vết lỗ hổng kiến thức về trang tài liệu nguồn.
+\end{itemize}
+
+\subsection{Đặc tả chi tiết các bảng dữ liệu}
+
+Chi tiết cấu trúc từng bảng bao gồm tên trường, kiểu dữ liệu, ràng buộc khóa (PK: Khóa chính, FK: Khóa ngoại, UK: Duy nhất) và mô tả nghiệp vụ được trình bày từ Bảng~\ref{tab:db-users} đến Bảng~\ref{tab:db-quiz-attempt-answers}.
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{|p{3.8cm}|p{2.6cm}|p{1.6cm}|X|}
+    \hline
+    \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \texttt{id} & \texttt{UUID} & PK & Định danh duy nhất của người dùng \\
+    \hline
+    \texttt{email} & \texttt{VARCHAR(255)} & UK & Địa chỉ email đăng nhập, duy nhất toàn hệ thống \\
+    \hline
+    \texttt{hashed\_password} & \texttt{VARCHAR(255)} & NOT NULL & Mật khẩu đã được băm an toàn \\
+    \hline
+    \texttt{full\_name} & \texttt{VARCHAR(100)} & NOT NULL & Họ và tên hiển thị của người dùng \\
+    \hline
+    \texttt{avatar\_url} & \texttt{TEXT} & NULL & Đường dẫn ảnh đại diện \\
+    \hline
+    \texttt{role} & \texttt{VARCHAR(20)} & NOT NULL & Vai trò trong hệ thống (\texttt{user} hoặc \texttt{admin}) \\
+    \hline
+    \texttt{is\_active} & \texttt{BOOLEAN} & NOT NULL & Trạng thái kích hoạt tài khoản (khóa nếu \texttt{false}) \\
+    \hline
+    \texttt{daily\_token\_limit} & \texttt{INT} & NOT NULL & Hạn mức token AI tối đa được phép dùng mỗi ngày \\
+    \hline
+    \texttt{used\_token\_today} & \texttt{INT} & NOT NULL & Tổng số token AI đã tiêu thụ trong ngày hiện tại \\
+    \hline
+    \texttt{current\_streak} & \texttt{INT} & NOT NULL & Số ngày học liên tiếp hiện tại \\
+    \hline
+    \texttt{longest\_streak} & \texttt{INT} & NOT NULL & Kỷ lục số ngày học liên tiếp dài nhất \\
+    \hline
+    \texttt{total\_checkin\_days} & \texttt{INT} & NOT NULL & Tổng số ngày có hoạt động học tập hợp lệ \\
+    \hline
+    \texttt{last\_checkin\_date} & \texttt{DATE} & NULL & Ngày gần nhất người dùng ghi nhận phiên học \\
+    \hline
+    \texttt{equipped\_milestone} & \texttt{INT} & NULL & Mốc danh hiệu/huy hiệu đang trang bị \\
+    \hline
+    \texttt{created\_at} & \texttt{TIMESTAMPTZ} & NOT NULL & Thời điểm khởi tạo tài khoản \\
+    \hline
+    \texttt{updated\_at} & \texttt{TIMESTAMPTZ} & NOT NULL & Thời điểm cập nhật thông tin gần nhất \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả bảng \texttt{users}}
+  \label{tab:db-users}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{|p{4.3cm}|p{2.6cm}|p{1.6cm}|X|}
+    \hline
+    \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \texttt{id} & \texttt{UUID} & PK & Định danh bản ghi nhật ký sử dụng token \\
+    \hline
+    \texttt{user\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{users.id} \\
+    \hline
+    \texttt{action\_type} & \texttt{VARCHAR(50)} & NOT NULL & Loại tác vụ AI (\texttt{chat}, \texttt{quiz}, \texttt{flashcard}, \texttt{roadmap}, \texttt{ocr}) \\
+    \hline
+    \texttt{input\_tokens} & \texttt{INT} & NOT NULL & Số lượng token đầu vào gửi tới mô hình AI \\
+    \hline
+    \texttt{output\_tokens} & \texttt{INT} & NOT NULL & Số lượng token đầu ra do mô hình AI sinh ra \\
+    \hline
+    \texttt{total\_tokens} & \texttt{INT} & NOT NULL & Tổng số token tiêu thụ của yêu cầu \\
+    \hline
+    \texttt{estimated\_cost\_usd} & \texttt{NUMERIC(8,6)} & NOT NULL & Chi phí ước tính quy đổi theo đơn vị USD \\
+    \hline
+    \texttt{is\_prompt\_injection\_flagged} & \texttt{BOOLEAN} & NOT NULL & Cờ đánh dấu phát hiện hành vi \textit{Prompt Injection} \\
+    \hline
+    \texttt{created\_at} & \texttt{TIMESTAMPTZ} & NOT NULL & Thời điểm phát sinh giao dịch AI \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả bảng \texttt{token\_usage\_logs}}
+  \label{tab:db-token-usage-logs}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|p{2.6cm}|p{1.6cm}|X|}
+    \hline
+    \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \texttt{id} & \texttt{UUID} & PK & Định danh duy nhất của môn học \\
+    \hline
+    \texttt{user\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{users.id} (người sở hữu môn học) \\
+    \hline
+    \texttt{name} & \texttt{VARCHAR(150)} & NOT NULL & Tên môn học \\
+    \hline
+    \texttt{code} & \texttt{VARCHAR(50)} & NULL & Mã học phần hoặc ký hiệu môn học \\
+    \hline
+    \texttt{description} & \texttt{TEXT} & NULL & Mô tả tổng quan nội dung môn học \\
+    \hline
+    \texttt{color\_hex} & \texttt{VARCHAR(10)} & NULL & Mã màu hiển thị phân biệt trên giao diện \\
+    \hline
+    \texttt{created\_at} & \texttt{TIMESTAMPTZ} & NOT NULL & Thời điểm tạo môn học \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả bảng \texttt{subjects}}
+  \label{tab:db-subjects}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|p{2.6cm}|p{1.6cm}|X|}
+    \hline
+    \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \texttt{id} & \texttt{UUID} & PK & Định danh duy nhất của tài liệu \\
+    \hline
+    \texttt{user\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{users.id} (người tải lên) \\
+    \hline
+    \texttt{subject\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{subjects.id} (môn học chứa tài liệu) \\
+    \hline
+    \texttt{title} & \texttt{VARCHAR(255)} & NOT NULL & Tiêu đề tài liệu học tập \\
+    \hline
+    \texttt{file\_path} & \texttt{VARCHAR(500)} & NOT NULL & Đường dẫn lưu trữ tệp vật lý trên máy chủ \\
+    \hline
+    \texttt{file\_type} & \texttt{VARCHAR(10)} & NOT NULL & Định dạng tệp tài liệu (\texttt{pdf}) \\
+    \hline
+    \texttt{file\_size\_kb} & \texttt{INT} & NOT NULL & Dung lượng tệp tính theo KB \\
+    \hline
+    \texttt{total\_pages} & \texttt{INT} & NULL & Tổng số trang của tài liệu PDF \\
+    \hline
+    \texttt{is\_public} & \texttt{BOOLEAN} & NOT NULL & Trạng thái chia sẻ công khai hoặc riêng tư \\
+    \hline
+    \texttt{status} & \texttt{VARCHAR(30)} & NOT NULL & Trạng thái xử lý (\texttt{uploading}, \texttt{parsing}, \texttt{indexing}, \texttt{ready}, \texttt{failed}) \\
+    \hline
+    \texttt{error\_message} & \texttt{TEXT} & NULL & Thông báo lỗi chi tiết nếu quá trình xử lý thất bại \\
+    \hline
+    \texttt{created\_at} & \texttt{TIMESTAMPTZ} & NOT NULL & Thời điểm tải lên tài liệu \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả bảng \texttt{documents}}
+  \label{tab:db-documents}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|p{2.6cm}|p{1.6cm}|X|}
+    \hline
+    \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \texttt{id} & \texttt{UUID} & PK & Định danh phiên hội thoại AI \\
+    \hline
+    \texttt{user\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{users.id} \\
+    \hline
+    \texttt{document\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{documents.id} (tài liệu đang học) \\
+    \hline
+    \texttt{title} & \texttt{VARCHAR(255)} & NOT NULL & Tiêu đề tóm tắt của phiên hội thoại \\
+    \hline
+    \texttt{created\_at} & \texttt{TIMESTAMPTZ} & NOT NULL & Thời điểm khởi tạo phiên hội thoại \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả bảng \texttt{chat\_sessions}}
+  \label{tab:db-chat-sessions}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|p{2.6cm}|p{1.6cm}|X|}
+    \hline
+    \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \texttt{id} & \texttt{UUID} & PK & Định danh từng thông điệp trong phiên chat \\
+    \hline
+    \texttt{session\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{chat\_sessions.id} \\
+    \hline
+    \texttt{sender} & \texttt{VARCHAR(20)} & NOT NULL & Bên gửi (\texttt{user} hoặc \texttt{assistant}) \\
+    \hline
+    \texttt{content} & \texttt{TEXT} & NOT NULL & Nội dung văn bản của câu hỏi hoặc phản hồi AI \\
+    \hline
+    \texttt{mode} & \texttt{VARCHAR(50)} & NULL & Chế độ tương tác (\texttt{socratic}, \texttt{reverse\_tutoring}, \texttt{summary}, \texttt{qa}) \\
+    \hline
+    \texttt{mode\_metadata} & \texttt{JSONB} & NULL & Siêu dữ liệu riêng theo chế độ (điểm rubric, trạng thái đảo vai) \\
+    \hline
+    \texttt{socratic\_tier} & \texttt{INT} & NULL & Cấp độ gợi mở Socratic hiện tại (tầng 1, 2 hoặc 3) \\
+    \hline
+    \texttt{citations} & \texttt{JSONB} & NULL & Danh sách trích dẫn nguồn (số trang, đoạn trích) dạng JSON \\
+    \hline
+    \texttt{token\_count} & \texttt{INT} & NULL & Số token tiêu thụ của thông điệp \\
+    \hline
+    \texttt{created\_at} & \texttt{TIMESTAMPTZ} & NOT NULL & Thời điểm gửi thông điệp \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả bảng \texttt{chat\_messages}}
+  \label{tab:db-chat-messages}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|p{2.6cm}|p{1.6cm}|X|}
+    \hline
+    \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \texttt{id} & \texttt{UUID} & PK & Định danh bộ thẻ ghi nhớ \\
+    \hline
+    \texttt{user\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{users.id} \\
+    \hline
+    \texttt{subject\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{subjects.id} \\
+    \hline
+    \texttt{document\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{documents.id} (tài liệu nguồn trích xuất) \\
+    \hline
+    \texttt{title} & \texttt{VARCHAR(150)} & NOT NULL & Tên bộ thẻ Flashcard \\
+    \hline
+    \texttt{description} & \texttt{TEXT} & NULL & Mô tả nội dung bộ thẻ \\
+    \hline
+    \texttt{created\_at} & \texttt{TIMESTAMPTZ} & NOT NULL & Thời điểm tạo bộ thẻ \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả bảng \texttt{flashcard\_decks}}
+  \label{tab:db-flashcard-decks}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{|p{3.8cm}|p{2.6cm}|p{1.6cm}|X|}
+    \hline
+    \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \texttt{id} & \texttt{UUID} & PK & Định danh thẻ ghi nhớ \\
+    \hline
+    \texttt{deck\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{flashcard\_decks.id} \\
+    \hline
+    \texttt{user\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{users.id} \\
+    \hline
+    \texttt{front\_text} & \texttt{TEXT} & NOT NULL & Nội dung mặt trước (câu hỏi / khái niệm) \\
+    \hline
+    \texttt{back\_text} & \texttt{TEXT} & NOT NULL & Nội dung mặt sau (đáp án / giải thích) \\
+    \hline
+    \texttt{page\_number} & \texttt{INT} & NULL & Số trang trong tài liệu nguồn liên quan đến thẻ \\
+    \hline
+    \texttt{repetition\_number} & \texttt{INT} & NOT NULL & Số lần lặp lại thành công liên tiếp (thuật toán SM-2) \\
+    \hline
+    \texttt{easiness\_factor} & \texttt{FLOAT} & NOT NULL & Hệ số dễ nhớ (\textit{EF}, mặc định 2.5 trong SM-2) \\
+    \hline
+    \texttt{interval\_days} & \texttt{INT} & NOT NULL & Khoảng cách số ngày đến lần ôn tiếp theo \\
+    \hline
+    \texttt{due\_date} & \texttt{DATE} & NOT NULL & Ngày đến hạn ôn tập tiếp theo \\
+    \hline
+    \texttt{created\_at} & \texttt{TIMESTAMPTZ} & NOT NULL & Thời điểm tạo thẻ \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả bảng \texttt{flashcards}}
+  \label{tab:db-flashcards}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{|p{4.2cm}|p{2.6cm}|p{1.6cm}|X|}
+    \hline
+    \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \texttt{id} & \texttt{UUID} & PK & Định danh lộ trình học tập \\
+    \hline
+    \texttt{user\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{users.id} \\
+    \hline
+    \texttt{subject\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{subjects.id} \\
+    \hline
+    \texttt{parent\_roadmap\_id} & \texttt{UUID} & FK & Tự tham chiếu \texttt{roadmaps.id} cho lộ trình bù đắp kiến thức \\
+    \hline
+    \texttt{title} & \texttt{VARCHAR(255)} & NOT NULL & Tên lộ trình học tập \\
+    \hline
+    \texttt{target\_date} & \texttt{DATE} & NULL & Ngày mục tiêu hoàn thành hoặc ngày thi \\
+    \hline
+    \texttt{available\_hours\_per\_day} & \texttt{FLOAT} & NOT NULL & Quỹ thời gian rảnh mỗi ngày (giờ) \\
+    \hline
+    \texttt{progress\_percentage} & \texttt{FLOAT} & NOT NULL & Tỷ lệ phần trăm hoàn thành lộ trình \\
+    \hline
+    \texttt{status} & \texttt{VARCHAR(20)} & NOT NULL & Trạng thái lộ trình (\texttt{active}, \texttt{completed}, \texttt{archived}) \\
+    \hline
+    \texttt{exam\_status} & \texttt{VARCHAR(20)} & NULL & Trạng thái kỳ thi tổng kết cuối lộ trình \\
+    \hline
+    \texttt{latest\_exam\_score} & \texttt{FLOAT} & NULL & Điểm số bài thi tổng kết gần nhất \\
+    \hline
+    \texttt{iteration} & \texttt{INT} & NOT NULL & Thứ tự vòng lặp học bù / điều chỉnh lộ trình \\
+    \hline
+    \texttt{weak\_topics} & \texttt{JSONB} & NULL & Danh sách chủ đề yếu được tổng hợp từ bài kiểm tra \\
+    \hline
+    \texttt{created\_at} & \texttt{TIMESTAMPTZ} & NOT NULL & Thời điểm khởi tạo lộ trình \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả bảng \texttt{roadmaps}}
+  \label{tab:db-roadmaps}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{|p{3.8cm}|p{2.6cm}|p{1.6cm}|X|}
+    \hline
+    \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \texttt{id} & \texttt{UUID} & PK & Định danh nút bài học (\textit{Study Block}) \\
+    \hline
+    \texttt{roadmap\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{roadmaps.id} \\
+    \hline
+    \texttt{parent\_node\_id} & \texttt{UUID} & FK & Tự tham chiếu \texttt{roadmap\_nodes.id} tạo cấu trúc cây \\
+    \hline
+    \texttt{document\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{documents.id} \\
+    \hline
+    \texttt{title} & \texttt{VARCHAR(255)} & NOT NULL & Tên chủ đề hoặc khối bài học \\
+    \hline
+    \texttt{description} & \texttt{TEXT} & NULL & Mô tả mục tiêu và nội dung cần đạt của nút \\
+    \hline
+    \texttt{order\_index} & \texttt{INT} & NOT NULL & Thứ tự sắp xếp tuần tự trong cùng cấp cây \\
+    \hline
+    \texttt{target\_page\_start} & \texttt{INT} & NULL & Trang bắt đầu trong tài liệu PDF \\
+    \hline
+    \texttt{target\_page\_end} & \texttt{INT} & NULL & Trang kết thúc trong tài liệu PDF \\
+    \hline
+    \texttt{estimated\_minutes} & \texttt{INT} & NOT NULL & Thời lượng học dự kiến (phút) \\
+    \hline
+    \texttt{is\_unlocked} & \texttt{BOOLEAN} & NOT NULL & Trạng thái đã mở khóa để học \\
+    \hline
+    \texttt{is\_completed} & \texttt{BOOLEAN} & NOT NULL & Trạng thái đã hoàn thành \\
+    \hline
+    \texttt{completed\_at} & \texttt{TIMESTAMPTZ} & NULL & Thời điểm đánh dấu hoàn thành nút bài học \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả bảng \texttt{roadmap\_nodes}}
+  \label{tab:db-roadmap-nodes}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{|p{3.8cm}|p{2.6cm}|p{1.6cm}|X|}
+    \hline
+    \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \texttt{id} & \texttt{UUID} & PK & Định danh phiên học tập Pomodoro \\
+    \hline
+    \texttt{user\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{users.id} \\
+    \hline
+    \texttt{subject\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{subjects.id} \\
+    \hline
+    \texttt{document\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{documents.id} (nếu học trên tài liệu) \\
+    \hline
+    \texttt{roadmap\_node\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{roadmap\_nodes.id} (nếu gắn nút lộ trình) \\
+    \hline
+    \texttt{duration\_minutes} & \texttt{INT} & NOT NULL & Tổng thời gian tập trung thực tế (phút) \\
+    \hline
+    \texttt{session\_type} & \texttt{VARCHAR(20)} & NOT NULL & Loại phiên (\texttt{pomodoro}, \texttt{free\_study}) \\
+    \hline
+    \texttt{completed\_at} & \texttt{TIMESTAMPTZ} & NOT NULL & Thời điểm kết thúc và lưu phiên học \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả bảng \texttt{study\_sessions}}
+  \label{tab:db-study-sessions}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{|p{3.8cm}|p{2.6cm}|p{1.6cm}|X|}
+    \hline
+    \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \texttt{id} & \texttt{UUID} & PK & Định danh bài kiểm tra \\
+    \hline
+    \texttt{user\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{users.id} \\
+    \hline
+    \texttt{document\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{documents.id} \\
+    \hline
+    \texttt{subject\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{subjects.id} \\
+    \hline
+    \texttt{roadmap\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{roadmaps.id} (nếu là bài thi tổng kết) \\
+    \hline
+    \texttt{title} & \texttt{VARCHAR(255)} & NOT NULL & Tiêu đề bài kiểm tra \\
+    \hline
+    \texttt{is\_interleaved} & \texttt{BOOLEAN} & NOT NULL & Đánh dấu bài kiểm tra có áp dụng trộn kiến thức cũ/mới \\
+    \hline
+    \texttt{total\_questions} & \texttt{INT} & NOT NULL & Tổng số câu hỏi trong đề \\
+    \hline
+    \texttt{time\_limit\_minutes} & \texttt{INT} & NOT NULL & Thời gian làm bài giới hạn (phút) \\
+    \hline
+    \texttt{created\_at} & \texttt{TIMESTAMPTZ} & NOT NULL & Thời điểm tạo bài kiểm tra \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả bảng \texttt{quizzes}}
+  \label{tab:db-quizzes}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{|p{4.1cm}|p{2.6cm}|p{1.6cm}|X|}
+    \hline
+    \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \texttt{id} & \texttt{UUID} & PK & Định danh câu hỏi trắc nghiệm \\
+    \hline
+    \texttt{quiz\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{quizzes.id} \\
+    \hline
+    \texttt{question\_text} & \texttt{TEXT} & NOT NULL & Nội dung câu hỏi \\
+    \hline
+    \texttt{bloom\_level} & \texttt{VARCHAR(30)} & NOT NULL & Mức độ nhận thức theo thang Bloom (\textit{Remember}, \textit{Understand}, \textit{Apply}, \textit{Analyze}) \\
+    \hline
+    \texttt{options} & \texttt{JSONB} & NOT NULL & Danh sách các phương án lựa chọn (A, B, C, D) \\
+    \hline
+    \texttt{correct\_option} & \texttt{VARCHAR(20)} & NOT NULL & Đáp án đúng của câu hỏi \\
+    \hline
+    \texttt{explanation} & \texttt{TEXT} & NULL & Giải thích chi tiết lý do đáp án đúng \\
+    \hline
+    \texttt{target\_page} & \texttt{INT} & NULL & Số trang chứa kiến thức gốc để gắn link ôn tập \\
+    \hline
+    \texttt{topic\_tag} & \texttt{VARCHAR(100)} & NULL & Nhãn chủ đề dùng để thống kê lỗ hổng kiến thức \\
+    \hline
+    \texttt{source\_document\_id} & \texttt{UUID} & NULL & Định danh tài liệu gốc sinh câu hỏi \\
+    \hline
+    \texttt{source\_document\_title} & \texttt{VARCHAR(255)} & NULL & Tên tài liệu gốc sinh câu hỏi \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả bảng \texttt{quiz\_questions}}
+  \label{tab:db-quiz-questions}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|p{2.6cm}|p{1.6cm}|X|}
+    \hline
+    \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \texttt{id} & \texttt{UUID} & PK & Định danh lượt làm bài kiểm tra \\
+    \hline
+    \texttt{quiz\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{quizzes.id} \\
+    \hline
+    \texttt{user\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{users.id} \\
+    \hline
+    \texttt{score} & \texttt{FLOAT} & NOT NULL & Điểm số đạt được của lượt làm bài \\
+    \hline
+    \texttt{total\_correct} & \texttt{INT} & NOT NULL & Tổng số câu trả lời đúng \\
+    \hline
+    \texttt{total\_incorrect} & \texttt{INT} & NOT NULL & Tổng số câu trả lời sai \\
+    \hline
+    \texttt{started\_at} & \texttt{TIMESTAMPTZ} & NOT NULL & Thời điểm bắt đầu làm bài \\
+    \hline
+    \texttt{completed\_at} & \texttt{TIMESTAMPTZ} & NULL & Thời điểm nộp bài và hoàn tất chấm điểm \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả bảng \texttt{quiz\_attempts}}
+  \label{tab:db-quiz-attempts}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{|p{3.6cm}|p{2.6cm}|p{1.6cm}|X|}
+    \hline
+    \textbf{Tên trường} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+    \hline
+    \texttt{id} & \texttt{UUID} & PK & Định danh chi tiết câu trả lời của người dùng \\
+    \hline
+    \texttt{attempt\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{quiz\_attempts.id} \\
+    \hline
+    \texttt{question\_id} & \texttt{UUID} & FK & Tham chiếu đến \texttt{quiz\_questions.id} \\
+    \hline
+    \texttt{selected\_option} & \texttt{VARCHAR(20)} & NULL & Phương án người dùng đã chọn \\
+    \hline
+    \texttt{is\_correct} & \texttt{BOOLEAN} & NOT NULL & Kết quả đúng/sai của câu trả lời \\
+    \hline
+  \end{tabularx}
+  \caption{Đặc tả bảng \texttt{quiz\_attempt\_answers}}
+  \label{tab:db-quiz-attempt-answers}
+\end{table}
+
+\subsection{Thiết kế lưu trữ vector và bộ nhớ đệm}
+
+Bên cạnh 15 bảng dữ liệu quan hệ trên PostgreSQL, kiến trúc lưu trữ của hệ thống còn kết hợp hai thành phần chuyên dụng nhằm đáp ứng bài toán truy xuất ngữ nghĩa RAG và kiểm soát hiệu năng thời gian thực:
+\begin{itemize}
+  \item \textbf{Cơ sở dữ liệu vector Qdrant:} Lưu trữ các vector nhúng (\textit{embeddings}) của từng đoạn văn bản (\textit{text chunks}) được bóc tách từ tài liệu PDF. Mỗi điểm dữ liệu (\textit{point}) trong Qdrant đi kèm phần tải trọng siêu dữ liệu (\textit{payload}) gồm \texttt{user\_id}, \texttt{document\_id}, \texttt{subject\_id}, \texttt{page\_number} và nội dung đoạn gốc, cho phép lọc phân vùng tuyệt đối theo quyền sở hữu của từng người dùng và trả về trích dẫn chính xác đến số trang.
+  \item \textbf{Bộ nhớ đệm Redis:} Phục vụ lưu trữ bộ đếm trượt cho cơ chế \textit{Rate Limiting} theo từng tài khoản/địa chỉ IP, theo dõi trạng thái xử lý tài liệu bất đồng bộ và giảm độ trễ truy vấn các phiên làm việc ngắn hạn.
+\end{itemize}
