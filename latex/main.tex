@@ -14,8 +14,8 @@
 \setmonofont{Latin Modern Mono}
 \usepackage[vietnamese]{babel}
 
-% --- Khổ giấy & Căn lề (lề trái 3.5cm tiện đóng gáy khi in) ---
-\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3.5cm,right=2.0cm]{geometry}
+% --- Khổ giấy & Căn lề (lề trái 3cm tiện đóng gáy khi in) ---
+\usepackage[a4paper,top=2cm,bottom=2cm,left=3cm,right=2.0cm]{geometry}
 \linespread{1.25}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
@@ -32,6 +32,7 @@
 \usepackage{enumitem}
 \usepackage{tikz}
 \usepackage{fancyhdr}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 
 % --- Danh sách gạch đầu dòng (-) ---
@@ -148,13 +149,13 @@
 \newcommand{\DrawCoverBorder}{%
   \begin{tikzpicture}[remember picture, overlay]
     \draw[line width=0.8pt]
-      ([xshift=2.6cm,yshift=-1.8cm]current page.north west)
+      ([xshift=2.2cm,yshift=-1.4cm]current page.north west)
       rectangle
-      ([xshift=-1.5cm,yshift=1.8cm]current page.south east);
+      ([xshift=-1.4cm,yshift=1.4cm]current page.south east);
     \draw[line width=1.6pt]
-      ([xshift=2.75cm,yshift=-1.95cm]current page.north west)
+      ([xshift=2.35cm,yshift=-1.55cm]current page.north west)
       rectangle
-      ([xshift=-1.65cm,yshift=1.95cm]current page.south east);
+      ([xshift=-1.55cm,yshift=1.55cm]current page.south east);
   \end{tikzpicture}%
 }
 
@@ -268,9 +269,6 @@
 \clearpage
 
 \input{chapters/00a-tu-viet-tat}
-\clearpage
-
-\input{chapters/00b-loi-cam-on}
 \clearpage
 
 % ==============================================================================
