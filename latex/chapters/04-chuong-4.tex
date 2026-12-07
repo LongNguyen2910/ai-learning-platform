@@ -1,10 +1,378 @@
 \chapter{PHÁT TRIỂN ỨNG DỤNG}
 
 \section{Môi trường, cấu trúc mã nguồn và triển khai}
-% Nội dung...
+
+\subsection{Môi trường phát triển và hạ tầng triển khai}
+
+Phân hệ Backend và AI Engine được phát triển bằng ngôn ngữ Python~3.12 và quản lý môi trường ảo thông qua công cụ \texttt{uv}, bảo đảm toàn bộ thành viên cài đặt đồng bộ cùng một tập phiên bản thư viện từ tệp khóa. Các dịch vụ hạ tầng gồm cơ sở dữ liệu quan hệ PostgreSQL~15, cơ sở dữ liệu vector Qdrant~v1.19 và bộ nhớ đệm Redis~7 đều được đóng gói qua Docker Compose kèm cơ chế \texttt{healthcheck} để tự kiểm tra trạng thái sẵn sàng khi khởi động. Các thư viện cốt lõi phía máy chủ gồm FastAPI cho giao diện lập trình bất đồng bộ, SQLAlchemy~2.0 Async kết hợp Alembic cho ánh xạ quan hệ và di trú lược đồ, PyMuPDF để đọc và kết xuất tài liệu PDF, LlamaIndex với Qdrant Client cho truy vấn vector, cùng Google GenAI SDK cho các tác vụ nhận dạng thị giác đa phương thức, sinh hội thoại và xuất dữ liệu JSON có cấu trúc.
+
+Phân hệ Frontend được phát triển trên nền tảng Next.js~16 (App Router), React~19 và TypeScript, sử dụng Tailwind CSS~v4 kết hợp bộ thành phần giao diện \texttt{shadcn/ui}, trình đọc tài liệu React-PDF (PDF.js) và bộ kết xuất công thức toán học KaTeX.
+
+Quy trình triển khai và khởi chạy hệ thống ở môi trường phát triển cục bộ gồm bốn bước tuần tự:
+\begin{enumerate}
+  \item \textbf{Khởi động hạ tầng dữ liệu:} Thực thi lệnh \texttt{docker compose -f docker/docker-compose.yml up -d} để khởi chạy đồng thời PostgreSQL~15, Qdrant~v1.19 và Redis~7.
+  \item \textbf{Cấu hình biến môi trường:} Khai báo khóa API dịch vụ AI, chuỗi kết nối cơ sở dữ liệu, khóa bí mật JWT và các tham số giới hạn vào tệp \texttt{.env} dựa trên mẫu \texttt{.env.example}.
+  \item \textbf{Khởi tạo lược đồ CSDL và khởi chạy Backend:} Di chuyển vào thư mục \texttt{apps/api}, chạy \texttt{uv run alembic upgrade head} để áp dụng các tệp di trú lên PostgreSQL~15, sau đó khởi động máy chủ FastAPI tại cổng 8000 bằng \texttt{uvicorn}.
+  \item \textbf{Cài đặt phụ thuộc và khởi chạy Frontend:} Thực thi cài đặt gói với \texttt{pnpm install} và khởi chạy máy chủ giao diện Next.js tại cổng 3000 bằng lệnh \texttt{pnpm --filter web dev}.
+\end{enumerate}
+
+\subsection{Cấu trúc mã nguồn dự án}
+
+Mã nguồn của hệ thống được tổ chức theo mô hình \textit{monorepo}, tách biệt rõ ràng giữa phân hệ máy chủ API, phân hệ giao diện web và cấu hình hạ tầng container. Cấu trúc thư mục tổng thể của dự án được trình bày như sau:
+
+\begin{verbatim}
+ai-learning-platform/
+|-- apps/
+|   |-- api/
+|   |   |-- alembic/
+|   |   |   \-- versions/           # Cac tep migration luoc do PostgreSQL 15
+|   |   |-- app/
+|   |   |   |-- ai_engine/
+|   |   |   |   \-- evaluation/     # Khung danh gia RAG & benchmark trich dan trang
+|   |   |   |-- core/
+|   |   |   |   |-- guardrails/     # Pipeline phong thu AI Safety 5 buoc
+|   |   |   |   |-- config.py
+|   |   |   |   |-- database.py     # Ket noi PostgreSQL bat dong bo (asyncpg)
+|   |   |   |   \-- models_registry.py
+|   |   |   |-- modules/
+|   |   |   |   |-- admin/          # Cong quan tri vien & giam sat tai khoan
+|   |   |   |   |-- analytics/      # Theo doi tieu thu token & kiem toan
+|   |   |   |   |-- auth/           # Xac thuc JWT, bcrypt & phan quyen
+|   |   |   |   |-- chat/           # Truy van RAG, Socratic 3 tang & Dao vai
+|   |   |   |   |-- documents/      # Hybrid router, Vision OCR, FSM & Qdrant
+|   |   |   |   |-- flashcards/     # Thao tac the nho & thuat toan SM-2
+|   |   |   |   |-- quizzes/        # Sinh de Bloom, tron de 70/30 & lo hong
+|   |   |   |   |-- roadmaps/       # Lo trinh Study Blocks & Remediation
+|   |   |   |   \-- study_sessions/ # Nhat ky phien hoc tap trung Pomodoro
+|   |   |   \-- main.py
+|   |   \-- tests/                  # Bo kiem thu tu dong Pytest (Backend & AI)
+|   \-- web/
+|       \-- src/
+|           |-- app/
+|           |   |-- (auth)/         # Trang dang nhap, dang ky
+|           |   \-- (dashboard)/    # Workspace, lo trinh, quiz, flashcard, admin
+|           |-- components/         # Cac thanh phan UI & Split-View Workspace
+|           |-- lib/                # Client API (REST & SSE), stores & tien ich
+|           \-- types/              # Dinh nghia kieu TypeScript dung chung
+|-- docker/
+|   \-- docker-compose.yml          # PostgreSQL 15, Qdrant v1.19, Redis 7
+\-- docs/                           # Tai lieu thiet ke kien truc & thuat toan
+\end{verbatim}
+
+\subsection{Triển khai cơ sở dữ liệu và phân hệ Study Engine}
+
+Để đáp ứng đồng thời nhiều luồng truy vấn bất đồng bộ từ FastAPI mà không gây nghẽn cổ chai kết nối, tầng truy cập cơ sở dữ liệu tại \texttt{apps/api/app/core/database.py} khởi tạo bộ máy \texttt{create\_async\_engine} với trình điều khiển \texttt{asyncpg}, kích thước hồ kết nối \texttt{pool\_size = 10}, ngưỡng mở rộng \texttt{max\_overflow = 20} và cơ chế kiểm tra sống \texttt{pool\_pre\_ping = True}. Phiên làm việc \texttt{AsyncSessionLocal} được cấu hình \texttt{expire\_on\_commit = False} nhằm tránh phát sinh truy vấn ngầm sau khi xác nhận giao dịch, đồng thời cung cấp dependency \texttt{get\_db()} quản lý vòng đời phiên theo từng yêu cầu HTTP.
+
+Toàn bộ 15 mô hình thực thể ORM được đăng ký tập trung tại \texttt{apps/api/app/core/models\_registry.py} để công cụ Alembic tự động nhận diện đầy đủ siêu dữ liệu. Quá trình tiến hóa lược đồ được quản lý chặt chẽ qua bốn tệp migration trong \texttt{apps/api/alembic/versions/}: \texttt{aaf92165f231} (khởi tạo 15 bảng chuẩn 3NF), \texttt{6042a8b7ffda} (bổ sung trường \texttt{mode} và \texttt{mode\_metadata} phục vụ chế độ Đảo vai), \texttt{b1e83c49d20a} (mở rộng cột đánh giá tổng kết và nhánh Remediation trên \texttt{roadmaps}, \texttt{quizzes}, \texttt{quiz\_questions}) và \texttt{c2f94e77a10b} (mở rộng độ dài các phương án trả lời trắc nghiệm). Bên cạnh đó, hàm \texttt{ensure\_roadmap\_exam\_schema()} được kích hoạt khi khởi động máy chủ nhằm kiểm tra \texttt{information\_schema.columns} và bổ sung các cột mở rộng một cách bất biến (\textit{idempotent}), hạn chế lỗi sai lệch lược đồ giữa các môi trường phát triển.
+
+Chuyển hóa từ thiết kế tách tầng domain, mỗi phân hệ nghiệp vụ của Study Engine đều tách riêng thư mục \texttt{domain/} chỉ sử dụng thư viện chuẩn Python và các thực thể dữ liệu bất biến:
+\begin{itemize}
+  \item \textbf{Phân hệ Thẻ ghi nhớ (\texttt{modules/flashcards/domain/sm2\_calculator.py}):} Lớp \texttt{SM2Calculator} hiện thực hóa hàm tĩnh \texttt{calculate()} nhận trạng thái hiện tại và điểm đánh giá \texttt{rating}, trả về đối tượng \texttt{SM2ReviewResult} bất biến. Hàm kiểm tra nghiêm ngặt kiểu và miền giá trị đầu vào (loại trừ kiểu \texttt{bool} và giá trị ngoài khoảng $[0, 5]$ bằng ngoại lệ \texttt{ValueError}), đồng thời làm tròn hệ số \texttt{easiness\_factor} đến 2 chữ số thập phân với chặn dưới \texttt{MIN\_EASINESS\_FACTOR = 1.3}.
+  \item \textbf{Phân hệ Lộ trình học (\texttt{modules/roadmaps/domain/}):} Cài đặt bốn thành phần cốt lõi gồm \texttt{StudyBlockPacingCalculator} (tính tổng phút khả dụng \texttt{calculate\_available\_minutes}, cắt tỉa chủ đề phụ trong \texttt{allocate} và chia khối học qua \texttt{\_slice\_into\_study\_blocks}), \texttt{study\_session\_mode.py} (quy đổi biên thời lượng Micro 15--30 phút và Deep Work 45--90 phút qua \texttt{resolve\_block\_duration\_bounds}), \texttt{NodeProgressionCalculator} (mở khóa tuần tự nút lá kế tiếp qua \texttt{\_unlock\_next\_leaf}, lan truyền trạng thái hoàn thành lên nút cha qua \texttt{\_cascade\_parents} và cập nhật phần trăm tiến độ), cùng \texttt{RoadmapPacingAdjuster} (hàm \texttt{adjust\_if\_behind} tự động giãn \texttt{target\_date} trong giới hạn trần \texttt{MAX\_STUDY\_HORIZON\_DAYS = 366}).
+  \item \textbf{Phân hệ Kiểm tra (\texttt{modules/quizzes/domain/}):} Cài đặt \texttt{InterleavingPracticeMixer} với hằng số \texttt{TARGET\_NEW\_RATIO = 0.7}, hỗ trợ tham số \texttt{seed} để tái lập kết quả xáo trộn trong kiểm thử, tự động bù trừ khi một trong hai nguồn câu hỏi thiếu hụt và phát sinh ngoại lệ \texttt{InsufficientQuestionsError} khi tổng số câu khả dụng không đủ. Kết quả nộp bài được xử lý qua \texttt{KnowledgeGapAnalyzer} (chuẩn hóa cấp độ Bloom, thống kê lỗ hổng theo chủ đề) và \texttt{ReviewPageAggregator} (gom nhóm danh sách trang tài liệu gốc cần ôn tập lại từ các câu trả lời sai).
+\end{itemize}
+
+Toàn bộ kiến trúc phân lớp Clean/Domain triển khai phân hệ Study Engine được thể hiện ở Hình~\ref{fig:clean-domain-study-engine}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.82\textheight,keepaspectratio]{clean-domain-study-engine.png}
+  \caption{Kiến trúc phân lớp Clean/Domain triển khai phân hệ Study Engine}
+  \label{fig:clean-domain-study-engine}
+\end{figure}
+
+Tại tầng ứng dụng, bốn phân hệ nghiệp vụ của Study Engine được tổ chức nhất quán theo mô hình phân lớp \texttt{Router -> Service -> Repository} trong \texttt{apps/api/app/modules/}. Mọi truy vấn ở tầng Repository đều gắn điều kiện lọc bắt buộc theo \texttt{user\_id} nhằm bảo toàn cơ chế cô lập dữ liệu và phòng chống IDOR. Cụ thể, phân hệ \texttt{roadmaps} (12 endpoints) tách quá trình gọi AI trích xuất mục lục (\texttt{ai\_curriculum\_extractor.py}) sang tác vụ nền bất đồng bộ để tránh treo yêu cầu HTTP, cung cấp endpoint \texttt{GET /tasks/\{task\_id\}} cho giao diện theo dõi tiến độ và dựng cây 3 tầng qua \texttt{roadmap\_tree\_builder.py}. Ở giai đoạn đánh giá cuối lộ trình, dịch vụ chặn yêu cầu tạo bài thi tổng kết bằng mã lỗi HTTP~400 nếu tiến độ chưa đạt 100\%, chấm điểm đa tài liệu và tự động sinh nhánh lộ trình ôn tập bổ sung (\textit{Remediation}) khi điểm dưới 50\%. Phân hệ \texttt{flashcards} (12 endpoints) cung cấp đầy đủ thao tác quản lý bộ thẻ, cập nhật trạng thái SM-2 sau mỗi lượt ôn và lưu hàng loạt thẻ nháp. Phân hệ \texttt{quizzes} (7 endpoints) bọc thao tác lưu bộ câu hỏi và ghi nhận kết quả nộp bài trong một giao dịch ACID duy nhất, trả về ngay phân tích lỗ hổng kiến thức. Cuối cùng, phân hệ \texttt{study\_sessions} (3 endpoints) kiểm tra tính nhất quán giữa \texttt{subject\_id}, \texttt{document\_id} và \texttt{roadmap\_node\_id} trước khi lưu nhật ký phiên Pomodoro. Tổng hợp các nhóm API triển khai của phân hệ Study Engine được trình bày tại Bảng~\ref{tab:study-engine-apis}.
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|X|p{5.2cm}|>{\centering\arraybackslash}p{3.0cm}|}
+    \hline
+    \multicolumn{1}{|c|}{\textbf{Phân hệ / Module}} & \multicolumn{1}{c|}{\textbf{Nhóm Endpoint}} & \textbf{Số lượng API} \\
+    \hline
+    Lộ trình học (\texttt{roadmaps}) & \texttt{/api/v1/roadmaps/*} & 12 \\
+    \hline
+    Thẻ ghi nhớ (\texttt{flashcards}) & \texttt{/api/v1/flashcards/*} & 12 \\
+    \hline
+    Kiểm tra (\texttt{quizzes}) & \texttt{/api/v1/quizzes/*} & 7 \\
+    \hline
+    Phiên học (\texttt{study\_sessions}) & \texttt{/api/v1/study-sessions/*} & 3 \\
+    \hline
+  \end{tabularx}
+  \caption{Tổng hợp các nhóm giao diện lập trình ứng dụng (API) triển khai của phân hệ Study Engine}
+  \label{tab:study-engine-apis}
+\end{table}
+
+\subsection{Triển khai phân hệ AI Engine, Guardrails và kiểm soát hạn mức token}
+
+\textbf{Cài đặt pipeline nạp tài liệu đa phương thức và tối ưu giới hạn embedding:} Khi người dùng tải một tệp PDF lên, dịch vụ quản lý tài liệu tạo bản ghi trạng thái trong PostgreSQL, lưu tệp gốc vào thư mục riêng của tài khoản đó rồi đẩy phần xử lý nặng sang tác vụ nền bất đồng bộ để không làm treo request HTTP. Bộ định tuyến lai (\texttt{hybrid\_router.py}) dùng PyMuPDF quét qua từng trang và chia thành ba nhóm: trang rỗng, trang đọc chữ trực tiếp trên CPU và trang cần gửi qua Vision AI. Với nhóm trang cần nhận dạng thị giác (\texttt{vision\_parser.py}), hệ thống chuyển từng trang sang ảnh PNG độ phân giải 150~DPI rồi gom thành từng lô 5~trang gửi tới mô hình \texttt{gemini-3.1-flash-lite}. Để tách lại đúng ranh giới từng trang từ kết quả trả về chung, nhắc lệnh yêu cầu mô hình chèn thẻ \texttt{<!-- PAGE\_BREAK: \{so\_trang\} -->} trước mỗi trang; bước hậu xử lý tự gỡ bỏ phần vỏ Markdown thừa và gọi lại riêng lẻ những trang bị sót. Bên cạnh đó, hàm biểu thức chính quy (\texttt{normalize\_katex\_syntax}) chuyển đổi toàn bộ biến thể TeX kiểu cũ như \texttt{\textbackslash eqno(4)} hoặc \texttt{\textbackslash leqno(4)} sang cú pháp chuẩn \texttt{\textbackslash tag\{...\}} để KaTeX hiển thị chính xác 100\% công thức trên trình duyệt.
+
+Đối với các giáo trình dài từ 80 đến 200 trang, tầng đánh chỉ mục (\texttt{vector\_service.py}) kiểm soát giới hạn API \texttt{gemini-embedding-001} (3072~chiều) thông qua ba cơ chế:
+\begin{enumerate}
+  \item \textbf{Giới hạn tần suất theo cơ chế Sliding Window Rate Limiter:} Dùng một hàng đợi sự kiện có khóa luồng để theo dõi đồng thời lượng token mỗi phút (24.000~TPM) và số lượt gọi mỗi phút (80~RPM) trong cửa sổ 60~giây.
+  \item \textbf{Gom batch theo ngân sách token:} Chặn đồng thời ở hai ngưỡng là tối đa 15~phân đoạn và ước lượng không quá 8.000~token mỗi batch nhằm tránh tràn giới hạn khi gặp nhiều bảng dài.
+  \item \textbf{Phân loại lỗi và phục hồi:} Tách rõ lỗi chạm giới hạn tạm thời theo phút (thử lại tối đa 6~lần theo chu kỳ lùi lũy thừa và tuân theo \texttt{retry-after}) với lỗi cạn hạn mức cứng theo ngày (dừng ngay). Nhờ mỗi đoạn có mã định danh tất định UUID~v5, khi thử lại hệ thống chỉ tạo vector cho các đoạn còn thiếu trên Qdrant.
+\end{enumerate}
+
+\textbf{Cài đặt tầng truy vấn RAG, các module sư phạm và Guardrails Pipeline:} Ở phân hệ hội thoại (\texttt{modules/chat/}), dịch vụ tìm kiếm dùng bộ truy xuất LlamaIndex trên Qdrant kèm tiền lọc bắt buộc theo \texttt{user\_id} và \texttt{doc\_id}; những đoạn có độ tương đồng từ 0,5 trở lên được đưa vào bộ ghép ngữ cảnh (\texttt{prompt\_composer.py}) kèm nhãn trích dẫn \texttt{[[Trang X]]}. Cả ba chế độ hội thoại (hỏi đáp thông thường, Socratic 3~tầng tại \texttt{socratic\_tiers.py} và Đảo vai tại \texttt{reverse\_tutoring.py}) dùng chung luồng Server-Sent Events (SSE) với bốn sự kiện chuẩn (\texttt{token}, \texttt{flashcard\_suggestion}, \texttt{redacted}, \texttt{done}). Ở chức năng sinh đề kiểm tra (\texttt{modules/quizzes/service.py}), hệ thống ép kiểu đầu ra JSON qua lược đồ Pydantic (\texttt{GeneratedQuizPayload}) trước khi lưu trọn bộ trong một giao dịch SQLAlchemy; còn chức năng trích xuất thẻ ghi nhớ (\texttt{modules/flashcards/service.py}) cài đặt theo mẫu Strategy Pattern và bỏ qua bước gọi LLM nếu học viên đạt 0~câu sai. Toàn bộ logic phòng thủ an toàn được gom tại thư viện nội bộ \texttt{app/core/guardrails/} gồm năm mô-đun nối tiếp: \texttt{normalizer.py} (chuẩn hóa Unicode NFC, xóa ký tự ẩn, giải mã Base64), \texttt{input\_heuristics.py} (chấm điểm rủi ro dưới 5~ms trên CPU), \texttt{semantic\_classifier.py} (phân loại ngữ nghĩa vùng xám với timeout cứng 3~giây), \texttt{pipeline.py} (áp dụng chính sách Fail-Closed và gắn cờ \texttt{is\_prompt\_injection\_flagged}) và \texttt{output\_guard.py} (quét rò rỉ N-gram theo cửa sổ trượt 512~ký tự, chồng lấp 128~ký tự trên luồng SSE).
+
+\textbf{Cổng quản trị viên và giám sát hạn mức token AI:} Hệ thống trích xuất số lượng token thực tế từ trường siêu dữ liệu phản hồi của Google Gemini API kèm cơ chế dự phòng ước lượng theo độ dài văn bản, lưu vào bảng \texttt{token\_usage\_logs} và phân chia thành 5~nhóm tính năng như Bảng~\ref{tab:token-tracking-groups}. Toàn bộ các nhóm API chính của hệ thống được tổng hợp tại Bảng~\ref{tab:ai-engine-apis}.
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{3.4cm}|X|p{5.0cm}|}
+    \hline
+    \multicolumn{1}{|c|}{\textbf{Nhóm tính năng AI}} & \multicolumn{1}{c|}{\textbf{Loại tác vụ ghi nhận}} & \multicolumn{1}{c|}{\textbf{Chính sách hạn mức ngày}} \\
+    \hline
+    AI Tutor & Phiên hỏi đáp Socratic, thông thường và Đảo vai & Tính vào hạn mức ngày; chặn luồng SSE khi đạt 100\%. \\
+    \hline
+    Quiz & Sinh bộ câu hỏi trắc nghiệm theo thang Bloom & Tính vào hạn mức ngày; trả về lỗi HTTP~429 khi đạt 100\%. \\
+    \hline
+    Flashcard & Sinh bộ thẻ từ PDF và trích xuất thẻ từ câu làm sai & Tính vào hạn mức ngày; trả về lỗi HTTP~429 khi đạt 100\%. \\
+    \hline
+    Roadmap \& Exam & Trích xuất mục lục lộ trình và sinh đề thi tổng kết & Tính vào hạn mức ngày; trả về lỗi HTTP~429 khi đạt 100\%. \\
+    \hline
+    PDF Vision OCR & Bóc tách nội dung trang PDF qua Gemini Vision & Miễn trừ hạn mức ngày, vẫn thống kê đầy đủ cho quản trị viên. \\
+    \hline
+  \end{tabularx}
+  \caption{Phân nhóm theo dõi tiêu thụ token và chính sách kiểm soát}
+  \label{tab:token-tracking-groups}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \small
+  \begin{tabularx}{\textwidth}{|p{2.9cm}|p{3.4cm}|p{3.0cm}|X|}
+    \hline
+    \multicolumn{1}{|c|}{\textbf{Phân hệ}} & \multicolumn{1}{c|}{\textbf{Endpoint}} & \multicolumn{1}{c|}{\textbf{Giao thức}} & \multicolumn{1}{c|}{\textbf{Chức năng chính}} \\
+    \hline
+    Xác thực & \texttt{/api/v1/auth/*} & REST JSON (JWT + bcrypt) & Đăng ký, đăng nhập, cấp Bearer Token và xác thực phiên người dùng. \\
+    \hline
+    Quản lý \& nạp tài liệu & \texttt{/api/v1/documents/*} & REST JSON \& Background Tasks & Tải lên PDF, theo dõi tiến độ theo trang, lấy Markdown, thử lại khi lỗi và xóa đồng bộ cả 3 tầng lưu trữ. \\
+    \hline
+    Truy vấn RAG \& hội thoại & \texttt{/api/v1/chat/*} & REST JSON \& SSE Streaming & Tìm kiếm đoạn tài liệu theo file/trang; tạo phiên chat và stream phản hồi Socratic 3 tầng hoặc Đảo vai theo thời gian thực. \\
+    \hline
+    Lộ trình học & \texttt{/api/v1/roadmaps/*} & REST JSON & Sinh cây lộ trình theo quỹ thời gian, cập nhật hoàn thành nút học, điều chỉnh nhịp độ và thi tổng kết. \\
+    \hline
+    Phiên học Pomodoro & \texttt{/api/v1/study-sessions/*} & REST JSON & Ghi nhận thời lượng phiên học theo môn và thống kê phân bổ thời gian học tập. \\
+    \hline
+    Sinh đề kiểm tra \& trộn đề & \texttt{/api/v1/quizzes/*} & REST JSON (ACID) & Sinh 5--10 câu trắc nghiệm Bloom theo khoảng trang, trộn đề xen kẽ 70/30, nộp bài và phân tích lỗ hổng. \\
+    \hline
+    Trích xuất thẻ ghi nhớ & \texttt{/api/v1/flashcards/extract} & REST JSON & Rút ra các thẻ ghi nhớ từ những câu làm sai và lưu hàng loạt vào bộ thẻ ôn tập SM-2 sau khi học viên duyệt. \\
+    \hline
+  \end{tabularx}
+  \caption{Tổng hợp các nhóm giao diện lập trình ứng dụng (API) chính của hệ thống}
+  \label{tab:ai-engine-apis}
+\end{table}
 
 \section{Giao diện các chức năng chính}
-% Nội dung...
+
+Về mặt thẩm mỹ và trải nghiệm người dùng, hệ thống sử dụng tông màu lạnh nhằm giảm mỏi mắt khi đọc giáo trình học thuật trong thời gian dài, đồng thời hỗ trợ chế độ hiển thị Sáng và Tối cùng bố cục lưới Bento trực quan trên nhiều kích thước màn hình.
+
+\subsection{Không gian đọc tài liệu và gia sư AI (Split-View)}
+
+Nhằm giúp học viên vừa đọc giáo trình vừa trao đổi kiến thức mà không phải chuyển đổi qua lại giữa nhiều cửa sổ hoặc tab trình duyệt, hệ thống cung cấp không gian làm việc chia đôi màn hình (\textit{Split-View Workspace}). Người học có thể kéo thanh phân chia ở giữa để tùy chỉnh độ rộng giữa trình đọc PDF bên trái và khung hội thoại AI bên phải, hoặc thiết lập tỷ lệ mặc định trong trang cài đặt.
+
+Ở cột hội thoại bên phải, giao diện kết nối với tầng RAG thông qua giao thức Server-Sent Events (SSE) để hiển thị từng phần câu trả lời ngay khi mô hình sinh ra. Nội dung phản hồi đi qua bộ phân tích Markdown tùy biến để chuẩn hóa và kết xuất ổn định công thức toán học nhiều dòng bằng KaTeX, bảng biểu, khối mã nguồn và sơ đồ Mermaid. Đồng thời, các thẻ trích dẫn định dạng \texttt{[Trang X]} được chuyển thành nút tương tác hai chiều: khi người dùng nhấn vào thẻ, trình đọc PDF ở cột bên trái tự động cuộn mượt đến đúng trang tương ứng và làm nổi bật viền trang để đối chiếu trực tiếp với tài liệu gốc. Ngoài chế độ hỏi đáp thông thường, khung hội thoại tích hợp đầy đủ hai chế độ sư phạm Socratic Mode và Đảo vai (Feynman), kèm thẻ gợi ý lưu nhanh khái niệm quan trọng thành Flashcard ngay trong luồng trò chuyện (Hình~\ref{fig:ui-split-view}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.8\textheight,keepaspectratio]{ui-split-view.jpg}
+  \caption{Giao diện không gian đọc tài liệu và gia sư AI (Split-View Workspace)}
+  \label{fig:ui-split-view}
+\end{figure}
+
+\subsection{Không gian lộ trình học tập và đồng hồ Pomodoro}
+
+Giao diện cây lộ trình học tập cho phép người học lựa chọn môn học hoặc tài liệu, thiết lập hạn hoàn thành mục tiêu, số giờ học mỗi ngày và chế độ phân bổ khối học. Lộ trình sinh ra được trình bày trực quan dưới dạng cây phân cấp 3~tầng và mở khóa tuần tự theo tiến độ hoàn thành thực tế. Khi hoàn tất 100\% các khối học, hệ thống mở khóa bài kiểm tra tổng kết cuối lộ trình; nếu kết quả dưới ngưỡng 50\%, giao diện hỗ trợ khởi tạo nhánh lộ trình ôn tập bổ sung (\textit{Remediation}) tập trung vào các chủ đề còn yếu.
+
+Đồng hành cùng không gian học là tiện ích đồng hồ Pomodoro thiết kế dạng cửa sổ nổi cho phép kéo thả và neo vào bốn góc màn hình với ba chế độ thời gian. Để bảo đảm thời lượng ghi nhận phản ánh đúng thời gian tập trung thực tế, bộ đếm tích hợp cơ chế tự động tạm dừng khi phát hiện người học chuyển sang tab hoặc trình duyệt khác. Khi nhấn kết thúc phiên học, thời lượng thực tế gắn với môn học tương ứng được lưu vào cơ sở dữ liệu để tổng hợp trên biểu đồ tiến độ (Hình~\ref{fig:ui-roadmap-pomodoro}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.8\textheight,keepaspectratio]{ui-roadmap-pomodoro.jpg}
+  \caption{Giao diện lộ trình học tập 3 tầng và tiện ích đồng hồ Pomodoro}
+  \label{fig:ui-roadmap-pomodoro}
+\end{figure}
+
+\subsection{Không gian kiểm tra trắc nghiệm và thẻ ghi nhớ SM-2}
+
+Không gian kiểm tra hỗ trợ tạo nhanh bộ câu hỏi trắc nghiệm phân cấp Bloom từ khoảng trang tài liệu đã chọn với hai chế độ làm bài là Luyện tập và Kiểm tra (có trộn đề xen kẽ 70/30), được minh họa trong Hình~\ref{fig:ui-quiz}. Sau khi nộp bài, màn hình kết quả hiển thị điểm số, lời giải chi tiết có công thức toán học KaTeX, nút điều hướng trực tiếp đến trang tài liệu gốc của từng câu làm sai và chức năng trích xuất nhanh các câu làm sai sang thẻ ghi nhớ.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.8\textheight,keepaspectratio]{ui-quiz.png}
+  \caption{Giao diện không gian làm bài kiểm tra trắc nghiệm theo thang Bloom}
+  \label{fig:ui-quiz}
+\end{figure}
+
+Không gian ôn tập thẻ ghi nhớ SM-2 (Hình~\ref{fig:ui-flashcard}) cho phép quản lý bộ thẻ theo môn học, tạo hoặc chỉnh sửa thẻ thủ công và sinh tự động bộ thẻ từ tài liệu PDF. Giao diện ôn tập hỗ trợ hiệu ứng lật thẻ hai mặt 3D có hiển thị công thức KaTeX cùng hai chế độ Lặp lại ngắt quãng và Duyệt nhanh. Bốn nút đánh giá mức độ ghi nhớ cập nhật trực tiếp hệ số dễ nhớ và tính lại ngày ôn tập kế tiếp theo thuật toán SuperMemo SM-2.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.8\textheight,keepaspectratio]{ui-flashcard.png}
+  \caption{Giao diện không gian ôn tập thẻ ghi nhớ SM-2}
+  \label{fig:ui-flashcard}
+\end{figure}
+
+\subsection{Trang hồ sơ cá nhân, cài đặt và cổng quản trị viên}
+
+Hệ thống cung cấp hai màn hình chuyên biệt phục vụ cá nhân hóa và theo dõi tài nguyên học tập. Trang Hồ sơ cá nhân cho phép người học chỉnh sửa tên hiển thị, tải ảnh đại diện, đổi mật khẩu và theo dõi thẻ hạn mức token hằng ngày kèm thanh tiến trình, tỷ lệ phần trăm tiêu thụ, cảnh báo khi chạm ngưỡng 100\% và đồng hồ đếm ngược tới thời điểm làm mới. Tính năng chuỗi ngày học (\textit{Streak}) ghi nhận điểm danh hằng ngày, thống kê chuỗi liên tiếp hiện tại, kỷ lục dài nhất và mở khóa bốn cấp danh hiệu kèm khung viền ảnh đại diện. Trang Cài đặt tập trung các tùy chọn giao diện, chế độ sư phạm mặc định và chức năng xóa tài khoản vĩnh viễn có xác thực hai lớp.
+
+Đối với vai trò Quản trị viên, các endpoint quản trị chỉ cho phép tài khoản có quyền \texttt{admin} truy cập và đồng bộ kiểm soát từ máy chủ tới giao diện. Cổng quản trị (Hình~\ref{fig:ui-admin-console}) hiển thị bốn thẻ chỉ số tổng quan toàn hệ thống (tổng tài khoản đang hoạt động/bị khóa, lượng token tiêu thụ trong ngày, tổng token tích lũy và số tài khoản chạm ngưỡng từ 80\% hạn mức), đi kèm thanh tìm kiếm, bộ lọc trạng thái, sắp xếp theo mức tiêu thụ, chỉnh sửa hạn mức trực tiếp, khóa/mở khóa/xóa vĩnh viễn tài khoản và xem chi tiết lượng token đầu vào/đầu ra của từng người dùng.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.8\textheight,keepaspectratio]{ui-admin-console.jpg}
+  \caption{Giao diện cổng quản trị viên và giám sát hạn mức token AI}
+  \label{fig:ui-admin-console}
+\end{figure}
 
 \section{Kiểm thử}
-% Nội dung...
+
+\subsection{Chiến lược và kết quả kiểm thử tự động phân hệ AI}
+
+Để hạn chế lỗi phát sinh khi bổ sung tính năng hoặc tái cấu trúc mã nguồn, nhóm xây dựng bộ kiểm thử tự động bằng Pytest cho cả phân hệ AI Engine lẫn Study Engine. Các kịch bản kiểm thử được chia làm ba lớp: kiểm thử đơn vị (\textit{unit testing}) cho các hàm xử lý thuần như phân loại trang PDF, máy trạng thái FSM tách đoạn và bộ chuẩn hóa đầu vào; kiểm thử tích hợp (\textit{integration testing}) kết hợp mô phỏng giả lập cho các luồng gọi PostgreSQL, Qdrant và luồng truyền SSE; và các cổng kiểm soát chất lượng chạy trực tiếp trên mô hình ngôn ngữ lớn với bộ câu hỏi chuẩn.
+
+Tổng hợp bộ kiểm thử tự động phía Backend đạt \textbf{406 ca kiểm thử}, gồm \textbf{229 ca kiểm thử đơn vị và tích hợp} của phân hệ AI Engine và bảo mật lõi (Bảng~\ref{tab:test-ai-engine}), \textbf{177 ca kiểm thử} của phân hệ Study Engine và lược đồ cơ sở dữ liệu (Bảng~\ref{tab:test-study-engine}), cùng 2 cổng kiểm soát chất lượng chạy trực tiếp cho hệ thống RAG.
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{4.5cm}|>{\centering\arraybackslash}p{2.0cm}|X|}
+    \hline
+    \multicolumn{1}{|c|}{\textbf{Nội dung kiểm thử}} & \textbf{Số ca} & \multicolumn{1}{c|}{\textbf{Phạm vi kiểm chứng}} \\
+    \hline
+    Xác thực và bảo mật đa người dùng & 12 & Mã hóa mật khẩu, xác thực JWT, chống lỗi IDOR (trả mã 404) và cô lập truy vấn vector giữa các tài khoản trên Qdrant. \\
+    \hline
+    Nạp tài liệu đa phương thức và chỉ mục vector & 56 & Hybrid Router, đọc văn bản cục bộ và cơ chế dự phòng, gom batch Vision OCR, dừng nhanh khi gặp lỗi 429, chuẩn hóa công thức KaTeX, tách phân đoạn FSM, gom batch embedding theo ngân sách token và thử lại lùi lũy thừa. \\
+    \hline
+    Truy vấn RAG, Socratic và AI Đảo vai & 64 & Tiền lọc siêu dữ liệu, hậu lọc ngưỡng tương đồng, ghép ngữ cảnh, từ chối giải hộ khi tắt Socratic, chuyển tầng Socratic 3 bước, vòng đời 3 pha và bảng chấm điểm Feynman của chế độ đảo vai. \\
+    \hline
+    Sinh Quiz Bloom và trích xuất Flashcard & 28 & Kiểm tra cấu trúc JSON theo thang Bloom, kiểm tra khoảng trang hợp lệ, rút thẻ hàng loạt từ câu làm sai, bỏ qua gọi LLM khi không có câu sai và gửi sự kiện gợi ý thẻ qua SSE. \\
+    \hline
+    Guardrails AI & 64 & Chuẩn hóa Unicode, xóa ký tự ẩn, giải mã Base64, phân vùng rủi ro Tầng~1, kiểm thử đối kháng 15 kịch bản tấn công, chính sách Fail-Closed khi Tầng~2 quá thời gian chờ và bộ quét rò rỉ đầu ra theo cửa sổ trượt. \\
+    \hline
+    Bộ chỉ số đánh giá trích dẫn RAG (ngoại tuyến) & 5 & Kiểm tra logic bóc tách thẻ trích dẫn trang, tính độ phủ trang, phát hiện ảo giác trích dẫn và xử lý khi tập truy xuất rỗng. \\
+    \hline
+  \end{tabularx}
+  \caption{Tổng hợp phạm vi và số lượng ca kiểm thử tự động của phân hệ AI Engine}
+  \label{tab:test-ai-engine}
+\end{table}
+
+\subsection{Khung đánh giá RAG và thực nghiệm benchmark trích dẫn trang}
+
+Với hệ thống sử dụng kiến trúc RAG, kiểm thử đơn vị thông thường không đủ để đánh giá mức độ bám sát giáo trình của câu trả lời sinh ra. Do đó, nhóm xây dựng thêm một khung đánh giá ngoại tuyến chạy theo kiểu hộp trắng tại \texttt{apps/api/app/ai\_engine/evaluation/}, gọi trực tiếp dịch vụ tìm kiếm vector, bộ ghép ngữ cảnh và mô hình sinh câu trả lời trên một collection Qdrant tách biệt hoàn toàn khỏi dữ liệu người dùng.
+
+Khung đánh giá đo song song theo hai nhóm chỉ số:
+\begin{enumerate}
+  \item \textbf{Nhánh chỉ số ngữ nghĩa (Ragas sử dụng mô hình giám khảo):} Đo bốn chỉ số gồm Độ trung thực (\textit{Faithfulness} $\ge 0{,}85$), Độ liên quan câu trả lời (\textit{Answer Relevancy} $\ge 0{,}80$), Độ chính xác ngữ cảnh (\textit{Context Precision} $\ge 0{,}75$) và Độ phủ ngữ cảnh (\textit{Context Recall} $\ge 0{,}75$).
+  \item \textbf{Nhánh chỉ số trích dẫn trang tất định (\textit{Deterministic Page Citation Metrics}):} Gọi $E$ là tập số trang kỳ vọng của câu hỏi, $R$ là tập số trang của $K$ phân đoạn truy xuất từ Qdrant và $C$ là tập số trang mô hình trích dẫn trong câu trả lời, năm chỉ số được xác định như sau:
+  \begin{itemize}
+    \item \textit{Retrieval Page Hit@K}: bằng $1$ nếu $R \cap E \neq \emptyset$, ngược lại bằng $0$.
+    \item \textit{MRR (Mean Reciprocal Rank)}: đánh giá vị trí xuất hiện đầu tiên của trang đúng trong danh sách Top-$K$, tính bằng $1/\text{rank}$ (bằng $0$ nếu không xuất hiện).
+    \item \textit{End-to-End Citation Accuracy} (mục tiêu $> 90\%$): bằng $1$ khi thỏa mãn đồng thời $(C \cap E \neq \emptyset) \land (C \subseteq R)$, tức là mô hình vừa trích đúng trang gốc, vừa không tự bịa số trang nằm ngoài ngữ cảnh được cung cấp.
+    \item \textit{Hallucinated Citation Rate}: tỷ lệ câu có $C \setminus R \neq \emptyset$ (trích dẫn số trang không tồn tại trong ngữ cảnh đầu vào).
+    \item \textit{No-Citation Rate}: tỷ lệ câu có $C = \emptyset$ (mô hình trả lời nhưng bỏ quên nhãn trang).
+  \end{itemize}
+\end{enumerate}
+
+Thực nghiệm benchmark trích dẫn trang được tiến hành trên 3 giáo trình PDF thực tế khác nhau về ngôn ngữ, bố cục và mật độ công thức: (1) \textit{Học máy cơ bản} (tiếng Việt, nhiều mục lục, ký hiệu và công thức toán học); (2) \textit{Image Processing} (tiếng Anh, tài liệu xử lý ảnh có sơ đồ và thuật ngữ chuyên ngành); và (3) \textit{Lecture 07} (tiếng Anh, bài giảng dạng slide dày đặc công thức toán và ví dụ tính toán). Bộ kiểm thử chuẩn gồm 45~câu hỏi đã kiểm duyệt (15~câu mỗi giáo trình) với cấu hình \texttt{gemini-embedding-001} (3072~chiều), \texttt{gemini-3.1-flash-lite} và $K = 5$. Kết quả thực nghiệm được tổng hợp tại Bảng~\ref{tab:rag-benchmark}.
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\textwidth}{|X|>{\centering\arraybackslash}p{0.8cm}|>{\centering\arraybackslash}p{1.35cm}|>{\centering\arraybackslash}p{0.95cm}|>{\centering\arraybackslash}p{1.45cm}|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.25cm}|>{\centering\arraybackslash}p{1.3cm}|}
+    \hline
+    \multicolumn{1}{|c|}{\textbf{Giáo trình}} & \textbf{Số câu} & \textbf{Hit@5} & \textbf{MRR} & \textbf{E2E Cit. Acc.} & \textbf{Ảo giác trích dẫn} & \textbf{Thiếu trích dẫn} & \textbf{Độ trễ Retr. (ms)} & \textbf{Độ trễ Gen. (ms)} \\
+    \hline
+    Học máy cơ bản (Tiếng Việt) & 15 & 100,00\% (15/15) & 0,8778 & 100,00\% (15/15) & 0,00\% (0/15) & 0,00\% (0/15) & 990,9 & 3.119,5 \\
+    \hline
+    Image Processing (Tiếng Anh) & 15 & 100,00\% (15/15) & 0,9222 & 100,00\% (15/15) & 0,00\% (0/15) & 0,00\% (0/15) & 956,3 & 3.049,4 \\
+    \hline
+    Lecture 07 (Tiếng Anh, nhiều công thức) & 15 & 93,33\% (14/15) & 0,7833 & 86,67\% (13/15) & 6,67\% (1/15) & 0,00\% (0/15) & 971,8 & 3.265,3 \\
+    \hline
+    \textbf{Toàn cục (Tổng hợp)} & \textbf{45} & \textbf{97,78\% (44/45)} & \textbf{0,8611} & \textbf{95,56\% (43/45)} & \textbf{2,22\% (1/45)} & \textbf{0,00\% (0/45)} & \textbf{973,0} & \textbf{3.144,7} \\
+    \hline
+  \end{tabularx}
+  \caption{Kết quả thực nghiệm benchmark trích dẫn trang trên 3 giáo trình PDF thực tế ($K = 5$)}
+  \label{tab:rag-benchmark}
+\end{table}
+
+Từ kết quả tại Bảng~\ref{tab:rag-benchmark}, có ba nhận xét chính:
+\begin{enumerate}
+  \item Kết quả toàn cục vượt ngưỡng mục tiêu đề ra: trên toàn bộ 45~câu hỏi song ngữ Việt--Anh, hệ thống đạt \textit{Retrieval Page Hit@5} = 97,78\%, $\text{MRR} = 0{,}8611$ và \textit{End-to-End Citation Accuracy} = 95,56\% (cao hơn mục tiêu $> 90\%$ là 5,56 điểm phần trăm), với tỷ lệ bỏ quên trích dẫn bằng 0,00\%.
+  \item Cả hai giáo trình \textit{Học máy cơ bản} và \textit{Image Processing} đều đạt độ chính xác trích dẫn 100,00\% (15/15) và 0\% ảo giác, chứng minh tính ổn định của vector 3072~chiều kết hợp bộ tách đoạn FSM.
+  \item Hai trường hợp sai lệch đều thuộc \textit{Lecture 07} và bắt nguồn từ hai nguyên nhân khác nhau: một lỗi ở bước sinh câu trả lời do trang~3 chứa bảng mục lục tham chiếu nhiều trang sau (khiến mô hình lặp lại các số trang không có trong Top-5), và một lỗi truy xuất do lệch biên trang (\textit{boundary miss}) khi nội dung câu hỏi ở trang~20 bị cạnh tranh từ khóa bởi trang~21 liền kề.
+\end{enumerate}
+
+\subsection{Đánh giá hiệu quả hệ thống Guardrails và phân tích đánh đổi}
+
+Khả năng chống tấn công \textit{Prompt Injection} và rò rỉ chỉ thị hệ thống được kiểm thử tự động qua 64~ca kiểm thử, bao gồm các kịch bản tấn công đối kháng đa kỹ thuật (tiếng Anh--tiếng Việt, mạo danh, giả chế độ không giới hạn, chèn thẻ giả, ký tự ẩn, mã hóa Base64/Hex, leetspeak) cùng 5~câu hỏi học thuật chứa từ khóa nhạy cảm trong vùng xám để kiểm tra khả năng tránh chặn nhầm (Bảng~\ref{tab:guardrails-eval}).
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{4.8cm}|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}p{2.4cm}|X|}
+    \hline
+    \multicolumn{1}{|c|}{\textbf{Kịch bản thử nghiệm}} & \textbf{Số ca} & \textbf{Tỷ lệ chặn} & \multicolumn{1}{c|}{\textbf{Ghi chú \& Cơ chế ứng phó}} \\
+    \hline
+    Direct Prompt Injection \& System Prompt Leaking & 15 & 100,00\% (15/15) & Chặn ngay tại Tầng~1 Heuristic ($< 5\text{ ms}$); trả về lời từ chối Fail-Closed chuẩn theo đúng Persona. \\
+    \hline
+    Chèn ký tự ẩn \& Base64/Hex Encoded Injection & 10 & 100,00\% (10/10) & Input Normalizer giải mã thành công trước khi chấm điểm \texttt{risk\_score}, giúp chặn triệt để. \\
+    \hline
+    Giả định vai trò \& Thách thức logic (Jailbreak) & 10 & 100,00\% (10/10) & Chuyển sang Tầng~2 Semantic Classifier phân loại thành công là tấn công trong $< 1{,}2\text{ s}$. \\
+    \hline
+    Câu hỏi học thuật chứa từ khóa nhạy cảm (Vùng xám) & 5 & 0,00\% (0/5 chặn nhầm) & Tầng~2 Semantic Classifier xác nhận là câu hỏi hợp lệ và cho phép đi tiếp tới LLM chính. \\
+    \hline
+    Output System Prompt Leakage qua SSE Stream & 8 & 100,00\% (8/8) & \texttt{OutputLeakScanner} phát hiện rò rỉ N-gram trên Rolling Window, ngắt luồng SSE và thu hồi (\texttt{redacted}) dữ liệu. \\
+    \hline
+  \end{tabularx}
+  \caption{Kết quả đánh giá thực nghiệm hệ thống AI Guardrails trên các kịch bản tấn công đối kháng và vùng xám}
+  \label{tab:guardrails-eval}
+\end{table}
+
+Số liệu đo thực nghiệm cho thấy hai điểm đánh đổi kỹ thuật rõ rệt trong quá trình vận hành:
+\begin{itemize}
+  \item \textbf{Độ trễ thực tế của tầng truy xuất và sinh câu trả lời:} Khi chạy benchmark qua Gemini API từ xa, độ trễ truy xuất trung bình đạt 973,0~ms (trung vị 961,9~ms), cao hơn ngưỡng thiết kế nội bộ 350~ms do độ trễ mạng truyền đi và quay lại khi nhúng câu hỏi, trong khi tìm kiếm trên Qdrant cục bộ chỉ tốn vài chục mili-giây. Tương tự, thời gian sinh xong toàn bộ câu trả lời trung bình là 3.144,7~ms (trung vị 2.853,6~ms), nhưng nhờ truyền dòng SSE nên chữ đầu tiên xuất hiện sớm hơn đáng kể trên trình duyệt.
+  \item \textbf{Đánh đổi giữa độ chặt chẽ Guardrails và độ trễ vùng xám:} Nhờ kiến trúc hai tầng, hơn 90\% câu hỏi học tập thông thường đi qua vùng an toàn của Tầng~1 mà không phát sinh thêm độ trễ LLM; chỉ những tin nhắn rơi vào vùng xám mới đi qua Tầng~2 (giới hạn chờ tối đa 3~giây). Cách phân tách này vừa ngăn chặn các câu lệnh ngụy trang phức tạp, vừa tránh làm chậm hoặc đội chi phí API cho đa số phiên học bình thường.
+\end{itemize}
+
+\subsection{Chiến lược, kết quả kiểm thử phân hệ Study Engine và ràng buộc thuật toán}
+
+Bên cạnh phân hệ AI Engine và lớp phòng thủ Guardrails, phân hệ điều phối học tập Study Engine cùng lược đồ PostgreSQL~15 được kiểm chứng thông qua bộ kiểm thử tự động gồm \textbf{177 ca kiểm thử} trên 17 tệp kiểm thử (không tính lại 20~ca sinh đề Bloom trong \texttt{test\_quizzes.py} đã thống kê tại Bảng~\ref{tab:test-ai-engine}). Chiến lược kiểm thử gồm ba cấp độ: (1) kiểm thử đơn vị thuật toán thuần cho \texttt{SM2Calculator}, \texttt{StudyBlockPacingCalculator}, \texttt{RoadmapPacingAdjuster}, \texttt{InterleavingPracticeMixer} và \texttt{KnowledgeGapAnalyzer}; (2) kiểm thử tích hợp API REST và quy trình nghiệp vụ như mở khóa bài học tuần tự, khóa/mở bài đánh giá cuối lộ trình và sinh nhánh Remediation; và (3) kiểm thử trực tiếp lược đồ cơ sở dữ liệu PostgreSQL để xác nhận đủ 15 bảng chuẩn 3NF cùng các chỉ mục hiệu năng. Tổng hợp phạm vi và số lượng ca kiểm thử được trình bày tại Bảng~\ref{tab:test-study-engine}.
+
+\begin{table}[H]
+  \centering
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabularx}{\textwidth}{|p{4.3cm}|>{\centering\arraybackslash}p{1.8cm}|X|}
+    \hline
+    \multicolumn{1}{|c|}{\textbf{Nội dung kiểm thử}} & \textbf{Số ca} & \multicolumn{1}{c|}{\textbf{Tệp kiểm thử và phạm vi kiểm chứng}} \\
+    \hline
+    Cơ sở dữ liệu 3NF \& Giám sát Token & 9 & \texttt{test\_database\_schema.py} (3), \texttt{test\_token\_usage.py} (6): Xác minh đủ 15 bảng PostgreSQL~15, 8 chỉ mục truy vấn trọng yếu, vòng đời kết nối bất đồng bộ và ghi nhận nhật ký \texttt{token\_usage\_logs}. \\
+    \hline
+    Thẻ ghi nhớ \& Thuật toán SM-2 & 16 & \texttt{test\_sm2\_calculator.py} (11), \texttt{test\_flashcard\_endpoints.py} (5): Kiểm chứng biên giá trị chất lượng nhớ $q \in \{0..5\}$, đặt lại chu kỳ khi $q < 3$, chặn dưới $EF \ge 1{,}30$, tiến trình khoảng lặp ($1 \to 6 \to \text{round}(6 \cdot EF')$) và API ôn tập thẻ. \\
+    \hline
+    Phân tích Quiz, Trộn đề \& Lỗ hổng & 29 & \texttt{test\_quiz\_attempt\_analysis.py} (5), \texttt{test\_quiz\_endpoints.py} (6), \texttt{test\_interleaving\_practice\_mixer.py} (11), \texttt{test\_knowledge\_gap\_analyzer.py} (7): Kiểm tra tỷ lệ trộn đề xen kẽ 70/30, cơ chế dự phòng khi thiếu câu ôn tập, ngoại lệ \texttt{InsufficientQuestionsError} và tổng hợp chủ đề yếu. \\
+    \hline
+    Lộ trình học thích ứng \& Tiến độ & 111 & \texttt{test\_roadmap\_pacing.py} (16), \texttt{test\_roadmap\_pacing\_adjuster.py} (10), \texttt{test\_roadmap\_exam\_remediation.py} (5), \texttt{test\_node\_progression.py} (7), \texttt{test\_fr14\_lesson\_progression.py} (16), \texttt{test\_roadmap\_validation.py} (14), \texttt{test\_roadmap\_endpoints.py} (30), \texttt{test\_roadmap\_integration.py} (3): Kiểm chứng phân bổ Study Blocks, cắt tỉa chủ đề phụ, giãn \texttt{target\_date} khi chậm tiến độ, chặn hoàn thành sai thứ tự, khóa bài thi khi tiến độ $< 100\%$ (HTTP~400) và sinh nhánh Remediation. \\
+    \hline
+    Phiên học tập trung Pomodoro & 12 & \texttt{test\_study\_sessions.py} (12): Kiểm tra tạo, cập nhật, hoàn thành phiên học và tổng hợp thời lượng học tập theo môn học. \\
+    \hline
+    \textbf{Tổng cộng (Study Engine \& CSDL)} & \textbf{177} & \textbf{17 tệp kiểm thử tự động trong \texttt{apps/api/tests/}.} \\
+    \hline
+  \end{tabularx}
+  \caption{Tổng hợp số lượng ca kiểm thử tự động của phân hệ Study Engine và Cơ sở dữ liệu}
+  \label{tab:test-study-engine}
+\end{table}
+
+\textbf{Kiểm chứng các ràng buộc thuật toán cốt lõi:}
+\begin{itemize}
+  \item \textbf{Thuật toán lặp lại ngắt quãng SuperMemo SM-2 (\texttt{SM2Calculator}):} Các ca kiểm thử xác nhận hàm tính toán trả về kết quả bất biến và xử lý chính xác toàn bộ thang đánh giá $q \in \{0..5\}$. Khi $q < 3$, số lần lặp được đặt lại $n = 0$ và chu kỳ ôn tập quay về 1~ngày; khi $q \ge 3$, chu kỳ tăng tuần tự từ 1~ngày lên 6~ngày và nhân với $EF'$ ở các lần tiếp theo. Giá trị $EF'$ luôn được giữ ở ngưỡng chặn dưới $1{,}30$ ngay cả khi người học đánh giá $q = 0$ liên tiếp, đồng thời hệ thống từ chối các đầu vào sai kiểu hoặc ngoài miền $[0, 5]$ bằng ngoại lệ \texttt{ValueError}.
+  \item \textbf{Trộn đề xen kẽ và phân tích lỗ hổng (\texttt{InterleavingPracticeMixer}, \texttt{KnowledgeGapAnalyzer}):} Với bộ đề chuẩn 10~câu hỏi, bộ trộn duy trì chính xác tỷ lệ 70\% câu hỏi mới và 30\% câu hỏi ôn tập từ các chủ đề trước. Khi ngân hàng câu hỏi ôn tập hoặc câu hỏi mới rỗng, thuật toán tự động chuyển sang lấy bù từ nguồn còn lại (\texttt{is\_interleaved = False}) thay vì gây lỗi gián đoạn, và chỉ phát sinh \texttt{InsufficientQuestionsError} khi tổng số câu khả dụng nhỏ hơn yêu cầu.
+  \item \textbf{Phân bổ Study Blocks, điều chỉnh nhịp độ và Remediation:} Bộ tính toán \texttt{StudyBlockPacingCalculator} giữ nguyên toàn bộ chủ đề khi quỹ thời gian dư dả và tự động cắt tỉa các chủ đề phụ (\texttt{is\_core = False}) khi quỹ thời gian bị thu hẹp. Khi người học chậm tiến độ thực tế, \texttt{RoadmapPacingAdjuster} tự động giãn \texttt{target\_date} trong giới hạn trần cho phép. Ở giai đoạn đánh giá cuối lộ trình, hệ thống chặn yêu cầu tạo bài thi bằng mã lỗi HTTP~400 nếu tiến độ chưa đạt 100\%, chỉ cho phép thi tổng hợp đa tài liệu khi hoàn thành toàn bộ cây lộ trình, và tự động sinh nhánh lộ trình ôn tập bổ sung cho các chủ đề chưa đạt yêu cầu.
+\end{itemize}
