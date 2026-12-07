@@ -20,6 +20,7 @@ Nhóm đã tìm hiểu các tài liệu về phương pháp học tập và tiê
 
 \begin{table}[H]
   \centering
+  \small
   \begin{tabular}{|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{9.6cm}|}
     \hline
     \multicolumn{1}{|c|}{\textbf{Cơ sở lý thuyết / Tiêu chuẩn}} & \multicolumn{1}{c|}{\textbf{Ứng dụng trong hệ thống}} \\
@@ -60,6 +61,7 @@ Danh sách các đối tượng tham gia phỏng vấn được ẩn danh và t�
 
 \begin{table}[H]
   \centering
+  \small
   \begin{tabular}{|c|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{5.8cm}|c|}
     \hline
     \multicolumn{1}{|c|}{\textbf{Mã}} & \multicolumn{1}{c|}{\textbf{Nhóm đối tượng}} & \multicolumn{1}{c|}{\textbf{Nhu cầu tự học chính}} & \textbf{Ngày thực hiện} \\
@@ -103,6 +105,7 @@ Kết quả phỏng vấn thực tế được tổng hợp theo 5 nhóm vấn �
 
 \begin{table}[H]
   \centering
+  \small
   \begin{tabular}{|>{\raggedright\arraybackslash}p{3.1cm}|c|>{\raggedright\arraybackslash}p{7.1cm}|>{\centering\arraybackslash}p{2.3cm}|}
     \hline
     \multicolumn{1}{|c|}{\textbf{Nhóm vấn đề}} & \textbf{Câu hỏi} & \multicolumn{1}{c|}{\textbf{Ghi nhận chính từ phỏng vấn}} & \textbf{User Story} \\
@@ -124,7 +127,8 @@ Kết quả phỏng vấn thực tế được tổng hợp theo 5 nhóm vấn �
 
 Từ kết quả khảo sát nhu cầu người học và yêu cầu vận hành của quản trị viên, các bài toán cần giải quyết được tổng hợp thành 11 câu chuyện người dùng (User Story) như trình bày ở Bảng~\ref{tab:user-stories}.
 
-\begin{longtable}{|c|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{9.6cm}|}
+{\small
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{10.1cm}|}
   \caption{Tổng hợp nhu cầu người dùng dưới dạng User Story}
   \label{tab:user-stories} \\
   \hline
@@ -138,28 +142,29 @@ Từ kết quả khảo sát nhu cầu người học và yêu cầu vận hành
   \endhead
   \hline
   \endfoot
-  US-01 & Tải lên và phân loại tài liệu & Là người tự học, tôi muốn tải lên tài liệu PDF (bao gồm cả tài liệu scan), gán vào từng môn học và tìm kiếm nhanh nội dung bên trong để không phải lục tìm ở nhiều nơi. \\
+  US-01 & Tải lên và phân loại tài liệu & Là người tự học, tôi muốn tải lên tài liệu PDF (kể cả bản scan), gán vào từng môn học và tìm kiếm nhanh nội dung bên trong. \\
   \hline
-  US-02 & Không gian làm việc chia đôi (Split-View) & Là người dùng, tôi muốn vừa đọc tài liệu PDF vừa trao đổi với AI Tutor trên cùng một màn hình web, hiển thị rõ công thức toán học, bảng biểu và mã nguồn mà không phải chuyển tab liên tục. \\
+  US-02 & Không gian làm việc chia đôi & Là người dùng, tôi muốn vừa đọc PDF vừa chat với AI Tutor trên cùng màn hình web, hiển thị rõ công thức toán, bảng và mã nguồn. \\
   \hline
-  US-03 & Tóm tắt và giải thích có trích dẫn & Là người học, tôi muốn AI tóm tắt ngắn gọn các ý chính và giải thích nội dung kèm thẻ trích dẫn số trang để có thể nhấn vào kiểm chứng ngay trên đoạn tài liệu gốc. \\
+  US-03 & Tóm tắt và giải thích có trích dẫn & Là người học, tôi muốn AI tóm tắt ngắn gọn và giải thích kèm thẻ trích dẫn số trang để nhấn vào kiểm chứng ngay trên tài liệu gốc. \\
   \hline
-  US-04 & Chế độ Sư phạm \& Chống gian lận & Là người học, khi gặp bài tập khó, tôi muốn AI gợi mở từng bước tư duy thay vì đưa ngay đáp án, đồng thời có thể giảng lại kiến thức cho AI kiểm tra lỗ hổng hiểu bài của mình. \\
+  US-04 & Chế độ Sư phạm \& Chống gian lận & Là người học, tôi muốn AI gợi mở từng bước thay vì đưa ngay đáp án và cho phép tôi giảng lại khái niệm để AI chỉ ra lỗ hổng hiểu bài. \\
   \hline
-  US-05 & Khởi tạo lộ trình học thích ứng & Là người có lịch trình không cố định, tôi muốn hệ thống chia nhỏ mục tiêu học thành lộ trình phân cấp kèm các khối thời gian học phù hợp giờ rảnh và tự điều chỉnh khi tôi học chậm tiến độ. \\
+  US-05 & Khởi tạo lộ trình học thích ứng & Là người có lịch trình không cố định, tôi muốn hệ thống chia mục tiêu học thành lộ trình theo giờ rảnh và tự điều chỉnh khi chậm tiến độ. \\
   \hline
-  US-06 & Bộ đếm giờ tập trung (Pomodoro) & Là người dễ mất tập trung, tôi muốn có đồng hồ bấm giờ học trực tiếp trên web để theo dõi và tự động ghi nhận thời lượng tập trung thực tế cho từng môn. \\
+  US-06 & Bộ đếm giờ tập trung (Pomodoro) & Là người dễ mất tập trung, tôi muốn có đồng hồ bấm giờ trên web để theo dõi và tự động lưu thời lượng học thực tế theo từng môn. \\
   \hline
-  US-07 & Kiểm tra kiến thức và phát hiện lỗ hổng & Sau khi học xong, tôi muốn làm bài kiểm tra kết hợp kiến thức mới và cũ để đánh giá mức độ hiểu bài và nhận chỉ dẫn quay lại đúng đoạn tài liệu thuộc phần kiến thức bị hổng. \\
+  US-07 & Kiểm tra kiến thức \& lỗ hổng & Sau khi học xong, tôi muốn làm bài kiểm tra trộn kiến thức mới và cũ để đánh giá mức độ hiểu và quay lại đúng trang tài liệu còn yếu. \\
   \hline
-  US-08 & Flashcard \& Ôn tập ngắt quãng & Là người dễ quên kiến thức cũ, tôi muốn hệ thống tự động trích xuất Flashcard từ tài liệu và nhắc lịch ôn tập đúng thời điểm bằng thuật toán SM-2. \\
+  US-08 & Flashcard \& Ôn tập ngắt quãng & Là người hay quên kiến thức cũ, tôi muốn hệ thống tự động trích xuất Flashcard từ tài liệu và nhắc lịch ôn tập bằng thuật toán SM-2. \\
   \hline
-  US-09 & Bảng điều khiển cá nhân (Dashboard) & Là người dùng, tôi muốn xem tổng quan số giờ học, phần trăm hoàn thành lộ trình, chuỗi ngày học liên tục (Streak) và biểu đồ học tập theo môn để duy trì động lực. \\
+  US-09 & Bảng điều khiển cá nhân & Là người dùng, tôi muốn xem tổng số giờ học, phần trăm hoàn thành lộ trình, chuỗi ngày học (Streak) và thống kê theo môn. \\
   \hline
-  US-10 & Quyền riêng tư và quản trị tài nguyên & Là người dùng, tôi muốn theo dõi hạn mức sử dụng AI của mình và có quyền xóa toàn bộ tài khoản cùng tài liệu, lịch sử học tập khi không còn nhu cầu sử dụng. \\
+  US-10 & Quyền riêng tư \& tài nguyên & Là người dùng, tôi muốn theo dõi hạn mức AI của mình và có quyền xóa toàn bộ tài khoản cùng tài liệu, lịch sử học tập. \\
   \hline
-  US-11 & Quản trị hệ thống (Admin) & Là quản trị viên, tôi muốn quản lý danh sách tài khoản, theo dõi mức tiêu thụ Token AI, thiết lập hoặc đặt lại hạn mức Token theo ngày và khóa/xóa tài khoản khi cần thiết. \\
+  US-11 & Quản trị hệ thống (Admin) & Là quản trị viên, tôi muốn quản lý tài khoản, theo dõi mức tiêu thụ Token AI, chỉnh/đặt lại hạn mức ngày và khóa hoặc xóa tài khoản. \\
 \end{longtable}
+}
 
 \section{Khảo sát các nền tảng tương tự}
 
@@ -210,136 +215,109 @@ Qua khảo sát các công cụ trên, mỗi ứng dụng hiện nay chỉ giả
 
 \section{Yêu cầu chức năng}
 
-Từ 11 User Story đã tổng hợp và phạm vi triển khai thực tế, hệ thống được chia thành 29 yêu cầu chức năng (Functional Requirements, viết tắt là FR) thuộc 9 nhóm nghiệp vụ.
+Từ 11 User Story đã tổng hợp và phạm vi triển khai thực tế, hệ thống được chia thành 29 yêu cầu chức năng (Functional Requirements, viết tắt là FR) thuộc 9 nhóm nghiệp vụ. Bảng~\ref{tab:fr-tong-hop} tổng hợp toàn bộ 29 FR kèm ánh xạ sang User Story tương ứng và mức ưu tiên theo mô hình MoSCoW.
 
-\subsection{Danh sách yêu cầu chức năng chi tiết}
+{\small
+\begin{longtable}{|c|c|>{\raggedright\arraybackslash}p{9.4cm}|c|}
+  \caption{Tổng hợp yêu cầu chức năng, ánh xạ User Story và mức ưu tiên MoSCoW}
+  \label{tab:fr-tong-hop} \\
+  \hline
+  \textbf{Mã FR} & \textbf{US} & \multicolumn{1}{c|}{\textbf{Tên và mô tả ngắn yêu cầu}} & \textbf{Ưu tiên} \\
+  \hline
+  \endfirsthead
+  \caption[]{Tổng hợp yêu cầu chức năng, ánh xạ User Story và mức ưu tiên MoSCoW (tiếp theo)} \\
+  \hline
+  \textbf{Mã FR} & \textbf{US} & \multicolumn{1}{c|}{\textbf{Tên và mô tả ngắn yêu cầu}} & \textbf{Ưu tiên} \\
+  \hline
+  \endhead
+  \hline
+  \endfoot
+  \multicolumn{4}{|l|}{\textbf{1. Quản lý tài liệu học tập}} \\
+  \hline
+  FR-01 & US-01 & Tải lên PDF (kể cả bản scan qua Vision OCR), theo dõi trạng thái Uploading $\rightarrow$ Parsing $\rightarrow$ Indexing $\rightarrow$ Ready và thử lại khi lỗi. & Must \\
+  \hline
+  FR-02 & US-01 & Tạo, quản lý môn học và gán tài liệu đã tải lên vào đúng môn học. & Must \\
+  \hline
+  FR-03 & US-01 & Tìm kiếm ngữ nghĩa trong tài liệu (theo trang hiện tại hoặc toàn bộ) trả về đoạn trích kèm số trang. & Must \\
+  \hline
+  \multicolumn{4}{|l|}{\textbf{2. Không gian học tập và AI Tutor}} \\
+  \hline
+  FR-04 & US-02 & Split-View Workspace hiển thị song song trình đọc PDF và khung chat AI trên một màn hình. & Must \\
+  \hline
+  FR-05 & US-02 & Chat AI theo tài liệu, streaming SSE thời gian thực; hiển thị Markdown, LaTeX/KaTeX, bảng và khối mã nguồn. & Must \\
+  \hline
+  FR-06 & US-03 & Tóm tắt luận điểm cốt lõi của tài liệu dưới dạng gạch đầu dòng ($\le 300$ từ/lượt). & Must \\
+  \hline
+  FR-07 & US-03 & AI giải thích bám sát tài liệu nguồn, bắt buộc đính kèm thẻ trích dẫn tên tệp và số trang. & Must \\
+  \hline
+  FR-08 & US-03 & Nhấn vào thẻ trích dẫn tự động cuộn trình đọc PDF tới đúng trang gốc và đánh dấu (highlight). & Must \\
+  \hline
+  \multicolumn{4}{|l|}{\textbf{3. Chế độ sư phạm và chống gian lận}} \\
+  \hline
+  FR-09 & US-04 & Socratic Mode gợi mở theo 3 tầng: nhắc lý thuyết $\rightarrow$ ví dụ tương tự $\rightarrow$ hướng dẫn từng bước. & Must \\
+  \hline
+  FR-10 & US-04 & Bộ lọc Guardrails đầu vào/đầu ra chặn yêu cầu giải hộ bài tập, Prompt Injection và lộ System Prompt. & Should \\
+  \hline
+  FR-11 & US-04 & Chế độ AI Đảo vai (Reverse Tutoring) ở tầng dịch vụ AI để người học giảng lại khái niệm và phát hiện lỗ hổng. & Should \\
+  \hline
+  \multicolumn{4}{|l|}{\textbf{4. Quản lý lộ trình học tập}} \\
+  \hline
+  FR-12 & US-05 & Sinh lộ trình học phân cấp từ mục tiêu, tài liệu và quỹ thời gian rảnh của người dùng. & Must \\
+  \hline
+  FR-13 & US-05 & Tự động chia bài học thành các Study Blocks (15--30 phút hoặc 45--90 phút) theo giờ rảnh. & Should \\
+  \hline
+  FR-14 & US-05 & Cập nhật trạng thái hoàn thành chặng học, mở khóa chặng tiếp theo, kiểm tra cuối lộ trình và học bù. & Must \\
+  \hline
+  FR-15 & US-05 & Tự động tính toán và điều chỉnh lại tiến độ dự kiến các chặng còn lại khi người học bị chậm. & Should \\
+  \hline
+  \multicolumn{4}{|l|}{\textbf{5. Bộ đếm thời gian tập trung}} \\
+  \hline
+  FR-16 & US-06 & Khởi động phiên học Pomodoro trên giao diện (hỗ trợ đếm ngược hoặc đếm tăng dần). & Must \\
+  \hline
+  FR-17 & US-06 & Điều khiển phiên học linh hoạt với các thao tác Tạm dừng, Tiếp tục và Kết thúc. & Must \\
+  \hline
+  FR-18 & US-06 & Tính tổng thời lượng thực tế khi kết thúc phiên và cộng dồn vào môn học tương ứng. & Must \\
+  \hline
+  \multicolumn{4}{|l|}{\textbf{6. Kiểm tra kiến thức và phát hiện lỗ hổng}} \\
+  \hline
+  FR-19 & US-07 & AI tự động sinh câu hỏi trắc nghiệm và tự luận ngắn từ tài liệu theo thang Bloom. & Must \\
+  \hline
+  FR-20 & US-07 & Trộn câu hỏi bài mới với kiến thức cũ (Interleaving Practice) trong bài kiểm tra tổng hợp. & Should \\
+  \hline
+  FR-21 & US-07 & Chấm bài, thống kê chủ đề hổng kiến thức và gắn liên kết quay lại đúng trang tài liệu gốc. & Must \\
+  \hline
+  \multicolumn{4}{|l|}{\textbf{7. Flashcard và ôn tập ngắt quãng}} \\
+  \hline
+  FR-22 & US-08 & Trích xuất tự động Flashcard 2 mặt từ tài liệu/chat; cho phép tạo mới, sửa và xóa thẻ. & Must \\
+  \hline
+  FR-23 & US-08 & Tính khoảng cách và ngày ôn tập tiếp theo cho từng thẻ bằng thuật toán SM-2. & Must \\
+  \hline
+  FR-24 & US-08 & Hiển thị danh sách bộ thẻ và số lượng thẻ đến hạn ôn trên giao diện. & Should \\
+  \hline
+  \multicolumn{4}{|l|}{\textbf{8. Bảng điều khiển cá nhân và thống kê}} \\
+  \hline
+  FR-25 & US-09 & Dashboard tổng quan: tổng số giờ học, tỉ lệ hoàn thành lộ trình và chuỗi ngày học liên tục (Streak). & Must \\
+  \hline
+  FR-26 & US-09 & Thống kê thời lượng học tập phân theo từng môn và các mốc thời gian. & Should \\
+  \hline
+  \multicolumn{4}{|l|}{\textbf{9. Quyền riêng tư, kiểm soát tài nguyên và quản trị}} \\
+  \hline
+  FR-27 & US-10 & Đăng ký, đăng nhập, cập nhật hồ sơ, đổi mật khẩu và tự xóa vĩnh viễn toàn bộ tài khoản, dữ liệu cá nhân. & Could \\
+  \hline
+  FR-28 & US-10 & Ghi log Token đầu vào/đầu ra, ước tính chi phí và áp dụng hạn mức Token ngày theo tài khoản. & Could \\
+  \hline
+  FR-29 & US-11 & Trang quản trị Admin: tìm kiếm/lọc user, xem thống kê Token, chỉnh/đặt lại hạn mức ngày, khóa hoặc xóa tài khoản. & Should \\
+\end{longtable}
+}
 
-\subsubsection{Nhóm 1: Quản lý tài liệu học tập}
-\begin{itemize}
-  \item FR-01 (Tải lên và xử lý tài liệu PDF): Cho phép người dùng tải lên tài liệu định dạng pdf (gồm cả PDF văn bản và PDF ảnh scan thông qua Vision OCR); hiển thị tiến trình xử lý theo các trạng thái Uploading $\rightarrow$ Parsing $\rightarrow$ Indexing $\rightarrow$ Ready và cho phép thử lại khi gặp lỗi.
-  \item FR-02 (Phân loại tài liệu theo môn học): Cho phép người dùng tạo, quản lý danh sách môn học và gán tài liệu đã tải lên vào đúng môn học tương ứng để dễ tìm lại.
-  \item FR-03 (Tìm kiếm nội dung trong tài liệu): Cung cấp chức năng tìm kiếm ngữ nghĩa trên nội dung tài liệu đã được đánh chỉ mục (lọc theo trang hiện tại hoặc toàn bộ tài liệu) và trả về các đoạn liên quan kèm số trang.
-\end{itemize}
-
-\subsubsection{Nhóm 2: Không gian học tập và AI Tutor}
-\begin{itemize}
-  \item FR-04 (Không gian làm việc chia đôi, Split-View Workspace): Hiển thị song song trình đọc tài liệu PDF và khung chat với AI Tutor trên cùng một màn hình web để người học không phải chuyển tab liên tục.
-  \item FR-05 (Trò chuyện với AI theo thời gian thực): Cung cấp phiên chat gắn với tài liệu, trả nội dung theo cơ chế streaming thời gian thực (SSE) và hiển thị đúng định dạng Markdown, công thức toán học (LaTeX/KaTeX), bảng biểu và khối mã nguồn.
-  \item FR-06 (Tóm tắt nội dung tài liệu): Cho phép người dùng yêu cầu AI tóm tắt các ý chính của tài liệu dưới dạng gạch đầu dòng ngắn gọn (tối đa $\le 300$ từ mỗi lượt) để dễ nắm nội dung mà không bị dài dòng.
-  \item FR-07 (Giải thích nội dung có trích dẫn nguồn): AI giải thích dựa trên tài liệu người dùng tải lên và đính kèm thẻ trích dẫn nguồn gồm tối thiểu tên tài liệu và số trang.
-  \item FR-08 (Điều hướng từ trích dẫn tới trang gốc): Khi người dùng nhấn vào thẻ trích dẫn trong câu trả lời của AI, trình đọc PDF tự động cuộn đến đúng số trang và đánh dấu (highlight) để người học đối chiếu ngay.
-\end{itemize}
-
-\subsubsection{Nhóm 3: Chế độ sư phạm và chống gian lận}
-\begin{itemize}
-  \item FR-09 (Chế độ Socratic): Hướng dẫn người học tự suy luận từng bước thay vì đưa ngay đáp án bằng thang gợi ý 3 tầng: nhắc lại lý thuyết $\rightarrow$ đưa ví dụ tương tự $\rightarrow$ hướng dẫn từng bước.
-  \item FR-10 (Bộ lọc đầu vào và đầu ra, Guardrails): Kiểm tra dữ liệu trước khi gửi tới AI và trước khi trả về cho người dùng để phát hiện, chặn yêu cầu giải trực tiếp bài tập/đề thi, tấn công Prompt Injection và tránh lộ System Prompt.
-  \item FR-11 (Chế độ AI Đảo vai, Reverse Tutoring): Ở tầng dịch vụ AI, hỗ trợ kịch bản AI đóng vai học sinh đặt câu hỏi để người dùng tự giảng lại khái niệm, sau đó AI phân tích câu trả lời và chỉ ra các lỗ hổng kiến thức.
-\end{itemize}
-
-\subsubsection{Nhóm 4: Quản lý lộ trình học tập}
-\begin{itemize}
-  \item FR-12 (Khởi tạo lộ trình học phân cấp): Cho phép người dùng nhập mục tiêu học tập, tài liệu liên quan và quỹ thời gian rảnh để hệ thống tự sinh lộ trình dạng cây từ cơ bản đến nâng cao.
-  \item FR-13 (Tự động chia nhỏ Study Blocks): Chia nội dung trong lộ trình thành các khối thời gian học (Study Blocks) kéo dài 15--30 phút hoặc 45--90 phút cho phù hợp với khung giờ rảnh của người dùng.
-  \item FR-14 (Cập nhật trạng thái và mở khóa nội dung): Cập nhật trạng thái hoàn thành từng chặng học, mở khóa giai đoạn tiếp theo khi đạt điều kiện, đồng thời hỗ trợ kiểm tra tổng kết cuối lộ trình và tạo nội dung học bù nếu chưa đạt.
-  \item FR-15 (Tự động điều chỉnh tiến độ lộ trình): Theo dõi tiến độ thực tế so với kế hoạch; nếu người dùng học chậm tiến độ, hệ thống tự tính toán và sắp xếp lại thời gian dự kiến cho các chặng còn lại.
-\end{itemize}
-
-\subsubsection{Nhóm 5: Bộ đếm thời gian tập trung}
-\begin{itemize}
-  \item FR-16 (Khởi động phiên học Pomodoro): Cung cấp bộ đếm giờ học ngay trên giao diện với nút bắt đầu phiên học, hỗ trợ đếm ngược hoặc đếm tăng dần.
-  \item FR-17 (Điều khiển phiên học): Hỗ trợ các nút Tạm dừng, Tiếp tục và Kết thúc phiên học.
-  \item FR-18 (Ghi nhận thời gian học tích lũy): Khi kết thúc phiên học, hệ thống tự tính tổng thời lượng thực tế và cộng dồn vào dữ liệu học tập của môn học tương ứng.
-\end{itemize}
-
-\subsubsection{Nhóm 6: Kiểm tra kiến thức và phát hiện lỗ hổng}
-\begin{itemize}
-  \item FR-19 (Tự động sinh bài kiểm tra): Cho phép AI tạo câu hỏi trắc nghiệm và tự luận ngắn dựa trên tài liệu học tập theo các mức độ nhận thức của thang Bloom.
-  \item FR-20 (Trộn kiến thức cũ và mới, Interleaving Practice): Kết hợp câu hỏi ở bài đang học với kiến thức đã học ở các giai đoạn trước trong cùng một bài kiểm tra tổng hợp.
-  \item FR-21 (Phân tích lỗ hổng kiến thức): Chấm bài và thống kê các chủ đề người học trả lời sai, đồng thời gắn đường dẫn quay lại đúng trang tài liệu chứa kiến thức cần xem lại.
-\end{itemize}
-
-\subsubsection{Nhóm 7: Flashcard và ôn tập ngắt quãng}
-\begin{itemize}
-  \item FR-22 (Tự động tạo và quản lý Flashcard): Tự động trích xuất thuật ngữ và định nghĩa từ tài liệu (hoặc gợi ý tạo ngay trong khung chat) thành bộ thẻ 2 mặt; cho phép người dùng tự tạo thêm, sửa và xóa thẻ.
-  \item FR-23 (Tính lịch ôn tập bằng thuật toán SM-2): Dựa trên mức độ nhớ của người học sau mỗi lần ôn để áp dụng thuật toán SM-2, cập nhật khoảng cách và ngày ôn tập tiếp theo cho từng thẻ.
-  \item FR-24 (Hiển thị và nhắc lịch ôn tập): Hiển thị các bộ thẻ và số lượng thẻ đến hạn ôn trên giao diện để người học ôn lại trước khi quên.
-\end{itemize}
-
-\subsubsection{Nhóm 8: Bảng điều khiển cá nhân và thống kê}
-\begin{itemize}
-  \item FR-25 (Hiển thị tổng quan tiến độ học tập): Cung cấp bảng điều khiển cá nhân cho thấy tổng số giờ đã học, tỉ lệ hoàn thành lộ trình và chuỗi ngày học liên tục (Streak) gắn với điểm danh hằng ngày.
-  \item FR-26 (Thống kê thời gian học theo môn): Tổng hợp thời lượng học theo từng môn và theo các mốc thời gian để người học biết mình đã dành bao nhiêu thời gian cho từng môn.
-\end{itemize}
-
-\subsubsection{Nhóm 9: Quyền riêng tư, kiểm soát tài nguyên và quản trị}
-\begin{itemize}
-  \item FR-27 (Quản lý tài khoản và xóa dữ liệu cá nhân): Cho phép người dùng đăng ký, đăng nhập, cập nhật hồ sơ, đổi mật khẩu và tự xóa vĩnh viễn toàn bộ tài khoản cùng tài liệu, lịch sử học tập đã lưu.
-  \item FR-28 (Ghi nhận và giới hạn hạn mức sử dụng AI): Ghi lại số lượng Token đầu vào/đầu ra, ước tính chi phí sử dụng và áp dụng hạn mức Token theo ngày cho từng tài khoản để tránh lạm dụng API và kiểm soát chi phí.
-  \item FR-29 (Quản trị người dùng và hạn mức, Admin): Cung cấp trang quản trị cho phép Quản trị viên tìm kiếm, lọc danh sách tài khoản, xem lượng Token đã dùng theo ngày và tổng cộng, điều chỉnh hoặc đặt lại hạn mức Token ngày, cũng như khóa, mở khóa hoặc xóa tài khoản.
-\end{itemize}
-
-\subsection{Ánh xạ User Story và phân loại ưu tiên MoSCoW}
-
-Bảng~\ref{tab:anh-xa-us-fr} thể hiện mối liên hệ giữa 11 User Story với 29 yêu cầu chức năng, còn Bảng~\ref{tab:moscow} phân loại mức ưu tiên thực hiện theo mô hình MoSCoW.
-
-\begin{table}[H]
-  \centering
-  \begin{tabular}{|>{\raggedright\arraybackslash}p{8.4cm}|>{\raggedright\arraybackslash}p{6.4cm}|}
-    \hline
-    \multicolumn{1}{|c|}{\textbf{User Story}} & \multicolumn{1}{c|}{\textbf{Yêu cầu chức năng tương ứng}} \\
-    \hline
-    US-01: Tải lên và phân loại tài liệu & FR-01 $\rightarrow$ FR-03 \\
-    \hline
-    US-02: Không gian làm việc chia đôi (Split-View) & FR-04 $\rightarrow$ FR-05 \\
-    \hline
-    US-03: Tóm tắt và giải thích có trích dẫn & FR-06 $\rightarrow$ FR-08 \\
-    \hline
-    US-04: Chế độ Sư phạm \& Chống gian lận & FR-09 $\rightarrow$ FR-11 \\
-    \hline
-    US-05: Khởi tạo lộ trình học thích ứng & FR-12 $\rightarrow$ FR-15 \\
-    \hline
-    US-06: Bộ đếm giờ tập trung (Pomodoro) & FR-16 $\rightarrow$ FR-18 \\
-    \hline
-    US-07: Kiểm tra kiến thức và phát hiện lỗ hổng & FR-19 $\rightarrow$ FR-21 \\
-    \hline
-    US-08: Flashcard \& Ôn tập ngắt quãng & FR-22 $\rightarrow$ FR-24 \\
-    \hline
-    US-09: Bảng điều khiển cá nhân (Dashboard) & FR-25 $\rightarrow$ FR-26 \\
-    \hline
-    US-10: Quyền riêng tư và quản trị tài nguyên & FR-27 $\rightarrow$ FR-28 \\
-    \hline
-    US-11: Quản trị hệ thống (Admin) & FR-29 \\
-    \hline
-  \end{tabular}
-  \caption{Ánh xạ giữa User Story và Yêu cầu chức năng}
-  \label{tab:anh-xa-us-fr}
-\end{table}
-
-\begin{table}[H]
-  \centering
-  \begin{tabular}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{11.8cm}|}
-    \hline
-    \multicolumn{1}{|c|}{\textbf{Mức ưu tiên}} & \multicolumn{1}{c|}{\textbf{Các yêu cầu / chức năng}} \\
-    \hline
-    \textbf{Must Have} & FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, FR-07, FR-08, FR-09, FR-12, FR-14, FR-16, FR-17, FR-18, FR-19, FR-21, FR-22, FR-23, FR-25. \\
-    \hline
-    \textbf{Should Have} & FR-10, FR-11, FR-13, FR-15, FR-20, FR-24, FR-26, FR-29. \\
-    \hline
-    \textbf{Could Have} & FR-27, FR-28. \\
-    \hline
-    \textbf{Won't Have} & Mô hình gói cước thương mại (Freemium) và cổng thanh toán trực tuyến; ứng dụng di động độc lập; hỗ trợ định dạng tệp \texttt{.docx}/\texttt{.txt}; hiển thị biểu đồ Mermaid.js trong khung chat; AI hội thoại giọng nói; hệ thống thông báo đa kênh; kho tài liệu chung do quản trị viên tải lên. \\
-    \hline
-  \end{tabular}
-  \caption{Phân loại mức độ ưu tiên chức năng theo mô hình MoSCoW}
-  \label{tab:moscow}
-\end{table}
+Ngoài 29 yêu cầu trên, các tính năng thuộc nhóm Won't Have gồm: mô hình gói cước thương mại (Freemium) và cổng thanh toán trực tuyến, ứng dụng di động độc lập, hỗ trợ tệp .docx/.txt, biểu đồ Mermaid.js trong khung chat, hội thoại giọng nói, thông báo đa kênh và kho tài liệu chung do quản trị viên tải lên.
 
 \section{Yêu cầu phi chức năng}
 
-Ngoài các yêu cầu chức năng, hệ thống cần đáp ứng các yêu cầu phi chức năng (Non-Functional Requirements, viết tắt là NFR) thuộc 5 nhóm: hiệu năng, bảo mật, khả năng mở rộng, độ tin cậy và tính dễ sử dụng. Các tiêu chí cụ thể được liệt kê ở Bảng~\ref{tab:nfr}.
+Ngoài các yêu cầu chức năng, hệ thống cần đáp ứng các yêu cầu phi chức năng (Non-Functional Requirements, viết tắt là NFR) thuộc 5 nhóm chính được tổng hợp gọn tại Bảng~\ref{tab:nfr}.
 
-\begin{longtable}{|c|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{8.7cm}|}
+{\small
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{9.1cm}|}
   \caption{Tổng hợp các yêu cầu phi chức năng của hệ thống}
   \label{tab:nfr} \\
   \hline
@@ -355,65 +333,52 @@ Ngoài các yêu cầu chức năng, hệ thống cần đáp ứng các yêu c�
   \endfoot
   \multicolumn{3}{|l|}{\textbf{1. Hiệu năng}} \\
   \hline
-  NFR-PER-01 & Thời gian phản hồi giao diện & Các thao tác thông thường (mở Dashboard, danh sách tài liệu, chuyển trang) phản hồi trong $\le 2$ giây ở điều kiện tải bình thường. \\
+  NFR-PER-01 & Phản hồi giao diện & Mở Dashboard, danh sách tài liệu và chuyển trang phản hồi $\le 2$ giây ở tải bình thường. \\
   \hline
-  NFR-PER-02 & Thời gian xử lý tài liệu & Sau khi tải lên, tài liệu chuyển tuần tự qua các trạng thái Uploading $\rightarrow$ Parsing $\rightarrow$ Indexing $\rightarrow$ Ready; tài liệu thông thường hoàn tất trong $\le 2$ phút. \\
+  NFR-PER-02 & Xử lý tài liệu & Chuyển tuần tự Uploading $\rightarrow$ Parsing $\rightarrow$ Indexing $\rightarrow$ Ready; tài liệu thông thường xong $\le 2$ phút. \\
   \hline
-  NFR-PER-03 & Streaming AI & Phản hồi từ AI Tutor hiển thị liên tục theo cơ chế streaming, không yêu cầu người dùng tải lại trang. \\
+  NFR-PER-03 & Streaming AI & Phản hồi AI hiển thị liên tục theo cơ chế SSE streaming, không cần tải lại trang. \\
   \hline
-  NFR-PER-04 & Tốc độ tìm kiếm & Thao tác tìm kiếm trong kho tài liệu trả về kết quả trong $\le 3$ giây đối với quy mô thử nghiệm của hệ thống. \\
-  \hline
-  NFR-PER-05 & Sử dụng tài nguyên & Không gây tăng bất thường mức sử dụng CPU/RAM trên trình duyệt hoặc máy chủ khi đọc PDF, chat AI hoặc chạy Pomodoro. \\
+  NFR-PER-04 & Tốc độ tìm kiếm & Tìm kiếm nội dung trong kho tài liệu trả kết quả $\le 3$ giây ở quy mô thử nghiệm. \\
   \hline
   \multicolumn{3}{|l|}{\textbf{2. Bảo mật}} \\
   \hline
-  NFR-SEC-01 & Xác thực người dùng & Bắt buộc xác thực (JWT) trước khi cho phép truy cập dữ liệu học tập cá nhân và các chức năng quản trị. \\
+  NFR-SEC-01 & Xác thực người dùng & Bắt buộc xác thực JWT trước khi truy cập dữ liệu cá nhân và trang quản trị. \\
   \hline
-  NFR-SEC-02 & Phân quyền dữ liệu & Người dùng chỉ được xem, chỉnh sửa hoặc xóa tài liệu và dữ liệu thuộc tài khoản của mình (ngăn chặn lỗ hổng IDOR); chức năng quản trị chỉ cấp cho vai trò Admin. \\
+  NFR-SEC-02 & Phân quyền dữ liệu & Kiểm tra quyền sở hữu tài nguyên theo tài khoản (chống IDOR); trang quản trị chỉ cấp cho Admin. \\
   \hline
-  NFR-SEC-03 & Bảo vệ mật khẩu & Mật khẩu người dùng không được lưu dưới dạng văn bản thuần (plaintext) mà phải mã hóa (hash) an toàn. \\
+  NFR-SEC-03 & Bảo vệ mật khẩu & Mật khẩu không lưu dạng plaintext mà phải mã hóa (hash) an toàn. \\
   \hline
-  NFR-SEC-04 & Phòng chống Prompt Injection & Có cơ chế phát hiện và ngăn chặn các câu lệnh Prompt Injection nhằm phá vỡ quy tắc sư phạm hoặc làm lộ System Prompt. \\
+  NFR-SEC-04 & Chống Prompt Injection & Phát hiện và chặn các câu lệnh bẻ khóa quy tắc sư phạm hoặc làm lộ System Prompt. \\
   \hline
-  NFR-SEC-05 & Lọc dữ liệu Input/Output & Kiểm soát dữ liệu đầu vào trước khi gửi tới AI và đầu ra trước khi hiển thị cho người dùng, đặc biệt ở chế độ Socratic. \\
+  NFR-SEC-05 & Lọc Input/Output & Kiểm soát dữ liệu trước khi gửi AI và trước khi hiển thị cho người dùng, nhất là ở Socratic Mode. \\
   \hline
-  NFR-SEC-06 & Kiểm soát hạn mức AI & Áp dụng giới hạn mức tiêu thụ Token AI theo ngày cho từng tài khoản nhằm tránh lạm dụng API và kiểm soát chi phí. \\
+  NFR-SEC-06 & Hạn mức AI & Áp dụng giới hạn Token AI theo ngày cho từng tài khoản để tránh lạm dụng và kiểm soát chi phí. \\
   \hline
-  NFR-SEC-07 & Xóa dữ liệu cá nhân & Hỗ trợ người dùng xóa toàn bộ tài khoản, lịch sử học tập và tài liệu đã tải lên khỏi cơ sở dữ liệu, bộ lưu trữ tệp và kho vector. \\
+  NFR-SEC-07 & Xóa dữ liệu cá nhân & Xóa đồng bộ toàn bộ tài khoản, lịch sử học tập và tài liệu khỏi CSDL, ổ đĩa và kho vector. \\
   \hline
   \multicolumn{3}{|l|}{\textbf{3. Khả năng mở rộng}} \\
   \hline
-  NFR-SCA-01 & Mở rộng dữ liệu & Hỗ trợ gia tăng số lượng tài liệu, lịch sử học tập, Flashcard và dữ liệu Quiz mà không làm thay đổi cấu trúc chức năng hiện có. \\
+  NFR-SCA-01 & Mở rộng dữ liệu & Gia tăng tài liệu, lịch sử học, Flashcard và Quiz không làm thay đổi cấu trúc chức năng hiện có. \\
   \hline
-  NFR-SCA-02 & Xử lý tác vụ nặng bất đồng bộ & Các tác vụ tốn thời gian (parsing PDF, đánh chỉ mục vector, sinh lộ trình học) được xử lý bất đồng bộ để không khóa giao diện người dùng. \\
-  \hline
-  NFR-SCA-03 & Cô lập tài nguyên theo tài khoản & Hạn mức tài nguyên AI được quản lý độc lập theo từng tài khoản để tránh một người dùng chiếm dụng toàn bộ tài nguyên chung. \\
+  NFR-SCA-02 & Xử lý nền bất đồng bộ & Các tác vụ nặng (parsing PDF, đánh chỉ mục vector, sinh lộ trình) chạy bất đồng bộ để không khóa UI. \\
   \hline
   \multicolumn{3}{|l|}{\textbf{4. Độ tin cậy}} \\
   \hline
-  NFR-REL-01 & Tính ổn định & Hệ thống duy trì hoạt động ổn định trong quá trình vận hành, không phát sinh lỗi nghiêm trọng ở các luồng chức năng chính. \\
+  NFR-REL-02 & Lưu phiên học chính xác & Thời lượng phiên Pomodoro sau khi kết thúc được lưu đầy đủ, không thất thoát. \\
   \hline
-  NFR-REL-02 & Lưu trữ phiên học chính xác & Khi phiên Pomodoro kết thúc và yêu cầu được xử lý thành công, thời lượng học phải được lưu chính xác và không thất thoát. \\
+  NFR-REL-03 & Xử lý lỗi AI API & Khi dịch vụ AI API gián đoạn hoặc trả lỗi, hiển thị thông báo rõ ràng thay vì làm sập ứng dụng. \\
   \hline
-  NFR-REL-03 & Xử lý lỗi AI API & Khi dịch vụ AI API gián đoạn hoặc trả lỗi, hệ thống hiển thị thông báo rõ ràng thay vì làm sập ứng dụng. \\
+  NFR-REL-04 & Xử lý lỗi tải tài liệu & Khi upload/parsing thất bại, hiển thị trạng thái lỗi cụ thể và cho phép thử lại. \\
   \hline
-  NFR-REL-04 & Xử lý lỗi tải tài liệu & Khi upload hoặc parsing thất bại, hệ thống hiển thị trạng thái lỗi cụ thể và cho phép người dùng thực hiện thử lại. \\
-  \hline
-  NFR-REL-05 & An toàn dữ liệu đã lưu & Không làm mất dữ liệu học tập đã ghi nhận khi người dùng tải lại trang hoặc mất kết nối tạm thời. \\
-  \hline
-  NFR-REL-06 & Tính nhất quán dữ liệu & Dữ liệu tiến độ lộ trình, thời gian học, kết quả Quiz và lịch ôn Flashcard được cập nhật đồng bộ, tránh trùng lặp hoặc sai lệch. \\
+  NFR-REL-06 & Tính nhất quán dữ liệu & Tiến độ lộ trình, thời gian học, kết quả Quiz và lịch SM-2 được cập nhật đồng bộ, không sai lệch. \\
   \hline
   \multicolumn{3}{|l|}{\textbf{5. Tính dễ sử dụng}} \\
   \hline
-  NFR-USA-01 & Dễ làm quen & Người dùng mới có thể thực hiện luồng cơ bản \texttt{Tải tài liệu $\rightarrow$ Mở tài liệu $\rightarrow$ Chat AI} mà không cần hướng dẫn trực tiếp. \\
+  NFR-USA-02 & Nhất quán giao diện & Bố cục, màu sắc, biểu tượng và điều hướng thống nhất trên toàn ứng dụng. \\
   \hline
-  NFR-USA-02 & Nhất quán giao diện & Bố cục, màu sắc, biểu tượng, thông báo và cách điều hướng được thiết kế thống nhất trên toàn bộ ứng dụng. \\
+  NFR-USA-04 & Hiển thị nội dung học thuật & Công thức LaTeX, bảng biểu và khối mã nguồn hiển thị chuẩn xác, không vỡ giao diện. \\
   \hline
-  NFR-USA-03 & Hỗ trợ Split-View & Cho phép quan sát tài liệu PDF và trao đổi với AI Tutor song song trên cùng một màn hình làm việc. \\
-  \hline
-  NFR-USA-04 & Hiển thị nội dung học thuật & Công thức toán học (LaTeX), bảng biểu và khối mã nguồn hiển thị chuẩn xác, không bị vỡ bố cục giao diện. \\
-  \hline
-  NFR-USA-05 & Thông báo lỗi rõ ràng & Thông báo lỗi viết bằng ngôn ngữ dễ hiểu, nêu rõ nguyên nhân hoặc hướng xử lý tiếp theo khi có thể. \\
-  \hline
-  NFR-USA-06 & Thao tác nhanh gọn & Các thao tác thường dùng (chạy Pomodoro, làm Quiz, ôn Flashcard) có nhãn rõ ràng và thực hiện với số bước tối thiểu. \\
+  NFR-USA-05 & Thông báo lỗi rõ ràng & Thông báo lỗi dễ hiểu, nêu rõ nguyên nhân hoặc hướng xử lý tiếp theo. \\
 \end{longtable}
+}
