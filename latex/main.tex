@@ -1,27 +1,291 @@
 % !TEX program = xelatex
-\documentclass[12pt,a4paper]{article}
+% Biên dịch với XeLaTeX:
+%   latexmk -xelatex main.tex
 
+\documentclass[12pt,a4paper]{report}
+
+% --- Font & Ngôn ngữ ---
 \usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{%
+  \setmainfont{Times New Roman}%
+}{%
+  \setmainfont{TeX Gyre Termes}%
+}
+\setmonofont{Latin Modern Mono}
 \usepackage[vietnamese]{babel}
-\usepackage{geometry}
-\geometry{margin=2.5cm}
 
+% --- Khổ giấy & Căn lề (lề trái 3.5cm tiện đóng gáy khi in) ---
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3.5cm,right=2.0cm]{geometry}
+\linespread{1.25}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% --- Gói hỗ trợ ---
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
-\usepackage{hyperref}
+\graphicspath{{images/}}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
 
-\title{Tiêu đề tài liệu}
-\author{Tác giả}
-\date{\today}
+% --- Danh sách gạch đầu dòng (-) ---
+\setlist[itemize]{label=-,leftmargin=1.5em,itemsep=2pt,topsep=2pt,parsep=2pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=2pt,topsep=2pt,parsep=2pt}
+
+% --- Định dạng Caption (Hình X.Y. / Bảng X.Y. in nghiêng) ---
+\usepackage{caption}
+\captionsetup{
+  font=it,
+  labelfont=it,
+  labelsep=period,
+  skip=6pt
+}
+
+% --- Định dạng Chương, Mục, Tiểu mục ---
+\usepackage{titlesec}
+
+\titleformat{\chapter}[block]
+  {\centering\bfseries\normalsize}
+  {CHƯƠNG \thechapter.\ }
+  {0pt}
+  {\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+
+\titleformat{name=\chapter,numberless}[block]
+  {\centering\bfseries\normalsize}
+  {}
+  {0pt}
+  {\MakeUppercase}
+\titlespacing*{name=\chapter,numberless}{0pt}{0pt}{12pt}
+
+\titleformat{\section}
+  {\bfseries\normalsize}
+  {\thesection.}
+  {0.5em}
+  {}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\titleformat{\subsection}
+  {\bfseries\normalsize}
+  {\thesubsection.}
+  {0.5em}
+  {}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+
+\titleformat{\subsubsection}
+  {\bfseries\normalsize}
+  {}
+  {0pt}
+  {}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+% --- Định dạng Mục lục, Danh mục hình, Danh mục bảng ---
+\usepackage{tocloft}
+
+\renewcommand{\cfttoctitlefont}{\hspace*{\fill}\bfseries\normalsize\MakeUppercase}
+\renewcommand{\cftaftertoctitle}{\hspace*{\fill}}
+\renewcommand{\cftloftitlefont}{\hspace*{\fill}\bfseries\normalsize\MakeUppercase}
+\renewcommand{\cftafterloftitle}{\hspace*{\fill}}
+\renewcommand{\cftlottitlefont}{\hspace*{\fill}\bfseries\normalsize\MakeUppercase}
+\renewcommand{\cftafterlottitle}{\hspace*{\fill}}
+\tocloftpagestyle{empty}
+
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{12pt}
+\setlength{\cftbeforeloftitleskip}{0pt}
+\setlength{\cftafterloftitleskip}{12pt}
+\setlength{\cftbeforelottitleskip}{0pt}
+\setlength{\cftafterlottitleskip}{12pt}
+
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftchappresnum}{CHƯƠNG }
+\renewcommand{\cftchapaftersnum}{. }
+\newlength{\chapnumw}
+\settowidth{\chapnumw}{\bfseries CHƯƠNG 10. }
+\setlength{\cftchapnumwidth}{\chapnumw}
+
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsubsecaftersnum}{.}
+\setlength{\cftsecnumwidth}{2.6em}
+\setlength{\cftsubsecnumwidth}{3.4em}
+
+\renewcommand{\cftfigpresnum}{Hình }
+\renewcommand{\cftfigaftersnum}{.}
+\settowidth{\cftfignumwidth}{Hình 10.10.\ }
+
+\renewcommand{\cfttabpresnum}{Bảng }
+\renewcommand{\cfttabaftersnum}{.}
+\settowidth{\cfttabnumwidth}{Bảng 10.10.\ }
+
+% Đổi tên tiêu đề mặc định
+\addto\captionsvietnamese{%
+  \renewcommand{\contentsname}{MỤC LỤC}%
+  \renewcommand{\listfigurename}{DANH MỤC HÌNH}%
+  \renewcommand{\listtablename}{DANH MỤC BẢNG}%
+  \renewcommand{\figurename}{Hình}%
+  \renewcommand{\tablename}{Bảng}%
+}
+
+% --- Header & Footer ---
+\pagestyle{plain}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+% --- Macro vẽ khung bìa đôi (cân đối theo lề trái đóng gáy) ---
+\newcommand{\DrawCoverBorder}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[line width=0.8pt]
+      ([xshift=2.6cm,yshift=-1.8cm]current page.north west)
+      rectangle
+      ([xshift=-1.5cm,yshift=1.8cm]current page.south east);
+    \draw[line width=1.6pt]
+      ([xshift=2.75cm,yshift=-1.95cm]current page.north west)
+      rectangle
+      ([xshift=-1.65cm,yshift=1.95cm]current page.south east);
+  \end{tikzpicture}%
+}
+
+% --- Macro chương không đánh số nhưng vẫn vào Mục lục ---
+\newcommand{\UnnumberedChapter}[1]{%
+  \clearpage
+  \phantomsection
+  \chapter*{#1}
+  \addcontentsline{toc}{chapter}{#1}
+}
+
+% --- Thông tin báo cáo (chỉnh sửa tại đây) ---
+\newcommand{\TenTruong}{TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI}
+\newcommand{\TenKhoa}{KHOA ĐÀO TẠO QUỐC TẾ}
+\newcommand{\LoaiBaoCao}{BÁO CÁO BÀI TẬP LỚN}
+\newcommand{\HocPhan}{HỌC PHẦN: PROJECT 1}
+\newcommand{\TenDeTai}{ĐỀ TÀI: XÂY DỰNG ỨNG DỤNG WEBSITE HỖ TRỢ TỰ HỌC\\TÍCH HỢP TRÍ TUỆ NHÂN TẠO}
+\newcommand{\GVHD}{TS. HOÀNG VĂN THÔNG}
+\newcommand{\TenLop}{Project1-1-1-26(QT01)}
+\newcommand{\TenKhoaHoc}{K64}
+\newcommand{\TenNhom}{03}
+\newcommand{\DiaDiemNam}{Hà Nội, năm 2026}
 
 \begin{document}
 
-\maketitle
+% ==============================================================================
+% BÌA NGOÀI
+% ==============================================================================
+\begin{titlepage}
+  \DrawCoverBorder
+  \centering
+  \vspace*{0.4cm}
+  {\fontsize{13}{16}\selectfont
+    \TenTruong\\[4pt]
+    \TenKhoa\\[4pt]
+    ———————o0o———————\par
+  }
 
-\section{Giới thiệu}
-Đây là tài liệu LaTeX mẫu hỗ trợ tiếng Việt.
-Xin chào tôi là Long
-Đây là bản trực tiếp
-Làm sao để dừng lại
+  \vspace{1.2cm}
+  \includegraphics[width=3.8cm]{logo-utc.png}
+
+  \vspace{1.2cm}
+  {\fontsize{16}{20}\selectfont\bfseries \LoaiBaoCao\par}
+  \vspace{0.6cm}
+  {\fontsize{15}{19}\selectfont\bfseries \HocPhan\par}
+  \vspace{0.6cm}
+  {\fontsize{13}{18}\selectfont\bfseries \TenDeTai\par}
+
+  \vspace{1.6cm}
+  \begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
+    \textbf{Giảng viên hướng dẫn:} & \GVHD \\[8pt]
+    \textbf{Lớp:} & \TenLop \\[8pt]
+    \textbf{Khóa:} & \TenKhoaHoc \\[8pt]
+    \textbf{Nhóm:} & \TenNhom \\
+  \end{tabular}
+
+  \vfill
+  {\bfseries \DiaDiemNam\par}
+  \vspace*{0.4cm}
+\end{titlepage}
+
+% ==============================================================================
+% BÌA LÓT
+% ==============================================================================
+\begin{titlepage}
+  \DrawCoverBorder
+  \centering
+  \vspace*{0.4cm}
+  {\fontsize{13}{16}\selectfont
+    \TenTruong\\[4pt]
+    \TenKhoa\\[4pt]
+    ———————o0o———————\par
+  }
+
+  \vspace{2.2cm}
+  {\fontsize{16}{20}\selectfont\bfseries \LoaiBaoCao\par}
+  \vspace{0.6cm}
+  {\fontsize{15}{19}\selectfont\bfseries \HocPhan\par}
+  \vspace{0.6cm}
+  {\fontsize{13}{18}\selectfont\bfseries \TenDeTai\par}
+
+  \vspace{1.6cm}
+  \begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
+    \textbf{Giảng viên hướng dẫn:} & \GVHD \\[8pt]
+    \textbf{Lớp:} & \TenLop \\[8pt]
+    \textbf{Khóa:} & \TenKhoaHoc \\[8pt]
+    \textbf{Nhóm:} & \TenNhom \\[8pt]
+    \textbf{Sinh viên:} & Nguyễn Đăng Khoa - 232631016  \\[6pt]
+                        & Nguyễn Đức Long - 232631026  \\[6pt]
+                        & Đỗ Thanh Sơn - 232611046 \\
+  \end{tabular}
+
+  \vfill
+  {\bfseries \DiaDiemNam\par}
+  \vspace*{0.4cm}
+\end{titlepage}
+
+% ==============================================================================
+% PHẦN ĐẦU (Không đánh số trang)
+% ==============================================================================
+\pagenumbering{roman}
+\pagestyle{empty}
+
+\tableofcontents
+\clearpage
+
+\listoffigures
+\clearpage
+
+\listoftables
+\clearpage
+
+\input{chapters/00a-tu-viet-tat}
+\clearpage
+
+\input{chapters/00b-loi-cam-on}
+\clearpage
+
+% ==============================================================================
+% NỘI DUNG CHÍNH (Đánh số trang từ 1 tại Phần mở đầu)
+% ==============================================================================
+\pagenumbering{arabic}
+\pagestyle{plain}
+
+\input{chapters/00-mo-dau}
+\input{chapters/01-chuong-1}
+\input{chapters/02-chuong-2}
+\input{chapters/03-chuong-3}
+\input{chapters/04-chuong-4}
+\input{chapters/05-ket-luan}
+\input{chapters/06-tai-lieu-tham-khao}
+\input{chapters/07-phu-luc}
 
 \end{document}
