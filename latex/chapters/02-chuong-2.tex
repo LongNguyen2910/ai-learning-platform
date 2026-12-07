@@ -4,12 +4,166 @@
 % Nội dung...
 
 \section{Sơ đồ use case và đặc tả}
+
 \subsection{Sơ đồ use case tổng quát}
-% Nội dung...
+
+Sơ đồ ca sử dụng tổng quát của hệ thống được minh họa trong Hình~\ref{fig:uc-tong-quat}, khái quát các nhóm chức năng chính tương ứng với hai tác nhân là Quản trị viên và Người dùng.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth,height=0.82\textheight,keepaspectratio]{uc-tong-quat.png}
+  \caption{Sơ đồ Use Case tổng quát của hệ thống}
+  \label{fig:uc-tong-quat}
+\end{figure}
+
+\subsection{Phân hệ Quản trị hệ thống}
+
+Sơ đồ ca sử dụng của tác nhân Quản trị viên đối với nhóm chức năng quản trị hệ thống được thể hiện tại Hình~\ref{fig:uc-quan-tri-he-thong}.
+
+% TODO: Cần cập nhật lại ảnh để loại bỏ 2 use case "Quản lý gói cước & Doanh thu" và "Tải & Quản lý tài liệu chung" không thuộc phạm vi triển khai thực tế.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth,height=0.82\textheight,keepaspectratio]{uc-quan-tri-he-thong.png}
+  \caption{Sơ đồ Use Case của quản trị viên -- Quản trị hệ thống}
+  \label{fig:uc-quan-tri-he-thong}
+\end{figure}
+
+% Đặc tả use case...
+
+\subsection{Phân hệ Quyền riêng tư và quản lý tài nguyên}
+
+Sơ đồ ca sử dụng cho nhóm chức năng quyền riêng tư, theo dõi hạn mức token và thống kê học tập cá nhân được trình bày ở Hình~\ref{fig:uc-quyen-rieng-tu-tai-nguyen}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\textwidth,height=0.82\textheight,keepaspectratio]{uc-quyen-rieng-tu-tai-nguyen.png}
+  \caption{Sơ đồ Use Case của người dùng -- Quyền riêng tư và Quản lý tài nguyên}
+  \label{fig:uc-quyen-rieng-tu-tai-nguyen}
+\end{figure}
+
+% Đặc tả use case...
+
+\subsection{Phân hệ Kiểm tra và ôn tập}
+
+Sơ đồ ca sử dụng của nhóm chức năng kiểm tra kiến thức và ôn tập thẻ ghi nhớ ngắt quãng được minh họa tại Hình~\ref{fig:uc-kiem-tra-on-tap}.
+
+% TODO: Cần sửa lỗi chính tả "gắn linh ôn tập" thành "gắn link ôn tập" trong ảnh.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\textwidth,height=0.82\textheight,keepaspectratio]{uc-kiem-tra-on-tap.png}
+  \caption{Sơ đồ Use Case của người dùng -- Kiểm tra và Ôn tập}
+  \label{fig:uc-kiem-tra-on-tap}
+\end{figure}
+
+% Đặc tả use case...
+
+\subsection{Phân hệ Lộ trình và thời gian}
+
+Sơ đồ ca sử dụng mô tả hoạt động khởi tạo, điều chỉnh lộ trình học và bấm giờ tập trung Pomodoro được thể hiện ở Hình~\ref{fig:uc-lo-trinh-thoi-gian}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\textwidth,height=0.82\textheight,keepaspectratio]{uc-lo-trinh-thoi-gian.png}
+  \caption{Sơ đồ Use Case của người dùng -- Lộ trình và Thời gian}
+  \label{fig:uc-lo-trinh-thoi-gian}
+\end{figure}
+
+% Đặc tả use case...
+
+\subsection{Phân hệ Không gian học và tương tác AI}
+
+Sơ đồ ca sử dụng cho không gian đọc tài liệu chia đôi màn hình và các chế độ tương tác với gia sư AI được trình bày tại Hình~\ref{fig:uc-khong-gian-hoc-ai}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\textwidth,height=0.82\textheight,keepaspectratio]{uc-khong-gian-hoc-ai.png}
+  \caption{Sơ đồ Use Case của người dùng -- Không gian học và Tương tác AI}
+  \label{fig:uc-khong-gian-hoc-ai}
+\end{figure}
+
+% Đặc tả use case...
+
+\subsection{Phân hệ Quản lý tài liệu}
+
+Sơ đồ ca sử dụng của nhóm chức năng tải lên, phân loại và tìm kiếm tài liệu học tập được thể hiện trong Hình~\ref{fig:uc-quan-ly-tai-lieu}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\textwidth,height=0.82\textheight,keepaspectratio]{uc-quan-ly-tai-lieu.png}
+  \caption{Sơ đồ Use Case của người dùng -- Quản lý tài liệu}
+  \label{fig:uc-quan-ly-tai-lieu}
+\end{figure}
+
+% Đặc tả use case...
 
 \section{Sơ đồ hoạt động}
-% Nội dung...
+
+\subsection{Luồng tương tác AI}
+
+Sơ đồ hoạt động mô tả quy trình tiếp nhận yêu cầu, lọc an toàn, truy xuất ngữ cảnh RAG, gợi ý Socratic 3 tầng và chế độ Reverse Tutoring được trình bày ở Hình~\ref{fig:act-tuong-tac-ai}.
+
+% TODO: Cần sửa lỗi chính tả "Chọn Soractic Mode" -> "Chọn Socratic Mode", "Nhập cảnh báo vi phạm" -> "Nhận cảnh báo vi phạm" và nối nhánh "Thực hiện Reverse Tutoring" về điểm kết thúc trong ảnh.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{act-tuong-tac-ai.png}
+  \caption{Sơ đồ hoạt động -- Tương tác AI}
+  \label{fig:act-tuong-tac-ai}
+\end{figure}
+
+\subsection{Luồng xử lý tài liệu}
+
+Sơ đồ hoạt động của quy trình tải lên, kiểm tra định dạng, phân tích và lập chỉ mục tài liệu được minh họa tại Hình~\ref{fig:act-xu-ly-tai-lieu}.
+
+% TODO: Cần cập nhật định dạng đầu vào chỉ hỗ trợ .pdf và bỏ nhánh "Là quản trị viên -> Lưu vào kho tri thức chung" trong ảnh để khớp phạm vi thực tế.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.82\textheight,keepaspectratio]{act-xu-ly-tai-lieu.png}
+  \caption{Sơ đồ hoạt động -- Xử lý tài liệu}
+  \label{fig:act-xu-ly-tai-lieu}
+\end{figure}
+
+\subsection{Luồng khởi tạo lộ trình học}
+
+Sơ đồ hoạt động cho chức năng khởi tạo cây lộ trình, chia Study Blocks và tự động điều chỉnh nhịp độ học tập được thể hiện trong Hình~\ref{fig:act-khoi-tao-lo-trinh}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\textwidth,height=0.82\textheight,keepaspectratio]{act-khoi-tao-lo-trinh.png}
+  \caption{Sơ đồ hoạt động -- Khởi tạo lộ trình học}
+  \label{fig:act-khoi-tao-lo-trinh}
+\end{figure}
+
+\subsection{Luồng đồng hồ Pomodoro}
+
+Sơ đồ hoạt động của bộ đếm giờ tập trung Pomodoro và lưu trữ thời lượng học tích lũy theo môn học được trình bày tại Hình~\ref{fig:act-dong-ho-pomodoro}.
+
+% TODO: Cần chuyển hộp "Nhấn nút Tiếp tục" từ cột Hệ thống sang cột Người dùng trong ảnh.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\textwidth,height=0.82\textheight,keepaspectratio]{act-dong-ho-pomodoro.png}
+  \caption{Sơ đồ hoạt động -- Đồng hồ Pomodoro}
+  \label{fig:act-dong-ho-pomodoro}
+\end{figure}
+
+\subsection{Luồng kiểm tra và ôn tập}
+
+Sơ đồ hoạt động mô tả quy trình sinh bài kiểm tra xen kẽ, chấm điểm, thống kê chủ đề yếu và gắn liên kết tài liệu ôn tập được minh họa ở Hình~\ref{fig:act-kiem-tra-on-tap}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth,height=0.82\textheight,keepaspectratio]{act-kiem-tra-on-tap.png}
+  \caption{Sơ đồ hoạt động -- Kiểm tra và Ôn tập}
+  \label{fig:act-kiem-tra-on-tap}
+\end{figure}
 
 \section{Thiết kế cơ sở dữ liệu}
 \subsection{Mô hình tổng quan}
-% Nội dung...
+
+Mô hình thực thể liên kết (ERD) tổng quan của hệ thống gồm 15 bảng chuẩn 3NF được minh họa trong Hình~\ref{fig:erd-tong-quan}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{erd-tong-quan.png}
+  \caption{Sơ đồ thực thể liên kết tổng quan của hệ thống}
+  \label{fig:erd-tong-quan}
+\end{figure}
